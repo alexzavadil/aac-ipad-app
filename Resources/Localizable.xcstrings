@@ -1,0 +1,39 @@
+{
+  "sourceLanguage": "en",
+  "version": "1.0",
+  "strings": {
+    "app.title": {
+      "comment": "Navigation title (working name)",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SC Talk"
+          }
+        }
+      }
+    },
+    "board.loadError": {
+      "comment": "Shown if the bundled vocabulary cannot be read",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The vocabulary could not be loaded."
+          }
+        }
+      }
+    },
+    "board.button.hint": {
+      "comment": "VoiceOver hint on a speech button",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Double-tap to speak"
+          }
+        }
+      }
+    }
+  }
+}

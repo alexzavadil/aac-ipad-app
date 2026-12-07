@@ -1,0 +1,30 @@
+# Xcode / XcodeGen
+*.xcodeproj
+*.xcworkspace
+xcuserdata/
+DerivedData/
+build/
+*.xcresult
+App/Info.plist
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# Swift Package Manager
+.build/
+.swiftpm/
+
+# fastlane
+fastlane/report.xml
+fastlane/test_output/
+
+# Secrets - must never be committed (signing certs, App Store Connect keys)
+*.p8
+*.p12
+*.mobileprovision
+*.cer
+.env
+.env.*
+
+# macOS
+.DS_Store

@@ -1,0 +1,76 @@
+# XcodeGen spec. The .xcodeproj is generated (never committed): `xcodegen generate`.
+# Rename the app or change the bundle id ONLY here (the two APP_* settings below).
+name: SCTalk
+
+options:
+  bundleIdPrefix: org.sc
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+  developmentLanguage: en-AU
+
+settings:
+  base:
+    # ---- One place for the working name and bundle id (placeholders) ----
+    APP_DISPLAY_NAME: "SC Talk"
+    APP_BUNDLE_ID: org.sc.aac
+    # ---------------------------------------------------------------------
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    # iPad-first. Change to "1,2" to also build for iPhone (layouts are adaptive).
+    TARGETED_DEVICE_FAMILY: "2"
+    CODE_SIGN_STYLE: Automatic
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+
+targets:
+  SCTalk:
+    type: application
+    platform: iOS
+    sources:
+      - App
+      - Models
+      - Services
+      - Resources
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: $(APP_DISPLAY_NAME)
+        CFBundleName: $(APP_DISPLAY_NAME)
+        UILaunchScreen: {}
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        # App uses no network and only Apple's on-device encryption APIs (none).
+        ITSAppUsesNonExemptEncryption: false
+        CFBundleLocalizations: [en-AU, en]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID)
+        PRODUCT_NAME: SCTalk
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+    scheme:
+      testTargets:
+        - SCTalkTests
+      gatherCoverageData: true
+
+  SCTalkTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - Tests
+    dependencies:
+      - target: SCTalk
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID).tests
+        GENERATE_INFOPLIST_FILE: YES
