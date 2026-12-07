@@ -1,0 +1,82 @@
+import SwiftUI
+import UIKit
+
+/// A fixed-position grid for the current preset. Each cell is at least `minTargetSize` square;
+/// if the screen is too small the grid scrolls instead of shrinking the buttons.
+/// Cells are laid out row by row, so Switch Control and VoiceOver follow the spatial order.
+struct BoardGridView: View {
+    @ObservedObject var model: BoardViewModel
+
+    var body: some View {
+        GeometryReader { proxy in
+            let spacing = BoardMetrics.spacing
+            let count = model.preset.size
+            let side = CGFloat(count)
+            let cellWidth = max(BoardMetrics.minTargetSize,
+                                (proxy.size.width - spacing * (side - 1)) / side)
+            let cellHeight = max(BoardMetrics.minTargetSize,
+                                 (proxy.size.height - spacing * (side - 1)) / side)
+
+            ScrollView(.vertical) {
+                VStack(spacing: spacing) {
+                    ForEach(0..<count, id: \.self) { row in
+                        HStack(spacing: spacing) {
+                            ForEach(0..<count, id: \.self) { column in
+                                cell(row: row, column: column)
+                                    .frame(width: cellWidth, height: cellHeight)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func cell(row: Int, column: Int) -> some View {
+        if let item = model.item(row: row, column: column) {
+            WordButton(item: item,
+                       fill: model.fillColour(for: item),
+                       onTap: { model.select(item) })
+        } else {
+            // Masked or unused seat: keeps its place so other cells never move.
+            Color.clear.accessibilityHidden(true)
+        }
+    }
+}
+
+struct WordButton: View {
+    let item: BoardItem
+    let fill: Color
+    let onTap: () -> Void
+
+    var body: some View {
+        Button(action: onTap) {
+            VStack(spacing: 4) {
+                // Shown only when the symbol is bundled (Mulberry set arrives in a later step).
+                if let symbol = item.symbol, UIImage(named: symbol) != nil {
+                    Image(symbol)
+                        .resizable()
+                        .scaledToFit()
+                        .accessibilityHidden(true)
+                }
+                Text(verbatim: item.label)
+                    .font(.title2.weight(.semibold))
+                    .foregroundStyle(Color.black)
+                    .minimumScaleFactor(0.5)
+                    .lineLimit(2)
+                    .multilineTextAlignment(.center)
+            }
+            .padding(4)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background(fill)
+            .overlay(RoundedRectangle(cornerRadius: 12).stroke(Color.black.opacity(0.4), lineWidth: 2))
+            .clipShape(RoundedRectangle(cornerRadius: 12))
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(item.label)
+        .accessibilityHint(Text("board.button.hint"))
+        .accessibilityIdentifier("cell-\(item.id)")
+    }
+}
