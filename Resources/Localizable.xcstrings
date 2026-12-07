@@ -3,7 +3,7 @@
   "version": "1.0",
   "strings": {
     "app.title": {
-      "comment": "Navigation title (working name)",
+      "comment": "Navigation title (working name, pending Alex)",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -25,12 +25,232 @@
       }
     },
     "board.button.hint": {
-      "comment": "VoiceOver hint on a speech button",
+      "comment": "VoiceOver hint on a vocabulary button",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Double-tap to speak"
+            "value": "Double-tap to add this word to the message"
+          }
+        }
+      }
+    },
+    "message.placeholder": {
+      "comment": "Shown in the message bar when it is empty",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap words to build a message"
+          }
+        }
+      }
+    },
+    "message.accessibility.empty": {
+      "comment": "VoiceOver label for the empty message bar",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Message. Empty."
+          }
+        }
+      }
+    },
+    "message.accessibility %@": {
+      "comment": "VoiceOver label for the message bar; %@ is the message text",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Message: %@"
+          }
+        }
+      }
+    },
+    "speak.button": {
+      "comment": "Button that speaks the whole message",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speak"
+          }
+        }
+      }
+    },
+    "speak.hint": {
+      "comment": "VoiceOver hint for the Speak button",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speaks the whole message aloud"
+          }
+        }
+      }
+    },
+    "settings.button": {
+      "comment": "VoiceOver label for the settings button",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Settings"
+          }
+        }
+      }
+    },
+    "settings.title": {
+      "comment": "Settings screen title",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Settings"
+          }
+        }
+      }
+    },
+    "settings.done": {
+      "comment": "Closes the settings screen",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done"
+          }
+        }
+      }
+    },
+    "settings.speakOnSelect": {
+      "comment": "Toggle label",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speak each word when tapped"
+          }
+        }
+      }
+    },
+    "settings.speakOnSelect.footer": {
+      "comment": "Explains the toggle",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When this is off, tapping a word only adds it to the message. Tap Speak to hear the message."
+          }
+        }
+      }
+    },
+    "settings.privacy": {
+      "comment": "Link to the privacy policy web page (opens Safari when tapped)",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacy policy"
+          }
+        }
+      }
+    },
+    "settings.about": {
+      "comment": "Settings row that opens the About screen",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "About SC Talk"
+          }
+        }
+      }
+    },
+    "about.title": {
+      "comment": "About screen title",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "About"
+          }
+        }
+      }
+    },
+    "about.publisher.heading": {
+      "comment": "About section heading",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Publisher"
+          }
+        }
+      }
+    },
+    "about.publisher.body": {
+      "comment": "About: publisher and privacy summary",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SC Talk is a free communication app published by Southern Cross Community Church. It has no accounts, no ads, no in-app purchases and collects no data. Everything stays on this iPad."
+          }
+        }
+      }
+    },
+    "about.symbols.heading": {
+      "comment": "About section heading",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Symbols"
+          }
+        }
+      }
+    },
+    "about.symbols.body": {
+      "comment": "About: Mulberry attribution (wording suggested by the publisher of the symbols)",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mulberry Symbols by Steve Lee are licensed under the Creative Commons Attribution-ShareAlike 4.0 License. See https://mulberrysymbols.org for details."
+          }
+        }
+      }
+    },
+    "about.vocabulary.heading": {
+      "comment": "About section heading",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Core words"
+          }
+        }
+      }
+    },
+    "about.vocabulary.body": {
+      "comment": "About: Project Core attribution",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The home board is informed by the Universal Core vocabulary from Project Core, which is licensed under the Creative Commons Attribution-ShareAlike 4.0 License. The board layout in this app is original."
+          }
+        }
+      }
+    },
+    "about.version %@": {
+      "comment": "About: app version; %@ is the version number",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version %@"
           }
         }
       }

@@ -67,7 +67,7 @@ struct CoreBoard: Codable, Equatable {
     }
 }
 
-// MARK: - Fringe word list (placeholder until the Clinical Advisor refines it)
+// MARK: - Fringe word list (starter content until the Clinical Advisor refines it)
 
 struct FringeWord: Codable, Equatable, Identifiable {
     let id: String

@@ -1,11 +1,15 @@
-# SC Talk (working name)
+# SC Talk
 
 A free, fully offline AAC (augmentative and alternative communication) app for iPad,
 published by Southern Cross Community Church. Tap a button, the iPad speaks the word
 in an Australian English voice. No accounts, no network, no data collected.
 
-> Working name `SC Talk` and bundle id `org.sc.aac` are placeholders. Both live in
-> one place: the `APP_DISPLAY_NAME` and `APP_BUNDLE_ID` settings in `project.yml`.
+> The app name (`SC Talk`), bundle id (`org.sc.aac`) and privacy policy URL all live in
+> one place: the `APP_DISPLAY_NAME`, `APP_BUNDLE_ID` and `PRIVACY_POLICY_URL` settings in
+> `project.yml`. Nothing else hard-codes the repository owner, so a transfer to a church
+> organisation only needs the privacy URL updated (and GitHub Pages re-enabled).
+
+Audience: beginning communicators, mainly children, with age-neutral design.
 
 ## Status
 Milestone M0: skeleton app and CI.

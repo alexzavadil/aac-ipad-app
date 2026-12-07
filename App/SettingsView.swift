@@ -15,8 +15,10 @@ struct SettingsView: View {
                     Text("settings.speakOnSelect.footer")
                 }
 
-                if let url = AppConfig.privacyPolicyURL {
-                    Section {
+                Section {
+                    NavigationLink("settings.about") { AboutView() }
+                        .frame(minHeight: BoardMetrics.minTargetSize)
+                    if let url = AppConfig.privacyPolicyURL {
                         // Opens Safari only when tapped. The app itself makes no network calls.
                         Link("settings.privacy", destination: url)
                             .frame(minHeight: BoardMetrics.minTargetSize)

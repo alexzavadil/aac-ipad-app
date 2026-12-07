@@ -11,9 +11,13 @@ options:
 
 settings:
   base:
-    # ---- One place for the working name and bundle id (placeholders) ----
+    # ---- One place for the app name and bundle id ----
     APP_DISPLAY_NAME: "SC Talk"
     APP_BUNDLE_ID: org.sc.aac
+    # Privacy policy page (https only), served by GitHub Pages from docs/privacy-policy.md.
+    # Update this one line if the repo moves to another owner (e.g. a church org).
+    # The app only opens it in Safari when the user taps the link.
+    PRIVACY_POLICY_URL: "https://alexzavadil.github.io/aac-ipad-app/privacy-policy"
     # ---------------------------------------------------------------------
     SWIFT_VERSION: "5.0"
     MARKETING_VERSION: "0.1.0"
@@ -50,6 +54,7 @@ targets:
           - UIInterfaceOrientationLandscapeLeft
           - UIInterfaceOrientationLandscapeRight
         # App uses no network and only Apple's on-device encryption APIs (none).
+        SCPrivacyPolicyURL: $(PRIVACY_POLICY_URL)
         ITSAppUsesNonExemptEncryption: false
         CFBundleLocalizations: [en, en-AU]
     settings:

@@ -26,6 +26,13 @@ jobs:
           xcodebuild -version
           swift --version
 
+      - name: Check app code uses no networking APIs
+        run: |
+          # Speech and vocabulary must work offline: fail if networking APIs creep into app code.
+          if grep -rnE 'URLSession|NWConnection|NWPathMonitor|CFNetwork|WKWebView|import Network|URLRequest' App Models Services; then
+            echo "Networking API found in app code"; exit 1
+          fi
+
       - name: Install XcodeGen
         run: brew install xcodegen
 
