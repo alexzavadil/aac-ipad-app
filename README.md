@@ -48,10 +48,18 @@ Edit the JSON files in `Resources/Vocabulary/`; no Swift changes are needed.
 
 The unit tests fail on overlapping seats, unknown colours or empty spoken text.
 
-## Licences
+## Licences and credits
 - **Code:** [MIT](LICENSE).
-- **Symbols and other artwork are NOT covered by the MIT licence.** They keep their own
-  licences. The planned symbol set, Mulberry Symbols by Steve Lee, is
-  [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
-  (see https://mulberrysymbols.org); attribution is shown in the app's credits.
-  Any symbols added to this repo will carry their own licence files under `Resources/Symbols/`.
+- **Symbols and vocabulary are NOT covered by the MIT licence.** They keep their own licences.
+  - **Mulberry Symbols** (bundled in `Resources/Assets.xcassets/mulberry/`, licence text in
+    `Resources/Symbols/LICENSE-Mulberry.txt`): CC BY-SA 4.0. Credit line: "Mulberry Symbols by
+    Steve Lee are licenced under the Creative Commons Attribution-ShareAlike 4.0 License. See
+    https://mulberrysymbols.org for details." Source: https://mulberrysymbols.org
+    (https://github.com/mulberrysymbols/mulberry-symbols). Symbols are converted from SVG to PDF
+    unchanged in appearance; any modified symbols must also be shared under CC BY-SA 4.0.
+  - **Project Core Universal Core vocabulary** (the 36 core words): CC BY-SA 4.0. Credit line: "(c) 2026
+    by the Center for Literacy and Disability Studies, Department of Health Sciences, School of
+    Medicine, UNC-Chapel Hill is licensed under CC BY-SA 4.0." Source:
+    https://project-core.com/communication-systems/. The board layout in this app is original.
+  - Both credits appear in the app under Settings > About SC Talk.
+- Symbol coverage and gaps: [`docs/symbol-gaps.md`](docs/symbol-gaps.md).

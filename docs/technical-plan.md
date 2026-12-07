@@ -15,7 +15,7 @@
 - iPadOS only for v1, with iPhone-friendly layouts where practical. Swift + SwiftUI. Fully offline: no server, no accounts, no analytics.
 - Alex has **no Mac**. All compiles, signing, and uploads run on GitHub-hosted macOS runners. Device testing is TestFlight on Alex’s iPad only.
 - Public GitHub repo under the `alexzavadil` account to start (free unlimited standard macOS Actions minutes). The repo may later transfer to a church GitHub organisation (see §5).
-- Placeholder app name: **SC Talk**. Proposed bundle ID: `org.sc.aac` (Alex to confirm the final name and identifier).
+- App name: **SC Talk** (final, confirmed by Alex). Bundle ID: `org.sc.aac`. Both are set in one place in `project.yml`.
 - Feature scope follows the PM Feature Set Page ([Free AAC App v1: Feature Set](https://cursor.com/canvas/store-1d4b9efe-f5e2-4e73-a869-3e3706ecec01/c28fb6e9-8527-41c6-bec5-fb10a52af8e2)), with one technical adjustment: Apple Personal Voice is **optional where available**, not a v1 must-have, because it is not offered in Australian English.
 
 This document is a technical plan, not legal advice. Licence conclusions and Apple’s enrolment or fee-waiver outcome should be re-checked before shipping.
@@ -98,7 +98,7 @@ Accounts, analytics, ads, any server, iCloud/CloudKit sync, multi-user profiles,
 - **Localisation:** String Catalogs, `en-AU` only in v1.
 - **Minimum deployment target: iPadOS 17.0.** SwiftData requires iPadOS 17.0 or later ([Apple SwiftData docs](https://developer.apple.com/documentation/swiftdata)). That target also keeps devices iPadOS 18 dropped: iPad (6th generation, 2018), 12.9-inch iPad Pro (2nd generation), and 10.5-inch iPad Pro ([iPadOS 17 availability](https://www.apple.com/newsroom/2023/09/ipados-17-is-now-available/), [iPadOS 18 compatibility](https://support.apple.com/en-us/104986)). AAC users often use older school or funded iPads, and no v1 must-have needs iPadOS 18 or 26 APIs. Apple’s 7 June 2026 App Store figures show 68% of all iPads, and 79% of iPads introduced in the last four years, already on iPadOS 26 ([Apple App Store support](https://developer.apple.com/support/app-store/)); targeting 17 is inclusive, not a drag on current devices.
 - **SDK:** latest stable Xcode on GitHub’s macOS runners (see §5).
-- **Identifiers:** bundle ID `org.sc.aac` unless Alex confirms a different final value. Seller name on the store will be the legal entity, SOUTHERN CROSS COMMUNITY CHURCH.
+- **Identifiers:** bundle ID `org.sc.aac`. Seller name on the store will be the legal entity, SOUTHERN CROSS COMMUNITY CHURCH.
 
 ### SwiftData models
 
@@ -168,7 +168,7 @@ Checked 30 November 2026 against the publishers’ own terms; re-check before su
 
 | Set | Licence | Use in this free app | Recommendation |
 |---|---|---|---|
-| **Mulberry Symbols** (Steve Lee; earlier work by Garry Paxton) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Publisher: [mulberrysymbols.org](https://mulberrysymbols.org/) | Yes, with attribution. Commercial use is allowed; we are not charging at all. Derived symbols must stay CC BY-SA. | **Default v1 set.** Do not modify artwork in v1 unless we publish those derivatives under CC BY-SA 4.0. Suggested credit: “Mulberry Symbols by Steve Lee are licensed under the Creative Commons Attribution-ShareAlike 4.0 License. See https://mulberrysymbols.org for details.” |
+| **Mulberry Symbols** (Steve Lee; earlier work by Garry Paxton) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Publisher: [mulberrysymbols.org](https://mulberrysymbols.org/) | Yes, with attribution. Commercial use is allowed; we are not charging at all. Derived symbols must stay CC BY-SA. | **Default v1 set.** Do not modify artwork in v1 unless we publish those derivatives under CC BY-SA 4.0. Credit line (as published at mulberrysymbols.org): “Mulberry Symbols by Steve Lee are licenced under the Creative Commons Attribution-ShareAlike 4.0 License. See https://mulberrysymbols.org for details.” |
 | **OpenMoji** | [CC BY-SA 4.0](https://www.openmoji.org/faq/). Commercial use allowed with attribution; ShareAlike applies to adapted emoji, not to the whole app, per the project’s FAQ and [issue #462](https://github.com/hfg-gmuend/openmoji/issues/462). | Yes, unmodified, with attribution. | **Supplement only**, not the core home-board style. Suggested credit: “All emojis designed by OpenMoji – the open-source emoji and icon project. License: CC BY-SA 4.0.” |
 | **Project Core Universal Core** (word list, not symbols) | [CC BY-SA 4.0](https://project-core.com/communication-systems/) | The home board is original work *informed by* the 36-word list. Attribute Project Core. Do not copy a commercial layout. | Credit on the About screen and in vocabulary JSON metadata. |
 | **SF Symbols** | Apple’s licence allows use in UIs of software that runs on Apple platforms; not in app icons, logos, or non-Apple products. | Chrome only (settings, lock, speak, back, add). | Not AAC pictograms, not the app icon. |
@@ -249,8 +249,8 @@ Do not commit `.p8` keys, certificates, or profiles. Use GitHub encrypted secret
 
 Apple’s Guideline 5.1.1 requires a privacy policy in the app and in App Store Connect, even when no data is collected.
 
-- **Now (during development):** host a short dedicated policy on **GitHub Pages** for the public repo (for example `https://alexzavadil.github.io/<repo>/privacy/`). It must state that the app collects no personal information, needs no account, has no analytics or ads, keeps custom photos and vocabulary on the device, and only shares that material if the user exports a backup file.
-- **For App Store release:** **mirror the same text on sc.org.au** (a new path such as `/aac-privacy`, not the existing congregation policy at `/privacypolicy/`). Link the store listing and the in-app About screen to the sc.org.au URL once it is live. Who publishes that church-site page is an Alex decision.
+- **Permanent home:** the privacy policy lives permanently on **GitHub Pages**, served from `docs/privacy-policy.md` in the public repo (for example `https://alexzavadil.github.io/aac-ipad-app/privacy-policy`). There is no sc.org.au mirror. The same URL goes in App Store Connect and in the app (Settings), where it is set by `PRIVACY_POLICY_URL` in `project.yml` and opens in Safari only when the user taps it. The text must state that the app collects no personal information, needs no account, has no analytics or ads, keeps custom photos and vocabulary on the device, and only shares that material if the user exports a backup file.
+- **Status:** `docs/privacy-policy.md` is a **draft**. It is not final until the Product Manager supplies approved text and the church reviews it. Do not submit the URL to Apple before then.
 - The existing church policy can be cross-referenced; it must not be the only policy, because it describes collection of personal information by the church.
 
 ### Later transfer to a church GitHub organisation
@@ -260,7 +260,7 @@ When the church has a GitHub organisation ready:
 1. Create the organisation, add the required owners (church officer and/or Alex), and confirm billing stays on a Free plan if the repo remains public.
 2. In the current repo: Settings → General → Transfer ownership. GitHub moves issues, PRs, commit history, and usually **repository** Actions secrets, environments, and Pages settings with the repo. Confirm secrets after the move; **re-create any organisation-level secrets, Teams permissions, and environment protection rules** that lived on the user account and did not travel.
 3. Update clone URLs, `project.yml` homepage or marketing URLs if any, CI badges, and documentation links.
-4. **GitHub Pages URL will change** (from `alexzavadil.github.io/<repo>/…` to `<org>.github.io/<repo>/…`, unless a custom domain is already set). If the development privacy URL is still the Pages URL, add a redirect or update links. Prefer having the **sc.org.au** privacy URL already live before transfer so store metadata does not depend on the Pages hostname.
+4. **GitHub Pages URL will change** (from `alexzavadil.github.io/<repo>/…` to `<org>.github.io/<repo>/…`, unless a custom domain is already set). Because the privacy policy lives permanently on Pages, update `PRIVACY_POLICY_URL` in `project.yml` and the URL in App Store Connect at transfer time, and keep the old Pages page alive or redirecting for as long as any released build links to it.
 5. Re-check Actions has permission to run, and that the App Store Connect secrets still work with a test (unsigned) workflow before the next signed upload.
 6. The Apple bundle ID (`org.sc.aac`) and App Store Connect record do not change when GitHub ownership changes.
 
@@ -287,12 +287,12 @@ Uses the Apple Account for `developer@sc.org.au`. Becomes Account Holder ([Roles
 1. Confirm the public `alexzavadil` GitHub repo, and later any transfer to a church org.
 2. Store the API key material as GitHub Actions secrets (the bot team will provide the secret names and a checklist).
 3. Install **TestFlight** on his iPad, accept invites, and test builds — including VoiceOver and Switch Control if possible. There is no Mac-side Xcode install path.
-4. Decide the remaining product items listed in §8 (final name, audience confirmation, branding, who publishes the sc.org.au privacy page).
+4. Decide the remaining product items listed in §8 (branding sign-off and approving the privacy policy text; the name SC Talk and the audience are settled).
 5. Approve store metadata, screenshots, and the privacy URL, then authorise submission (or submit himself once he is Admin).
 
 ### Church web / communications (person Alex nominates)
 
-Publish the dedicated **sc.org.au** app privacy page before store submission, mirroring the GitHub Pages text.
+No separate church web page is needed: the privacy policy is published from the repo through GitHub Pages.
 
 The bot team will draft metadata, screenshots, usage strings, and the privacy policy text for approval.
 
@@ -311,7 +311,7 @@ The first milestone is a **speaking prototype**. Later milestones can prepare cr
 | **M3 — Persistence, editing, backup, first-run** | SwiftData store, press-and-hold + optional Keychain PIN, custom photos, add personal words without moving core, Files export/import, short first-run, Guided Access help. | Photo/camera usage strings in place. |
 | **M4 — Accessibility pass** | VoiceOver, Switch Control focus order, 60 pt targets, Dynamic Type, high contrast, Reduce Motion. | Verified on Alex’s iPad once TestFlight exists; otherwise checked as far as the simulator allows. |
 | **M5 — TestFlight** | Signed builds via fastlane; Alex installs on his iPad and uses a real vocabulary. | Requires enrolment, waiver outcome, API key, and Alex as Admin. Bug-fix loop here. |
-| **M6 — App Store** | Privacy policy live on sc.org.au (and Pages), final name and icon, free price, review submission. No Paid Applications Agreement. | Human approvals in §6. |
+| **M6 — App Store** | Approved privacy policy live on GitHub Pages, final icon, free price, review submission. No Paid Applications Agreement. | Human approvals in §6. |
 
 A usable speaking board exists at the end of M1; a shippable v1 is M6.
 
@@ -323,10 +323,10 @@ Product questions that are still open go to the **Product Manager**, except the 
 
 ### For Alex
 
-1. **Final app name** (placeholder: SC Talk).
-2. **Audience confirmation:** beginning communicators, mainly children but not babyish, usable by teens and adults, with an adult system-voice option.
-3. **Branding:** sign off the speech-bubble icon direction, colour palette, and “no religious imagery” rule.
-4. **Who publishes** the sc.org.au privacy page at release.
+Settled: the app name is **SC Talk**, and the audience is beginning communicators, mainly children but not babyish, usable by teens and adults, with an adult system-voice option. The privacy policy lives permanently on GitHub Pages.
+
+1. **Branding:** sign off the speech-bubble icon (a first version is in the repo), colour palette, and the “no religious imagery” rule.
+2. **Approve the privacy policy text** once the Product Manager supplies it.
 
 ### For the Product Manager
 
