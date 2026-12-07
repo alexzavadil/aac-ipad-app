@@ -80,6 +80,53 @@ final class BoardViewModelTests: XCTestCase {
         XCTAssertTrue(speaker.spoken.isEmpty)
     }
 
+    // US-04 (partly): Delete last word and Clear, and tapping the message bar.
+
+    func testDeleteRemovesOnlyTheLastWordAndDoesNotSpeak() throws {
+        let speaker = FakeSpeaker()
+        let model = try makeModel(speaker: speaker, speakOnSelect: false)
+        for id in ["i", "want", "more"] { try tap(id, on: model) }
+        model.deleteLastWord()
+        XCTAssertEqual(model.messageText, "I want")
+        XCTAssertTrue(speaker.spoken.isEmpty)
+    }
+
+    func testDeleteOnAnEmptyMessageDoesNothing() throws {
+        let model = try makeModel(speaker: FakeSpeaker())
+        model.deleteLastWord()
+        XCTAssertEqual(model.messageText, "")
+        XCTAssertFalse(model.canEdit)
+    }
+
+    func testClearEmptiesTheMessageAndStopsSpeech() throws {
+        let speaker = FakeSpeaker()
+        let model = try makeModel(speaker: speaker, speakOnSelect: false)
+        for id in ["i", "want"] { try tap(id, on: model) }
+        XCTAssertTrue(model.canEdit)
+        model.clearMessage()
+        XCTAssertEqual(model.messageText, "")
+        XCTAssertFalse(model.canSpeak)
+        XCTAssertEqual(speaker.stopCount, 1)
+    }
+
+    func testTappingTheMessageBarSpeaksTheMessage() throws {
+        // The bar's action is the same as Speak's: `speakMessage()`.
+        let speaker = FakeSpeaker()
+        let model = try makeModel(speaker: speaker, speakOnSelect: false)
+        for id in ["i", "want", "more"] { try tap(id, on: model) }
+        model.speakMessage()
+        XCTAssertEqual(speaker.spoken, ["I want more"])
+    }
+
+    func testDeleteThenSpeakSpeaksTheShortenedMessage() throws {
+        let speaker = FakeSpeaker()
+        let model = try makeModel(speaker: speaker, speakOnSelect: false)
+        for id in ["i", "want", "more"] { try tap(id, on: model) }
+        model.deleteLastWord()
+        model.speakMessage()
+        XCTAssertEqual(speaker.spoken, ["I want"])
+    }
+
     func testSpeakOnSelectSettingPersists() {
         let settings = AppSettings(defaults: defaults)
         settings.speakOnSelect = false

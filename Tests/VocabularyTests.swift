@@ -1,3 +1,4 @@
+import UIKit
 import XCTest
 @testable import SCTalk
 
@@ -42,11 +43,56 @@ final class VocabularyTests: XCTestCase {
         }
     }
 
-    func testEveryCellHasLabelSpokenTextAndSymbolName() throws {
+    func testEveryCellHasLabelAndSpokenText() throws {
         for item in try loadData().board.items {
             XCTAssertFalse(item.label.isEmpty)
             XCTAssertFalse(item.spoken.isEmpty)
-            XCTAssertEqual(item.symbol, "mulberry/\(item.id)")
+        }
+    }
+
+    // Symbols (Mulberry, CC BY-SA 4.0): symbol-map.json is the source of truth.
+
+    func testSymbolMapCoversEveryCoreAndFringeWord() throws {
+        let data = try loadData()
+        let map = try SymbolMap.loadBundled()
+        XCTAssertEqual(map.source.licence, "CC BY-SA 4.0")
+        XCTAssertTrue(map.source.credit.contains("Mulberry Symbols by Steve Lee"))
+        let ids = data.board.items.map(\.id) + data.fringe.folders.flatMap { $0.words.map(\.id) }
+        XCTAssertEqual(Set(map.mappings.keys), Set(ids))
+        XCTAssertEqual(ids.count, Set(ids).count, "Word ids must be unique across core and fringe")
+    }
+
+    func testVocabularySymbolNamesMatchTheSymbolMap() throws {
+        let data = try loadData()
+        let map = try SymbolMap.loadBundled()
+        for item in data.board.items {
+            XCTAssertEqual(item.symbol, map.mappings[item.id]?.asset, item.id)
+        }
+        for word in data.fringe.folders.flatMap(\.words) {
+            XCTAssertEqual(word.symbol, map.mappings[word.id]?.asset, word.id)
+        }
+    }
+
+    func testEverySymbolNamedInTheVocabularyIsBundled() throws {
+        let data = try loadData()
+        let names = data.board.items.compactMap(\.symbol) + data.fringe.folders.flatMap(\.words).compactMap(\.symbol)
+        XCTAssertFalse(names.isEmpty)
+        for name in names {
+            XCTAssertNotNil(UIImage(named: name, in: Bundle.app, compatibleWith: nil), "Missing asset \(name)")
+        }
+    }
+
+    func testCoreSymbolCoverageHasNotRegressed() throws {
+        let board = try loadData().board
+        let withSymbol = board.items.filter { $0.symbol != nil }.count
+        XCTAssertGreaterThanOrEqual(withSymbol, 23)  // see docs/symbol-gaps.md
+    }
+
+    func testCoreMappingsQualityValuesAreKnown() throws {
+        let known: Set<String> = ["exact", "good", "weak", "none"]
+        for (id, mapping) in try SymbolMap.loadBundled().mappings {
+            XCTAssertTrue(known.contains(mapping.quality), id)
+            XCTAssertEqual(mapping.asset == nil, mapping.quality == "none", id)
         }
     }
 
