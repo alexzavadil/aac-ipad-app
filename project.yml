@@ -7,7 +7,7 @@ options:
   deploymentTarget:
     iOS: "17.0"
   createIntermediateGroups: true
-  developmentLanguage: en-AU
+  developmentLanguage: en
 
 settings:
   base:
@@ -51,7 +51,7 @@ targets:
           - UIInterfaceOrientationLandscapeRight
         # App uses no network and only Apple's on-device encryption APIs (none).
         ITSAppUsesNonExemptEncryption: false
-        CFBundleLocalizations: [en-AU, en]
+        CFBundleLocalizations: [en, en-AU]
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID)

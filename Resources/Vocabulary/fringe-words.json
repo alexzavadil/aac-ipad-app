@@ -1,0 +1,368 @@
+{
+  "schemaVersion": 1,
+  "status": "placeholder-wordlist-pending-clinical-review",
+  "folders": [
+    {
+      "id": "food",
+      "label": "Food and drink",
+      "colour": "noun",
+      "words": [
+        {
+          "id": "eat",
+          "label": "eat",
+          "spoken": "eat",
+          "symbol": "mulberry/eat"
+        },
+        {
+          "id": "drink",
+          "label": "drink",
+          "spoken": "drink",
+          "symbol": "mulberry/drink"
+        },
+        {
+          "id": "water",
+          "label": "water",
+          "spoken": "water",
+          "symbol": "mulberry/water"
+        },
+        {
+          "id": "juice",
+          "label": "juice",
+          "spoken": "juice",
+          "symbol": "mulberry/juice"
+        },
+        {
+          "id": "milk",
+          "label": "milk",
+          "spoken": "milk",
+          "symbol": "mulberry/milk"
+        },
+        {
+          "id": "biscuit",
+          "label": "biscuit",
+          "spoken": "biscuit",
+          "symbol": "mulberry/biscuit"
+        },
+        {
+          "id": "hungry",
+          "label": "hungry",
+          "spoken": "hungry",
+          "symbol": "mulberry/hungry"
+        },
+        {
+          "id": "thirsty",
+          "label": "thirsty",
+          "spoken": "thirsty",
+          "symbol": "mulberry/thirsty"
+        }
+      ]
+    },
+    {
+      "id": "feelings",
+      "label": "Feelings",
+      "colour": "descriptive",
+      "words": [
+        {
+          "id": "happy",
+          "label": "happy",
+          "spoken": "happy",
+          "symbol": "mulberry/happy"
+        },
+        {
+          "id": "sad",
+          "label": "sad",
+          "spoken": "sad",
+          "symbol": "mulberry/sad"
+        },
+        {
+          "id": "angry",
+          "label": "angry",
+          "spoken": "angry",
+          "symbol": "mulberry/angry"
+        },
+        {
+          "id": "tired",
+          "label": "tired",
+          "spoken": "tired",
+          "symbol": "mulberry/tired"
+        },
+        {
+          "id": "sick",
+          "label": "sick",
+          "spoken": "sick",
+          "symbol": "mulberry/sick"
+        },
+        {
+          "id": "scared",
+          "label": "scared",
+          "spoken": "scared",
+          "symbol": "mulberry/scared"
+        }
+      ]
+    },
+    {
+      "id": "people",
+      "label": "People",
+      "colour": "noun",
+      "words": [
+        {
+          "id": "mum",
+          "label": "mum",
+          "spoken": "mum",
+          "symbol": "mulberry/mum"
+        },
+        {
+          "id": "dad",
+          "label": "dad",
+          "spoken": "dad",
+          "symbol": "mulberry/dad"
+        },
+        {
+          "id": "teacher",
+          "label": "teacher",
+          "spoken": "teacher",
+          "symbol": "mulberry/teacher"
+        },
+        {
+          "id": "friend",
+          "label": "friend",
+          "spoken": "friend",
+          "symbol": "mulberry/friend"
+        },
+        {
+          "id": "brother",
+          "label": "brother",
+          "spoken": "brother",
+          "symbol": "mulberry/brother"
+        },
+        {
+          "id": "sister",
+          "label": "sister",
+          "spoken": "sister",
+          "symbol": "mulberry/sister"
+        }
+      ]
+    },
+    {
+      "id": "places",
+      "label": "Places",
+      "colour": "noun",
+      "words": [
+        {
+          "id": "home",
+          "label": "home",
+          "spoken": "home",
+          "symbol": "mulberry/home"
+        },
+        {
+          "id": "school",
+          "label": "school",
+          "spoken": "school",
+          "symbol": "mulberry/school"
+        },
+        {
+          "id": "church",
+          "label": "church",
+          "spoken": "church",
+          "symbol": "mulberry/church"
+        },
+        {
+          "id": "toilet",
+          "label": "toilet",
+          "spoken": "toilet",
+          "symbol": "mulberry/toilet"
+        },
+        {
+          "id": "outside",
+          "label": "outside",
+          "spoken": "outside",
+          "symbol": "mulberry/outside"
+        },
+        {
+          "id": "shops",
+          "label": "shops",
+          "spoken": "shops",
+          "symbol": "mulberry/shops"
+        }
+      ]
+    },
+    {
+      "id": "actions",
+      "label": "Actions",
+      "colour": "verb",
+      "words": [
+        {
+          "id": "play",
+          "label": "play",
+          "spoken": "play",
+          "symbol": "mulberry/play"
+        },
+        {
+          "id": "read",
+          "label": "read",
+          "spoken": "read",
+          "symbol": "mulberry/read"
+        },
+        {
+          "id": "sing",
+          "label": "sing",
+          "spoken": "sing",
+          "symbol": "mulberry/sing"
+        },
+        {
+          "id": "watch",
+          "label": "watch",
+          "spoken": "watch",
+          "symbol": "mulberry/watch"
+        },
+        {
+          "id": "walk",
+          "label": "walk",
+          "spoken": "walk",
+          "symbol": "mulberry/walk"
+        },
+        {
+          "id": "sleep",
+          "label": "sleep",
+          "spoken": "sleep",
+          "symbol": "mulberry/sleep"
+        }
+      ]
+    },
+    {
+      "id": "things",
+      "label": "Things",
+      "colour": "noun",
+      "words": [
+        {
+          "id": "book",
+          "label": "book",
+          "spoken": "book",
+          "symbol": "mulberry/book"
+        },
+        {
+          "id": "toy",
+          "label": "toy",
+          "spoken": "toy",
+          "symbol": "mulberry/toy"
+        },
+        {
+          "id": "ball",
+          "label": "ball",
+          "spoken": "ball",
+          "symbol": "mulberry/ball"
+        },
+        {
+          "id": "ipad",
+          "label": "iPad",
+          "spoken": "iPad",
+          "symbol": "mulberry/ipad"
+        },
+        {
+          "id": "music",
+          "label": "music",
+          "spoken": "music",
+          "symbol": "mulberry/music"
+        },
+        {
+          "id": "car",
+          "label": "car",
+          "spoken": "car",
+          "symbol": "mulberry/car"
+        }
+      ]
+    },
+    {
+      "id": "body",
+      "label": "Body and health",
+      "colour": "noun",
+      "words": [
+        {
+          "id": "head",
+          "label": "head",
+          "spoken": "head",
+          "symbol": "mulberry/head"
+        },
+        {
+          "id": "tummy",
+          "label": "tummy",
+          "spoken": "tummy",
+          "symbol": "mulberry/tummy"
+        },
+        {
+          "id": "hand",
+          "label": "hand",
+          "spoken": "hand",
+          "symbol": "mulberry/hand"
+        },
+        {
+          "id": "hurts",
+          "label": "hurts",
+          "spoken": "hurts",
+          "symbol": "mulberry/hurts"
+        },
+        {
+          "id": "medicine",
+          "label": "medicine",
+          "spoken": "medicine",
+          "symbol": "mulberry/medicine"
+        },
+        {
+          "id": "hot",
+          "label": "hot",
+          "spoken": "hot",
+          "symbol": "mulberry/hot"
+        }
+      ]
+    },
+    {
+      "id": "social",
+      "label": "Social",
+      "colour": "social",
+      "words": [
+        {
+          "id": "hello",
+          "label": "hello",
+          "spoken": "hello",
+          "symbol": "mulberry/hello"
+        },
+        {
+          "id": "goodbye",
+          "label": "goodbye",
+          "spoken": "goodbye",
+          "symbol": "mulberry/goodbye"
+        },
+        {
+          "id": "please",
+          "label": "please",
+          "spoken": "please",
+          "symbol": "mulberry/please"
+        },
+        {
+          "id": "thank-you",
+          "label": "thank you",
+          "spoken": "thank you",
+          "symbol": "mulberry/thank-you"
+        },
+        {
+          "id": "sorry",
+          "label": "sorry",
+          "spoken": "sorry",
+          "symbol": "mulberry/sorry"
+        },
+        {
+          "id": "yes",
+          "label": "yes",
+          "spoken": "yes",
+          "symbol": "mulberry/yes"
+        },
+        {
+          "id": "no",
+          "label": "no",
+          "spoken": "no",
+          "symbol": "mulberry/no"
+        }
+      ]
+    }
+  ]
+}

@@ -1,82 +1,216 @@
 import Foundation
 
-/// One button on the board. Position is fixed (row/col are zero-based) so that
-/// a user's motor memory of where words live never changes.
-struct VocabularyItem: Codable, Equatable, Identifiable {
-    let id: String
-    /// Text spoken aloud.
-    let word: String
-    /// Text shown on the button (and read by VoiceOver).
-    let label: String
-    /// Optional bundled symbol image filename (e.g. a Mulberry symbol). Nil = text only.
-    let symbol: String?
-    let row: Int
-    let col: Int
+/// Finds the app's own bundle, wherever code runs (app, unit tests hosted by the app).
+private final class BundleToken {}
+extension Bundle {
+    static let app = Bundle(for: BundleToken.self)
 }
 
-/// The whole board, loaded from a bundled JSON file so vocabulary is data, not code.
-struct Vocabulary: Codable, Equatable {
-    let version: Int
-    let rows: Int
-    let columns: Int
-    let items: [VocabularyItem]
+// MARK: - Grid presets
 
-    static let defaultRows = 6
-    static let defaultColumns = 6
+/// Grid size presets. Shrinking the grid hides (masks) cells; it never moves them.
+enum GridPreset: String, Codable, CaseIterable, Equatable {
+    case grid4x4 = "4x4"
+    case grid6x6 = "6x6"
+    case grid8x8 = "8x8"
+
+    static let `default`: GridPreset = .grid6x6
+
+    /// Number of rows and of columns.
+    var size: Int {
+        switch self {
+        case .grid4x4: return 4
+        case .grid6x6: return 6
+        case .grid8x8: return 8
+        }
+    }
+}
+
+// MARK: - Core board (home grid)
+
+/// One word on the home board. Position (zero-based row/column) is fixed.
+struct BoardItem: Codable, Equatable, Identifiable {
+    let id: String
+    /// Text shown on the button and read by VoiceOver.
+    let label: String
+    /// Text spoken aloud.
+    let spoken: String
+    /// Optional symbol name, e.g. "mulberry/want". Text-only if the image is not bundled.
+    let symbol: String?
+    /// Key into the colour map (Modified Fitzgerald category).
+    let colour: String
+    let row: Int
+    let column: Int
+    /// Smallest grid preset in which this cell is visible.
+    let visibleFrom: GridPreset
+    /// "home" for the core board.
+    let folder: String
+}
+
+struct CoreBoard: Codable, Equatable {
+    let schemaVersion: Int
+    let status: String?
+    let id: String
+    let defaultPreset: GridPreset
+    let items: [BoardItem]
+
+    static let homeFolder = "home"
+
+    /// Items visible on the home board in the given preset.
+    func visibleItems(in preset: GridPreset) -> [BoardItem] {
+        items.filter { $0.folder == Self.homeFolder && $0.visibleFrom.size <= preset.size }
+    }
+
+    func item(row: Int, column: Int, in preset: GridPreset) -> BoardItem? {
+        guard row < preset.size, column < preset.size else { return nil }
+        return visibleItems(in: preset).first { $0.row == row && $0.column == column }
+    }
+}
+
+// MARK: - Fringe word list (placeholder until the Clinical Advisor refines it)
+
+struct FringeWord: Codable, Equatable, Identifiable {
+    let id: String
+    let label: String
+    let spoken: String
+    let symbol: String?
+    /// Overrides the folder's colour when present.
+    let colour: String?
+}
+
+struct FringeFolder: Codable, Equatable, Identifiable {
+    let id: String
+    let label: String
+    let colour: String
+    let words: [FringeWord]
+}
+
+struct FringeList: Codable, Equatable {
+    let schemaVersion: Int
+    let status: String?
+    let folders: [FringeFolder]
+}
+
+// MARK: - Colour map (Modified Fitzgerald categories)
+
+struct ColourCategory: Codable, Equatable {
+    let label: String
+    /// "#RRGGBB"
+    let hex: String
+
+    /// Components in 0...1, or nil if `hex` is not "#RRGGBB".
+    var rgb: (red: Double, green: Double, blue: Double)? {
+        guard hex.count == 7, hex.hasPrefix("#"),
+              let value = UInt32(hex.dropFirst(), radix: 16) else { return nil }
+        return (Double((value >> 16) & 0xFF) / 255.0,
+                Double((value >> 8) & 0xFF) / 255.0,
+                Double(value & 0xFF) / 255.0)
+    }
+}
+
+struct ColourMap: Codable, Equatable {
+    let schemaVersion: Int
+    let status: String?
+    let categories: [String: ColourCategory]
+}
+
+// MARK: - All vocabulary data
+
+struct VocabularyData: Equatable {
+    let board: CoreBoard
+    let fringe: FringeList
+    let colours: ColourMap
+
+    static let supportedSchemaVersion = 1
 
     enum LoadError: Error, Equatable {
         case fileNotFound(String)
         case invalid(String)
     }
 
-    /// Returns the item at a grid position, if any.
-    func item(row: Int, col: Int) -> VocabularyItem? {
-        items.first { $0.row == row && $0.col == col }
+    static let boardFile = "core-board"
+    static let fringeFile = "fringe-words"
+    static let coloursFile = "fitzgerald-colours"
+
+    static func loadBundled(from bundle: Bundle = .app) throws -> VocabularyData {
+        let data = VocabularyData(
+            board: try decode(CoreBoard.self, resource: boardFile, bundle: bundle),
+            fringe: try decode(FringeList.self, resource: fringeFile, bundle: bundle),
+            colours: try decode(ColourMap.self, resource: coloursFile, bundle: bundle))
+        let problems = data.validationErrors()
+        guard problems.isEmpty else { throw LoadError.invalid(problems.joined(separator: "; ")) }
+        return data
+    }
+
+    private static func decode<T: Decodable>(_ type: T.Type, resource: String, bundle: Bundle) throws -> T {
+        guard let url = bundle.url(forResource: resource, withExtension: "json") else {
+            throw LoadError.fileNotFound("\(resource).json")
+        }
+        do {
+            return try JSONDecoder().decode(T.self, from: Data(contentsOf: url))
+        } catch {
+            throw LoadError.invalid("\(resource).json: \(error)")
+        }
     }
 
     /// Human-readable problems with the data (empty means valid).
     func validationErrors() -> [String] {
         var problems: [String] = []
-        var seenPositions = Set<String>()
-        var seenIDs = Set<String>()
-        if rows < 1 || columns < 1 { problems.append("Grid must be at least 1x1") }
-        for item in items {
-            if item.row < 0 || item.row >= rows || item.col < 0 || item.col >= columns {
-                problems.append("\(item.id) is outside the \(rows)x\(columns) grid")
-            }
-            if !seenPositions.insert("\(item.row),\(item.col)").inserted {
-                problems.append("\(item.id) shares a position with another item")
-            }
-            if !seenIDs.insert(item.id).inserted {
+        let maxSize = GridPreset.allCases.map(\.size).max() ?? 8
+
+        for version in [board.schemaVersion, fringe.schemaVersion, colours.schemaVersion]
+        where version != Self.supportedSchemaVersion {
+            problems.append("Unsupported schemaVersion \(version)")
+        }
+
+        for (key, category) in colours.categories where category.rgb == nil {
+            problems.append("Colour \(key) has an invalid hex value \(category.hex)")
+        }
+
+        var ids = Set<String>()
+        var seats = Set<String>()
+        for item in board.items {
+            if !ids.insert("\(item.folder)/\(item.id)").inserted {
                 problems.append("Duplicate id \(item.id)")
             }
-            if item.word.trimmingCharacters(in: .whitespaces).isEmpty {
-                problems.append("\(item.id) has no spoken word")
+            if item.row < 0 || item.column < 0 || item.row >= maxSize || item.column >= maxSize {
+                problems.append("\(item.id) is outside the largest grid")
+            }
+            // Masking, never moving: a cell visible from a smaller preset must sit inside it.
+            if item.row >= item.visibleFrom.size || item.column >= item.visibleFrom.size {
+                problems.append("\(item.id) is visible from \(item.visibleFrom.rawValue) but sits outside that grid")
+            }
+            if !seats.insert("\(item.folder):\(item.row),\(item.column)").inserted {
+                problems.append("\(item.id) shares a seat with another item")
+            }
+            if item.spoken.trimmingCharacters(in: .whitespaces).isEmpty {
+                problems.append("\(item.id) has no spoken text")
+            }
+            if item.label.trimmingCharacters(in: .whitespaces).isEmpty {
+                problems.append("\(item.id) has no label")
+            }
+            if colours.categories[item.colour] == nil {
+                problems.append("\(item.id) uses unknown colour \(item.colour)")
+            }
+        }
+
+        var folderIDs = Set<String>()
+        for folder in fringe.folders {
+            if !folderIDs.insert(folder.id).inserted { problems.append("Duplicate folder \(folder.id)") }
+            if colours.categories[folder.colour] == nil {
+                problems.append("Folder \(folder.id) uses unknown colour \(folder.colour)")
+            }
+            var wordIDs = Set<String>()
+            for word in folder.words {
+                if !wordIDs.insert(word.id).inserted { problems.append("Duplicate word \(folder.id)/\(word.id)") }
+                if word.spoken.trimmingCharacters(in: .whitespaces).isEmpty {
+                    problems.append("\(folder.id)/\(word.id) has no spoken text")
+                }
+                if let colour = word.colour, colours.categories[colour] == nil {
+                    problems.append("\(folder.id)/\(word.id) uses unknown colour \(colour)")
+                }
             }
         }
         return problems
     }
-
-    static func decode(from data: Data) throws -> Vocabulary {
-        let vocabulary: Vocabulary
-        do {
-            vocabulary = try JSONDecoder().decode(Vocabulary.self, from: data)
-        } catch {
-            throw LoadError.invalid(String(describing: error))
-        }
-        let problems = vocabulary.validationErrors()
-        guard problems.isEmpty else { throw LoadError.invalid(problems.joined(separator: "; ")) }
-        return vocabulary
-    }
-
-    /// Loads `vocabulary.json` from the given bundle.
-    static func loadBundled(from bundle: Bundle = .main, name: String = "vocabulary") throws -> Vocabulary {
-        guard let url = bundle.url(forResource: name, withExtension: "json") else {
-            throw LoadError.fileNotFound("\(name).json")
-        }
-        return try decode(from: Data(contentsOf: url))
-    }
-
-    /// Used only if the bundled file is missing or corrupt, so the app never shows a blank screen.
-    static let empty = Vocabulary(version: 1, rows: defaultRows, columns: defaultColumns, items: [])
 }

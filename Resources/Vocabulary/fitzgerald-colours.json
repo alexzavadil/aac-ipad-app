@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "status": "placeholder-colours-pending-clinical-review",
+  "categories": {
+    "pronoun": {
+      "label": "Pronouns",
+      "hex": "#FFF59D"
+    },
+    "verb": {
+      "label": "Verbs",
+      "hex": "#A5D6A7"
+    },
+    "descriptive": {
+      "label": "Describing words",
+      "hex": "#90CAF9"
+    },
+    "noun": {
+      "label": "Nouns and things",
+      "hex": "#FFCC80"
+    },
+    "preposition": {
+      "label": "Places and positions",
+      "hex": "#F8BBD0"
+    },
+    "question": {
+      "label": "Questions",
+      "hex": "#CE93D8"
+    },
+    "negation": {
+      "label": "No and not",
+      "hex": "#EF9A9A"
+    },
+    "social": {
+      "label": "Social words",
+      "hex": "#F48FB1"
+    },
+    "misc": {
+      "label": "Other",
+      "hex": "#E0E0E0"
+    }
+  }
+}
