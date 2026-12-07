@@ -52,25 +52,40 @@ struct WordButton: View {
 
     var body: some View {
         Button(action: onTap) {
-            VStack(spacing: 4) {
-                // Shown only when the symbol is bundled (Mulberry set arrives in a later step).
-                if let symbol = item.symbol, UIImage(named: symbol) != nil {
-                    Image(symbol)
-                        .resizable()
-                        .scaledToFit()
-                        .accessibilityHidden(true)
+            Group {
+                if item.source == .text {
+                    // Deliberate text-only cell: the word itself is the symbol.
+                    // Large bold type on the Fitzgerald colour, so position and colour carry the motor plan.
+                    Text(verbatim: item.label)
+                        .font(.system(size: 28, weight: .bold, design: .rounded))
+                        .foregroundStyle(Color.black)
+                        .minimumScaleFactor(0.4)
+                        .lineLimit(2)
+                        .multilineTextAlignment(.center)
+                        .padding(.horizontal, 6)
+                } else {
+                    VStack(spacing: 4) {
+                        if let symbol = item.symbol, UIImage(named: symbol) != nil {
+                            Image(symbol)
+                                .resizable()
+                                .scaledToFit()
+                                .accessibilityHidden(true)
+                        }
+                        Text(verbatim: item.label)
+                            .font(.title3.weight(.semibold))
+                            .foregroundStyle(Color.black)
+                            .minimumScaleFactor(0.5)
+                            .lineLimit(2)
+                            .multilineTextAlignment(.center)
+                    }
+                    .padding(4)
                 }
-                Text(verbatim: item.label)
-                    .font(.title2.weight(.semibold))
-                    .foregroundStyle(Color.black)
-                    .minimumScaleFactor(0.5)
-                    .lineLimit(2)
-                    .multilineTextAlignment(.center)
             }
-            .padding(4)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(fill)
-            .overlay(RoundedRectangle(cornerRadius: 12).stroke(Color.black.opacity(0.4), lineWidth: 2))
+            .overlay(RoundedRectangle(cornerRadius: 12)
+                .stroke(Color.black.opacity(item.source == .text ? 0.55 : 0.4),
+                        lineWidth: item.source == .text ? 3 : 2))
             .clipShape(RoundedRectangle(cornerRadius: 12))
             .contentShape(Rectangle())
         }

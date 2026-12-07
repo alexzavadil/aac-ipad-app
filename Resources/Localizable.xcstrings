@@ -206,7 +206,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Symbols"
+            "value": "Mulberry Symbols"
           }
         }
       }
@@ -284,6 +284,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Clear message"
+          }
+        }
+      }
+    },
+    "about.openmoji.heading": {
+      "comment": "About section heading",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenMoji"
+          }
+        }
+      }
+    },
+    "about.openmoji.body": {
+      "comment": "About: OpenMoji attribution (official wording from https://openmoji.org/faq/)",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All emojis designed by OpenMoji – the open-source emoji and icon project. License: CC BY-SA 4.0. See https://openmoji.org for details."
           }
         }
       }

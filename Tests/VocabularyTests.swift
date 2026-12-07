@@ -55,21 +55,28 @@ final class VocabularyTests: XCTestCase {
     func testSymbolMapCoversEveryCoreAndFringeWord() throws {
         let data = try loadData()
         let map = try SymbolMap.loadBundled()
-        XCTAssertEqual(map.source.licence, "CC BY-SA 4.0")
-        XCTAssertTrue(map.source.credit.contains("Mulberry Symbols by Steve Lee"))
+        XCTAssertEqual(map.validationErrors(), [])
+        XCTAssertEqual(map.sources["mulberry"]?.licence, "CC BY-SA 4.0")
+        XCTAssertEqual(map.sources["openmoji"]?.licence, "CC BY-SA 4.0")
+        XCTAssertTrue(map.sources["mulberry"]?.credit.contains("Mulberry Symbols by Steve Lee") == true)
+        XCTAssertTrue(map.sources["openmoji"]?.credit.contains("All emojis designed by OpenMoji") == true)
         let ids = data.board.items.map(\.id) + data.fringe.folders.flatMap { $0.words.map(\.id) }
         XCTAssertEqual(Set(map.mappings.keys), Set(ids))
         XCTAssertEqual(ids.count, Set(ids).count, "Word ids must be unique across core and fringe")
     }
 
-    func testVocabularySymbolNamesMatchTheSymbolMap() throws {
+    func testVocabularySymbolNamesAndSourcesMatchTheSymbolMap() throws {
         let data = try loadData()
         let map = try SymbolMap.loadBundled()
         for item in data.board.items {
-            XCTAssertEqual(item.symbol, map.mappings[item.id]?.asset, item.id)
+            let mapping = try XCTUnwrap(map.mappings[item.id], item.id)
+            XCTAssertEqual(item.symbol, mapping.asset, item.id)
+            XCTAssertEqual(item.source, mapping.source, item.id)
         }
         for word in data.fringe.folders.flatMap(\.words) {
-            XCTAssertEqual(word.symbol, map.mappings[word.id]?.asset, word.id)
+            let mapping = try XCTUnwrap(map.mappings[word.id], word.id)
+            XCTAssertEqual(word.symbol, mapping.asset, word.id)
+            XCTAssertEqual(word.source, mapping.source, word.id)
         }
     }
 
@@ -85,15 +92,43 @@ final class VocabularyTests: XCTestCase {
     func testCoreSymbolCoverageHasNotRegressed() throws {
         let board = try loadData().board
         let withSymbol = board.items.filter { $0.symbol != nil }.count
-        XCTAssertGreaterThanOrEqual(withSymbol, 23)  // see docs/symbol-gaps.md
+        XCTAssertGreaterThanOrEqual(withSymbol, 24)  // see docs/symbol-gaps.md
+        XCTAssertEqual(board.items.filter { $0.source == .text }.count, 12)
     }
 
-    func testCoreMappingsQualityValuesAreKnown() throws {
-        let known: Set<String> = ["exact", "good", "weak", "none"]
+    func testEveryMappingSourceIsConsistent() throws {
+        let known: Set<SymbolSource> = [.mulberry, .openmoji, .text]
         for (id, mapping) in try SymbolMap.loadBundled().mappings {
-            XCTAssertTrue(known.contains(mapping.quality), id)
-            XCTAssertEqual(mapping.asset == nil, mapping.quality == "none", id)
+            XCTAssertTrue(known.contains(mapping.source), id)
+            XCTAssertEqual(mapping.asset == nil, mapping.source == .text, id)
+            XCTAssertEqual(mapping.quality == "none", mapping.source == .text, id)
+            if mapping.source == .mulberry {
+                XCTAssertTrue(mapping.asset?.hasPrefix("mulberry/") == true, id)
+            }
+            if mapping.source == .openmoji {
+                XCTAssertTrue(mapping.asset?.hasPrefix("openmoji/") == true, id)
+            }
         }
+    }
+
+    func testOpenMojiFillsTheAgreedGaps() throws {
+        let map = try SymbolMap.loadBundled()
+        let expected = ["stop", "yes", "no", "goodbye", "hurts", "sorry", "tired", "sick", "ipad", "friend",
+                        "finished", "book", "toy", "hand"]
+        for id in expected {
+            XCTAssertEqual(map.mappings[id]?.source, .openmoji, id)
+        }
+        // Pronouns and the remaining social words stay styled text-only.
+        for id in ["i", "you", "he", "she", "it", "that", "like", "not", "do", "can", "here", "different",
+                   "please", "thank-you"] {
+            XCTAssertEqual(map.mappings[id]?.source, .text, id)
+        }
+    }
+
+    func testTextOnlySourceIsRejectedIfASymbolIsPresent() throws {
+        let bad = BoardItem(id: "a", label: "a", spoken: "a", symbol: "mulberry/a", source: .text,
+                            colour: "verb", row: 0, column: 0, visibleFrom: .grid6x6, folder: "home")
+        XCTAssertFalse(try makeData(items: [bad]).validationErrors().isEmpty)
     }
 
     // Stable positions: masking, never moving.
@@ -146,7 +181,7 @@ final class VocabularyTests: XCTestCase {
 
     private func item(_ id: String, row: Int, column: Int, from: GridPreset = .grid6x6,
                       colour: String = "verb", spoken: String? = nil) -> BoardItem {
-        BoardItem(id: id, label: id, spoken: spoken ?? id, symbol: nil, colour: colour,
+        BoardItem(id: id, label: id, spoken: spoken ?? id, symbol: nil, source: .text, colour: colour,
                   row: row, column: column, visibleFrom: from, folder: "home")
     }
 
@@ -175,11 +210,12 @@ final class VocabularyTests: XCTestCase {
 
     func testJSONMatchesTheSchemaShapeFromTheUserStory() throws {
         let json = """
-        {"id":"want","label":"want","spoken":"want","symbol":"mulberry/want","colour":"verb",
+        {"id":"want","label":"want","spoken":"want","symbol":"mulberry/want","source":"mulberry","colour":"verb",
          "row":2,"column":3,"visibleFrom":"4x4","folder":"home"}
         """
         let decoded = try JSONDecoder().decode(BoardItem.self, from: Data(json.utf8))
         XCTAssertEqual(decoded.visibleFrom, .grid4x4)
+        XCTAssertEqual(decoded.source, .mulberry)
         XCTAssertEqual(decoded.row, 2)
         XCTAssertEqual(decoded.column, 3)
     }

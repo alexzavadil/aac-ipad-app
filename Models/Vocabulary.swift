@@ -6,6 +6,38 @@ extension Bundle {
     static let app = Bundle(for: BundleToken.self)
 }
 
+// MARK: - Symbol source
+
+/// Where the picture on a button comes from. "text" means a styled text-only button (deliberate, not missing art).
+enum SymbolSource: String, Codable, CaseIterable, Equatable {
+    case mulberry
+    case openmoji
+    case text
+
+    /// Asset catalog prefix, or nil for a text-only button.
+    var assetPrefix: String? {
+        switch self {
+        case .mulberry: return "mulberry/"
+        case .openmoji: return "openmoji/"
+        case .text: return nil
+        }
+    }
+
+    /// Problems if `symbol` does not match this source (empty means OK).
+    func validationErrors(id: String, symbol: String?) -> [String] {
+        switch self {
+        case .text:
+            return symbol == nil ? [] : ["\(id) is text-only but has a symbol"]
+        case .mulberry, .openmoji:
+            let prefix = assetPrefix!
+            guard let symbol, symbol.hasPrefix(prefix) else {
+                return ["\(id) source \(rawValue) does not match symbol \(symbol ?? "nil")"]
+            }
+            return []
+        }
+    }
+}
+
 // MARK: - Grid presets
 
 /// Grid size presets. Shrinking the grid hides (masks) cells; it never moves them.
@@ -35,8 +67,10 @@ struct BoardItem: Codable, Equatable, Identifiable {
     let label: String
     /// Text spoken aloud.
     let spoken: String
-    /// Optional symbol name, e.g. "mulberry/want". Text-only if the image is not bundled.
+    /// Optional symbol name, e.g. "mulberry/want" or "openmoji/stop". Nil when `source` is `.text`.
     let symbol: String?
+    /// mulberry, openmoji, or text (a styled text-only button).
+    let source: SymbolSource
     /// Key into the colour map (Modified Fitzgerald category).
     let colour: String
     let row: Int
@@ -74,6 +108,7 @@ struct FringeWord: Codable, Equatable, Identifiable {
     let label: String
     let spoken: String
     let symbol: String?
+    let source: SymbolSource
     /// Overrides the folder's colour when present.
     let colour: String?
 }
@@ -192,6 +227,7 @@ struct VocabularyData: Equatable {
             if colours.categories[item.colour] == nil {
                 problems.append("\(item.id) uses unknown colour \(item.colour)")
             }
+            problems.append(contentsOf: item.source.validationErrors(id: item.id, symbol: item.symbol))
         }
 
         var folderIDs = Set<String>()
@@ -209,6 +245,7 @@ struct VocabularyData: Equatable {
                 if let colour = word.colour, colours.categories[colour] == nil {
                     problems.append("\(folder.id)/\(word.id) uses unknown colour \(colour)")
                 }
+                problems.append(contentsOf: word.source.validationErrors(id: "\(folder.id)/\(word.id)", symbol: word.symbol))
             }
         }
         return problems

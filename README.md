@@ -39,14 +39,17 @@ CI does the same on every push (see `.github/workflows/ci.yml`).
 
 ## Editing the vocabulary
 Edit the JSON files in `Resources/Vocabulary/`; no Swift changes are needed.
-- `core-board.json`: each item has `id`, `label` (shown), `spoken`, `symbol`, `colour`,
-  zero-based `row`/`column`, `visibleFrom` (`4x4`, `6x6` or `8x8`) and `folder`.
+- `core-board.json`: each item has `id`, `label` (shown), `spoken`, `symbol`, `source`
+  (`mulberry`, `openmoji` or `text`), `colour`, zero-based `row`/`column`,
+  `visibleFrom` (`4x4`, `6x6` or `8x8`) and `folder`.
   A cell visible from a smaller grid must sit inside that grid, so shrinking the grid hides
   cells but never moves them.
-- `fringe-words.json`: fringe folders and their words.
+- `fringe-words.json`: fringe folders and their words (same `symbol` / `source` fields).
 - `fitzgerald-colours.json`: colour category to hex colour.
+- `symbol-map.json`: the source of truth for which picture (or styled text) each word uses.
 
-The unit tests fail on overlapping seats, unknown colours or empty spoken text.
+The unit tests fail on overlapping seats, unknown colours, empty spoken text, or a `source`
+that does not match the `symbol`.
 
 ## Licences and credits
 - **Code:** [MIT](LICENSE).
@@ -57,9 +60,15 @@ The unit tests fail on overlapping seats, unknown colours or empty spoken text.
     https://mulberrysymbols.org for details." Source: https://mulberrysymbols.org
     (https://github.com/mulberrysymbols/mulberry-symbols). Symbols are converted from SVG to PDF
     unchanged in appearance; any modified symbols must also be shared under CC BY-SA 4.0.
-  - **Project Core Universal Core vocabulary** (the 36 core words): CC BY-SA 4.0. Credit line: "(c) 2026
-    by the Center for Literacy and Disability Studies, Department of Health Sciences, School of
-    Medicine, UNC-Chapel Hill is licensed under CC BY-SA 4.0." Source:
+  - **OpenMoji** (bundled in `Resources/Assets.xcassets/openmoji/`, licence text in
+    `Resources/Symbols/LICENSE-OpenMoji.txt`): CC BY-SA 4.0. Official credit line, from
+    https://openmoji.org/faq/: "All emojis designed by OpenMoji – the open-source emoji and icon
+    project. License: CC BY-SA 4.0." Source: https://openmoji.org
+    (https://github.com/hfg-gmuend/openmoji). Graphics are converted from SVG to PDF unchanged
+    in appearance; any modified graphics must also be shared under CC BY-SA 4.0.
+  - **Project Core Universal Core vocabulary** (the 36 core words): CC BY-SA 4.0. Credit line:
+    "(c) 2026 by the Center for Literacy and Disability Studies, Department of Health Sciences,
+    School of Medicine, UNC-Chapel Hill is licensed under CC BY-SA 4.0." Source:
     https://project-core.com/communication-systems/. The board layout in this app is original.
-  - Both credits appear in the app under Settings > About SC Talk.
-- Symbol coverage and gaps: [`docs/symbol-gaps.md`](docs/symbol-gaps.md).
+  - All three credits appear in the app under Settings > About SC Talk.
+- Symbol coverage and remaining text-only words: [`docs/symbol-gaps.md`](docs/symbol-gaps.md).
