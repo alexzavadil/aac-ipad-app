@@ -1,417 +1,1828 @@
 {
   "schemaVersion": 1,
-  "status": "placeholder-wordlist-pending-clinical-review",
+  "status": "clinical-advisor-starter-list-v1",
   "folders": [
-    {
-      "id": "food",
-      "label": "Food and drink",
-      "colour": "noun",
-      "words": [
-        {
-          "id": "eat",
-          "label": "eat",
-          "spoken": "eat",
-          "symbol": "mulberry/eat",
-          "source": "mulberry"
-        },
-        {
-          "id": "drink",
-          "label": "drink",
-          "spoken": "drink",
-          "symbol": "mulberry/drink",
-          "source": "mulberry"
-        },
-        {
-          "id": "water",
-          "label": "water",
-          "spoken": "water",
-          "symbol": "mulberry/water",
-          "source": "mulberry"
-        },
-        {
-          "id": "juice",
-          "label": "juice",
-          "spoken": "juice",
-          "symbol": "mulberry/juice",
-          "source": "mulberry"
-        },
-        {
-          "id": "milk",
-          "label": "milk",
-          "spoken": "milk",
-          "symbol": "mulberry/milk",
-          "source": "mulberry"
-        },
-        {
-          "id": "biscuit",
-          "label": "biscuit",
-          "spoken": "biscuit",
-          "symbol": "mulberry/biscuit",
-          "source": "mulberry"
-        },
-        {
-          "id": "hungry",
-          "label": "hungry",
-          "spoken": "hungry",
-          "symbol": "mulberry/hungry",
-          "source": "mulberry"
-        },
-        {
-          "id": "thirsty",
-          "label": "thirsty",
-          "spoken": "thirsty",
-          "symbol": "mulberry/thirsty",
-          "source": "mulberry"
-        }
-      ]
-    },
-    {
-      "id": "feelings",
-      "label": "Feelings",
-      "colour": "descriptive",
-      "words": [
-        {
-          "id": "happy",
-          "label": "happy",
-          "spoken": "happy",
-          "symbol": "mulberry/happy",
-          "source": "mulberry"
-        },
-        {
-          "id": "sad",
-          "label": "sad",
-          "spoken": "sad",
-          "symbol": "mulberry/sad",
-          "source": "mulberry"
-        },
-        {
-          "id": "angry",
-          "label": "angry",
-          "spoken": "angry",
-          "symbol": "mulberry/angry",
-          "source": "mulberry"
-        },
-        {
-          "id": "tired",
-          "label": "tired",
-          "spoken": "tired",
-          "symbol": "openmoji/tired",
-          "source": "openmoji"
-        },
-        {
-          "id": "sick",
-          "label": "sick",
-          "spoken": "sick",
-          "symbol": "openmoji/sick",
-          "source": "openmoji"
-        },
-        {
-          "id": "scared",
-          "label": "scared",
-          "spoken": "scared",
-          "symbol": "mulberry/scared",
-          "source": "mulberry"
-        }
-      ]
-    },
     {
       "id": "people",
       "label": "People",
-      "colour": "noun",
+      "colour": "orange",
       "words": [
         {
           "id": "mum",
           "label": "mum",
           "spoken": "mum",
           "symbol": "mulberry/mum",
-          "source": "mulberry"
+          "source": "mulberry",
+          "colour": "orange"
         },
         {
           "id": "dad",
           "label": "dad",
           "spoken": "dad",
           "symbol": "mulberry/dad",
-          "source": "mulberry"
+          "source": "mulberry",
+          "colour": "orange"
         },
         {
-          "id": "teacher",
-          "label": "teacher",
-          "spoken": "teacher",
-          "symbol": "mulberry/teacher",
-          "source": "mulberry"
+          "id": "nanna",
+          "label": "nanna",
+          "spoken": "nanna",
+          "symbol": "mulberry/nanna",
+          "source": "mulberry",
+          "colour": "orange"
         },
         {
-          "id": "friend",
-          "label": "friend",
-          "spoken": "friend",
-          "symbol": "openmoji/friend",
-          "source": "openmoji"
+          "id": "pop",
+          "label": "pop",
+          "spoken": "pop",
+          "symbol": "mulberry/pop",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "grandma",
+          "label": "grandma",
+          "spoken": "grandma",
+          "symbol": "mulberry/grandma",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "grandpa",
+          "label": "grandpa",
+          "spoken": "grandpa",
+          "symbol": "mulberry/grandpa",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "aunty",
+          "label": "aunty",
+          "spoken": "aunty",
+          "symbol": "mulberry/aunty",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "uncle",
+          "label": "uncle",
+          "spoken": "uncle",
+          "symbol": "mulberry/uncle",
+          "source": "mulberry",
+          "colour": "orange"
         },
         {
           "id": "brother",
           "label": "brother",
           "spoken": "brother",
           "symbol": "mulberry/brother",
-          "source": "mulberry"
+          "source": "mulberry",
+          "colour": "orange"
         },
         {
           "id": "sister",
           "label": "sister",
           "spoken": "sister",
           "symbol": "mulberry/sister",
-          "source": "mulberry"
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "cousin",
+          "label": "cousin",
+          "spoken": "cousin",
+          "symbol": null,
+          "source": "text",
+          "colour": "orange"
+        },
+        {
+          "id": "baby",
+          "label": "baby",
+          "spoken": "baby",
+          "symbol": "mulberry/baby",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "friend",
+          "label": "friend",
+          "spoken": "friend",
+          "symbol": "openmoji/friend",
+          "source": "openmoji",
+          "colour": "orange"
+        },
+        {
+          "id": "family",
+          "label": "family",
+          "spoken": "family",
+          "symbol": "mulberry/family",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "teacher",
+          "label": "teacher",
+          "spoken": "teacher",
+          "symbol": "mulberry/teacher",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "doctor",
+          "label": "doctor",
+          "spoken": "doctor",
+          "symbol": "mulberry/doctor",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "nurse",
+          "label": "nurse",
+          "spoken": "nurse",
+          "symbol": "mulberry/nurse",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "carer",
+          "label": "carer",
+          "spoken": "carer",
+          "symbol": null,
+          "source": "text",
+          "colour": "orange"
+        },
+        {
+          "id": "boy",
+          "label": "boy",
+          "spoken": "boy",
+          "symbol": "openmoji/boy",
+          "source": "openmoji",
+          "colour": "orange"
+        },
+        {
+          "id": "girl",
+          "label": "girl",
+          "spoken": "girl",
+          "symbol": "openmoji/girl",
+          "source": "openmoji",
+          "colour": "orange"
+        },
+        {
+          "id": "people",
+          "label": "people",
+          "spoken": "people",
+          "symbol": null,
+          "source": "text",
+          "colour": "orange"
+        },
+        {
+          "id": "pet",
+          "label": "pet",
+          "spoken": "pet",
+          "symbol": null,
+          "source": "text",
+          "colour": "orange"
+        },
+        {
+          "id": "dog",
+          "label": "dog",
+          "spoken": "dog",
+          "symbol": "mulberry/dog",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "cat",
+          "label": "cat",
+          "spoken": "cat",
+          "symbol": "mulberry/cat",
+          "source": "mulberry",
+          "colour": "orange"
         }
       ]
     },
     {
       "id": "places",
       "label": "Places",
-      "colour": "noun",
+      "colour": "orange",
       "words": [
         {
           "id": "home",
           "label": "home",
           "spoken": "home",
           "symbol": "mulberry/home",
-          "source": "mulberry"
+          "source": "mulberry",
+          "colour": "orange"
         },
         {
           "id": "school",
           "label": "school",
           "spoken": "school",
           "symbol": "mulberry/school",
-          "source": "mulberry"
+          "source": "mulberry",
+          "colour": "orange"
         },
         {
-          "id": "church",
-          "label": "church",
-          "spoken": "church",
-          "symbol": "mulberry/church",
-          "source": "mulberry"
+          "id": "kindy",
+          "label": "kindy",
+          "spoken": "kindy",
+          "symbol": null,
+          "source": "text",
+          "colour": "orange"
         },
         {
-          "id": "toilet",
-          "label": "toilet",
-          "spoken": "toilet",
-          "symbol": "mulberry/toilet",
-          "source": "mulberry"
-        },
-        {
-          "id": "outside",
-          "label": "outside",
-          "spoken": "outside",
-          "symbol": "mulberry/outside",
-          "source": "mulberry"
+          "id": "park",
+          "label": "park",
+          "spoken": "park",
+          "symbol": null,
+          "source": "text",
+          "colour": "orange"
         },
         {
           "id": "shops",
           "label": "shops",
           "spoken": "shops",
           "symbol": "mulberry/shops",
-          "source": "mulberry"
-        }
-      ]
-    },
-    {
-      "id": "actions",
-      "label": "Actions",
-      "colour": "verb",
-      "words": [
-        {
-          "id": "play",
-          "label": "play",
-          "spoken": "play",
-          "symbol": "mulberry/play",
-          "source": "mulberry"
+          "source": "mulberry",
+          "colour": "orange"
         },
         {
-          "id": "read",
-          "label": "read",
-          "spoken": "read",
-          "symbol": "mulberry/read",
-          "source": "mulberry"
+          "id": "playground",
+          "label": "playground",
+          "spoken": "playground",
+          "symbol": null,
+          "source": "text",
+          "colour": "orange"
         },
         {
-          "id": "sing",
-          "label": "sing",
-          "spoken": "sing",
-          "symbol": "mulberry/sing",
-          "source": "mulberry"
+          "id": "beach",
+          "label": "beach",
+          "spoken": "beach",
+          "symbol": "mulberry/beach",
+          "source": "mulberry",
+          "colour": "orange"
         },
         {
-          "id": "watch",
-          "label": "watch",
-          "spoken": "watch",
-          "symbol": "mulberry/watch",
-          "source": "mulberry"
+          "id": "pool",
+          "label": "pool",
+          "spoken": "pool",
+          "symbol": null,
+          "source": "text",
+          "colour": "orange"
         },
         {
-          "id": "walk",
-          "label": "walk",
-          "spoken": "walk",
-          "symbol": "mulberry/walk",
-          "source": "mulberry"
+          "id": "library",
+          "label": "library",
+          "spoken": "library",
+          "symbol": null,
+          "source": "text",
+          "colour": "orange"
         },
         {
-          "id": "sleep",
-          "label": "sleep",
-          "spoken": "sleep",
-          "symbol": "mulberry/sleep",
-          "source": "mulberry"
-        }
-      ]
-    },
-    {
-      "id": "things",
-      "label": "Things",
-      "colour": "noun",
-      "words": [
-        {
-          "id": "book",
-          "label": "book",
-          "spoken": "book",
-          "symbol": "openmoji/book",
-          "source": "openmoji"
+          "id": "church",
+          "label": "church",
+          "spoken": "church",
+          "symbol": "mulberry/church",
+          "source": "mulberry",
+          "colour": "orange"
         },
         {
-          "id": "toy",
-          "label": "toy",
-          "spoken": "toy",
-          "symbol": "openmoji/toy",
-          "source": "openmoji"
+          "id": "hospital",
+          "label": "hospital",
+          "spoken": "hospital",
+          "symbol": "openmoji/hospital",
+          "source": "openmoji",
+          "colour": "orange"
         },
         {
-          "id": "ball",
-          "label": "ball",
-          "spoken": "ball",
-          "symbol": "mulberry/ball",
-          "source": "mulberry"
+          "id": "chemist",
+          "label": "chemist",
+          "spoken": "chemist",
+          "symbol": null,
+          "source": "text",
+          "colour": "orange"
         },
         {
-          "id": "ipad",
-          "label": "iPad",
-          "spoken": "iPad",
-          "symbol": "openmoji/ipad",
-          "source": "openmoji"
+          "id": "toilet",
+          "label": "toilet",
+          "spoken": "toilet",
+          "symbol": "mulberry/toilet",
+          "source": "mulberry",
+          "colour": "orange"
         },
         {
-          "id": "music",
-          "label": "music",
-          "spoken": "music",
-          "symbol": "mulberry/music",
-          "source": "mulberry"
+          "id": "bathroom",
+          "label": "bathroom",
+          "spoken": "bathroom",
+          "symbol": null,
+          "source": "text",
+          "colour": "orange"
+        },
+        {
+          "id": "kitchen",
+          "label": "kitchen",
+          "spoken": "kitchen",
+          "symbol": null,
+          "source": "text",
+          "colour": "orange"
+        },
+        {
+          "id": "bedroom",
+          "label": "bedroom",
+          "spoken": "bedroom",
+          "symbol": null,
+          "source": "text",
+          "colour": "orange"
+        },
+        {
+          "id": "backyard",
+          "label": "backyard",
+          "spoken": "backyard",
+          "symbol": "mulberry/backyard",
+          "source": "mulberry",
+          "colour": "orange"
         },
         {
           "id": "car",
           "label": "car",
           "spoken": "car",
           "symbol": "mulberry/car",
-          "source": "mulberry"
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "bus",
+          "label": "bus",
+          "spoken": "bus",
+          "symbol": "mulberry/bus",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "train",
+          "label": "train",
+          "spoken": "train",
+          "symbol": "mulberry/train",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "tram",
+          "label": "tram",
+          "spoken": "tram",
+          "symbol": "openmoji/tram",
+          "source": "openmoji",
+          "colour": "orange"
+        },
+        {
+          "id": "oval",
+          "label": "oval",
+          "spoken": "oval",
+          "symbol": null,
+          "source": "text",
+          "colour": "orange"
+        },
+        {
+          "id": "cafe",
+          "label": "cafe",
+          "spoken": "cafe",
+          "symbol": "mulberry/cafe",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "zoo",
+          "label": "zoo",
+          "spoken": "zoo",
+          "symbol": null,
+          "source": "text",
+          "colour": "orange"
+        },
+        {
+          "id": "farm",
+          "label": "farm",
+          "spoken": "farm",
+          "symbol": null,
+          "source": "text",
+          "colour": "orange"
+        },
+        {
+          "id": "work",
+          "label": "work",
+          "spoken": "work",
+          "symbol": "mulberry/work",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "outside",
+          "label": "outside",
+          "spoken": "outside",
+          "symbol": "mulberry/outside",
+          "source": "mulberry",
+          "colour": "grey"
+        },
+        {
+          "id": "inside",
+          "label": "inside",
+          "spoken": "inside",
+          "symbol": "mulberry/inside",
+          "source": "mulberry",
+          "colour": "grey"
         }
       ]
     },
     {
-      "id": "body",
-      "label": "Body and health",
-      "colour": "noun",
+      "id": "food-and-drink",
+      "label": "Food and drink",
+      "colour": "orange",
       "words": [
         {
-          "id": "head",
-          "label": "head",
-          "spoken": "head",
-          "symbol": "mulberry/head",
-          "source": "mulberry"
+          "id": "eat",
+          "label": "eat",
+          "spoken": "eat",
+          "symbol": "mulberry/eat",
+          "source": "mulberry",
+          "colour": "green"
         },
         {
-          "id": "tummy",
-          "label": "tummy",
-          "spoken": "tummy",
-          "symbol": "mulberry/tummy",
-          "source": "mulberry"
+          "id": "drink",
+          "label": "drink",
+          "spoken": "drink",
+          "symbol": "mulberry/drink",
+          "source": "mulberry",
+          "colour": "green"
         },
         {
-          "id": "hand",
-          "label": "hand",
-          "spoken": "hand",
-          "symbol": "openmoji/hand",
-          "source": "openmoji"
+          "id": "breakfast",
+          "label": "breakfast",
+          "spoken": "breakfast",
+          "symbol": "mulberry/breakfast",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "lunch",
+          "label": "lunch",
+          "spoken": "lunch",
+          "symbol": "mulberry/lunch",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "dinner",
+          "label": "dinner",
+          "spoken": "dinner",
+          "symbol": "mulberry/dinner",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "snack",
+          "label": "snack",
+          "spoken": "snack",
+          "symbol": null,
+          "source": "text",
+          "colour": "orange"
+        },
+        {
+          "id": "water",
+          "label": "water",
+          "spoken": "water",
+          "symbol": "mulberry/water",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "milk",
+          "label": "milk",
+          "spoken": "milk",
+          "symbol": "mulberry/milk",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "juice",
+          "label": "juice",
+          "spoken": "juice",
+          "symbol": "mulberry/juice",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "tea",
+          "label": "tea",
+          "spoken": "tea",
+          "symbol": "mulberry/tea",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "cordial",
+          "label": "cordial",
+          "spoken": "cordial",
+          "symbol": null,
+          "source": "text",
+          "colour": "orange"
+        },
+        {
+          "id": "biscuit",
+          "label": "biscuit",
+          "spoken": "biscuit",
+          "symbol": "mulberry/biscuit",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "cake",
+          "label": "cake",
+          "spoken": "cake",
+          "symbol": "mulberry/cake",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "sandwich",
+          "label": "sandwich",
+          "spoken": "sandwich",
+          "symbol": "mulberry/sandwich",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "toast",
+          "label": "toast",
+          "spoken": "toast",
+          "symbol": "mulberry/toast",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "fruit",
+          "label": "fruit",
+          "spoken": "fruit",
+          "symbol": "mulberry/fruit",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "apple",
+          "label": "apple",
+          "spoken": "apple",
+          "symbol": "mulberry/apple",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "banana",
+          "label": "banana",
+          "spoken": "banana",
+          "symbol": "mulberry/banana",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "orange",
+          "label": "orange",
+          "spoken": "orange",
+          "symbol": "mulberry/orange",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "yoghurt",
+          "label": "yoghurt",
+          "spoken": "yoghurt",
+          "symbol": "mulberry/yoghurt",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "cheese",
+          "label": "cheese",
+          "spoken": "cheese",
+          "symbol": "mulberry/cheese",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "bread",
+          "label": "bread",
+          "spoken": "bread",
+          "symbol": "mulberry/bread",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "vegemite",
+          "label": "vegemite",
+          "spoken": "vegemite",
+          "symbol": "mulberry/vegemite",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "cereal",
+          "label": "cereal",
+          "spoken": "cereal",
+          "symbol": "mulberry/cereal",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "spaghetti",
+          "label": "spaghetti",
+          "spoken": "spaghetti",
+          "symbol": "mulberry/spaghetti",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "rice",
+          "label": "rice",
+          "spoken": "rice",
+          "symbol": "mulberry/rice",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "chicken",
+          "label": "chicken",
+          "spoken": "chicken",
+          "symbol": "mulberry/chicken",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "sausage",
+          "label": "sausage",
+          "spoken": "sausage",
+          "symbol": "mulberry/sausage",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "meat-pie",
+          "label": "meat pie",
+          "spoken": "meat pie",
+          "symbol": "mulberry/meat-pie",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "sausage-roll",
+          "label": "sausage roll",
+          "spoken": "sausage roll",
+          "symbol": "mulberry/sausage-roll",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "chips",
+          "label": "chips",
+          "spoken": "chips",
+          "symbol": "mulberry/chips",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "potato",
+          "label": "potato",
+          "spoken": "potato",
+          "symbol": "mulberry/potato",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "carrot",
+          "label": "carrot",
+          "spoken": "carrot",
+          "symbol": "mulberry/carrot",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "tomato",
+          "label": "tomato",
+          "spoken": "tomato",
+          "symbol": "mulberry/tomato",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "lolly",
+          "label": "lolly",
+          "spoken": "lolly",
+          "symbol": "mulberry/lolly",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "ice-cream",
+          "label": "ice cream",
+          "spoken": "ice cream",
+          "symbol": "mulberry/ice-cream",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "ice-block",
+          "label": "ice-block",
+          "spoken": "ice-block",
+          "symbol": "mulberry/ice-block",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "hungry",
+          "label": "hungry",
+          "spoken": "hungry",
+          "symbol": "mulberry/hungry",
+          "source": "mulberry",
+          "colour": "blue"
+        },
+        {
+          "id": "thirsty",
+          "label": "thirsty",
+          "spoken": "thirsty",
+          "symbol": "mulberry/thirsty",
+          "source": "mulberry",
+          "colour": "blue"
+        }
+      ]
+    },
+    {
+      "id": "feelings",
+      "label": "Feelings",
+      "colour": "blue",
+      "words": [
+        {
+          "id": "happy",
+          "label": "happy",
+          "spoken": "happy",
+          "symbol": "openmoji/happy",
+          "source": "openmoji",
+          "colour": "blue"
+        },
+        {
+          "id": "sad",
+          "label": "sad",
+          "spoken": "sad",
+          "symbol": "openmoji/sad",
+          "source": "openmoji",
+          "colour": "blue"
+        },
+        {
+          "id": "angry",
+          "label": "angry",
+          "spoken": "angry",
+          "symbol": "openmoji/angry",
+          "source": "openmoji",
+          "colour": "blue"
+        },
+        {
+          "id": "scared",
+          "label": "scared",
+          "spoken": "scared",
+          "symbol": "openmoji/scared",
+          "source": "openmoji",
+          "colour": "blue"
+        },
+        {
+          "id": "tired",
+          "label": "tired",
+          "spoken": "tired",
+          "symbol": "openmoji/tired",
+          "source": "openmoji",
+          "colour": "blue"
+        },
+        {
+          "id": "sick",
+          "label": "sick",
+          "spoken": "sick",
+          "symbol": "openmoji/sick",
+          "source": "openmoji",
+          "colour": "blue"
+        },
+        {
+          "id": "hurt",
+          "label": "hurt",
+          "spoken": "hurt",
+          "symbol": "openmoji/hurt",
+          "source": "openmoji",
+          "colour": "blue"
+        },
+        {
+          "id": "love",
+          "label": "love",
+          "spoken": "love",
+          "symbol": "openmoji/love",
+          "source": "openmoji",
+          "colour": "green"
+        },
+        {
+          "id": "excited",
+          "label": "excited",
+          "spoken": "excited",
+          "symbol": "openmoji/excited",
+          "source": "openmoji",
+          "colour": "blue"
+        },
+        {
+          "id": "silly",
+          "label": "silly",
+          "spoken": "silly",
+          "symbol": "openmoji/silly",
+          "source": "openmoji",
+          "colour": "blue"
+        },
+        {
+          "id": "bored",
+          "label": "bored",
+          "spoken": "bored",
+          "symbol": "openmoji/bored",
+          "source": "openmoji",
+          "colour": "blue"
+        },
+        {
+          "id": "calm",
+          "label": "calm",
+          "spoken": "calm",
+          "symbol": "openmoji/calm",
+          "source": "openmoji",
+          "colour": "blue"
+        },
+        {
+          "id": "worried",
+          "label": "worried",
+          "spoken": "worried",
+          "symbol": "openmoji/worried",
+          "source": "openmoji",
+          "colour": "blue"
+        },
+        {
+          "id": "proud",
+          "label": "proud",
+          "spoken": "proud",
+          "symbol": "openmoji/proud",
+          "source": "openmoji",
+          "colour": "blue"
+        },
+        {
+          "id": "grumpy",
+          "label": "grumpy",
+          "spoken": "grumpy",
+          "symbol": "openmoji/grumpy",
+          "source": "openmoji",
+          "colour": "blue"
+        },
+        {
+          "id": "surprised",
+          "label": "surprised",
+          "spoken": "surprised",
+          "symbol": "openmoji/surprised",
+          "source": "openmoji",
+          "colour": "blue"
+        },
+        {
+          "id": "hot",
+          "label": "hot",
+          "spoken": "hot",
+          "symbol": "openmoji/hot",
+          "source": "openmoji",
+          "colour": "blue"
+        },
+        {
+          "id": "cold",
+          "label": "cold",
+          "spoken": "cold",
+          "symbol": "openmoji/cold",
+          "source": "openmoji",
+          "colour": "blue"
+        },
+        {
+          "id": "yuck",
+          "label": "yuck",
+          "spoken": "yuck",
+          "symbol": "openmoji/yuck",
+          "source": "openmoji",
+          "colour": "pink"
+        },
+        {
+          "id": "yum",
+          "label": "yum",
+          "spoken": "yum",
+          "symbol": "openmoji/yum",
+          "source": "openmoji",
+          "colour": "pink"
         },
         {
           "id": "hurts",
           "label": "hurts",
           "spoken": "hurts",
           "symbol": "openmoji/hurts",
-          "source": "openmoji"
+          "source": "openmoji",
+          "colour": "green"
+        },
+        {
+          "id": "wait",
+          "label": "wait",
+          "spoken": "wait",
+          "symbol": "mulberry/wait",
+          "source": "mulberry",
+          "colour": "green"
+        },
+        {
+          "id": "funny",
+          "label": "funny",
+          "spoken": "funny",
+          "symbol": "openmoji/funny",
+          "source": "openmoji",
+          "colour": "blue"
+        }
+      ]
+    },
+    {
+      "id": "activities",
+      "label": "Activities",
+      "colour": "orange",
+      "words": [
+        {
+          "id": "read",
+          "label": "read",
+          "spoken": "read",
+          "symbol": "mulberry/read",
+          "source": "mulberry",
+          "colour": "green"
+        },
+        {
+          "id": "book",
+          "label": "book",
+          "spoken": "book",
+          "symbol": "openmoji/book",
+          "source": "openmoji",
+          "colour": "orange"
+        },
+        {
+          "id": "toy",
+          "label": "toy",
+          "spoken": "toy",
+          "symbol": "openmoji/toy",
+          "source": "openmoji",
+          "colour": "orange"
+        },
+        {
+          "id": "ball",
+          "label": "ball",
+          "spoken": "ball",
+          "symbol": "mulberry/ball",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "bike",
+          "label": "bike",
+          "spoken": "bike",
+          "symbol": "openmoji/bike",
+          "source": "openmoji",
+          "colour": "orange"
+        },
+        {
+          "id": "swim",
+          "label": "swim",
+          "spoken": "swim",
+          "symbol": "mulberry/swim",
+          "source": "mulberry",
+          "colour": "green"
+        },
+        {
+          "id": "run",
+          "label": "run",
+          "spoken": "run",
+          "symbol": "mulberry/run",
+          "source": "mulberry",
+          "colour": "green"
+        },
+        {
+          "id": "walk",
+          "label": "walk",
+          "spoken": "walk",
+          "symbol": "mulberry/walk",
+          "source": "mulberry",
+          "colour": "green"
+        },
+        {
+          "id": "jump",
+          "label": "jump",
+          "spoken": "jump",
+          "symbol": "mulberry/jump",
+          "source": "mulberry",
+          "colour": "green"
+        },
+        {
+          "id": "dance",
+          "label": "dance",
+          "spoken": "dance",
+          "symbol": "mulberry/dance",
+          "source": "mulberry",
+          "colour": "green"
+        },
+        {
+          "id": "sing",
+          "label": "sing",
+          "spoken": "sing",
+          "symbol": "mulberry/sing",
+          "source": "mulberry",
+          "colour": "green"
+        },
+        {
+          "id": "music",
+          "label": "music",
+          "spoken": "music",
+          "symbol": "mulberry/music",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "tv",
+          "label": "TV",
+          "spoken": "TV",
+          "symbol": "mulberry/tv",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "ipad",
+          "label": "iPad",
+          "spoken": "iPad",
+          "symbol": "openmoji/ipad",
+          "source": "openmoji",
+          "colour": "orange"
+        },
+        {
+          "id": "game",
+          "label": "game",
+          "spoken": "game",
+          "symbol": "openmoji/game",
+          "source": "openmoji",
+          "colour": "orange"
+        },
+        {
+          "id": "draw",
+          "label": "draw",
+          "spoken": "draw",
+          "symbol": "mulberry/draw",
+          "source": "mulberry",
+          "colour": "green"
+        },
+        {
+          "id": "colour",
+          "label": "colour",
+          "spoken": "colour",
+          "symbol": "mulberry/colour",
+          "source": "mulberry",
+          "colour": "green"
+        },
+        {
+          "id": "paint",
+          "label": "paint",
+          "spoken": "paint",
+          "symbol": "mulberry/paint",
+          "source": "mulberry",
+          "colour": "green"
+        },
+        {
+          "id": "cut",
+          "label": "cut",
+          "spoken": "cut",
+          "symbol": "mulberry/cut",
+          "source": "mulberry",
+          "colour": "green"
+        },
+        {
+          "id": "build",
+          "label": "build",
+          "spoken": "build",
+          "symbol": "mulberry/build",
+          "source": "mulberry",
+          "colour": "green"
+        },
+        {
+          "id": "footy",
+          "label": "footy",
+          "spoken": "footy",
+          "symbol": "openmoji/footy",
+          "source": "openmoji",
+          "colour": "orange"
+        },
+        {
+          "id": "soccer",
+          "label": "soccer",
+          "spoken": "soccer",
+          "symbol": "openmoji/soccer",
+          "source": "openmoji",
+          "colour": "orange"
+        },
+        {
+          "id": "cricket",
+          "label": "cricket",
+          "spoken": "cricket",
+          "symbol": "mulberry/cricket",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "swing",
+          "label": "swing",
+          "spoken": "swing",
+          "symbol": "mulberry/swing",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "slide",
+          "label": "slide",
+          "spoken": "slide",
+          "symbol": "mulberry/slide",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "trampoline",
+          "label": "trampoline",
+          "spoken": "trampoline",
+          "symbol": "mulberry/trampoline",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "puzzle",
+          "label": "puzzle",
+          "spoken": "puzzle",
+          "symbol": "openmoji/puzzle",
+          "source": "openmoji",
+          "colour": "orange"
+        },
+        {
+          "id": "blocks",
+          "label": "blocks",
+          "spoken": "blocks",
+          "symbol": "openmoji/blocks",
+          "source": "openmoji",
+          "colour": "orange"
+        },
+        {
+          "id": "listen",
+          "label": "listen",
+          "spoken": "listen",
+          "symbol": "openmoji/listen",
+          "source": "openmoji",
+          "colour": "green"
+        },
+        {
+          "id": "watch",
+          "label": "watch",
+          "spoken": "watch",
+          "symbol": "mulberry/watch",
+          "source": "mulberry",
+          "colour": "green"
+        },
+        {
+          "id": "sport",
+          "label": "sport",
+          "spoken": "sport",
+          "symbol": "openmoji/sport",
+          "source": "openmoji",
+          "colour": "orange"
+        }
+      ]
+    },
+    {
+      "id": "school",
+      "label": "School",
+      "colour": "orange",
+      "words": [
+        {
+          "id": "class",
+          "label": "class",
+          "spoken": "class",
+          "symbol": "mulberry/class",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "bag",
+          "label": "bag",
+          "spoken": "bag",
+          "symbol": "mulberry/bag",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "pencil",
+          "label": "pencil",
+          "spoken": "pencil",
+          "symbol": "mulberry/pencil",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "crayon",
+          "label": "crayon",
+          "spoken": "crayon",
+          "symbol": "mulberry/crayon",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "scissors",
+          "label": "scissors",
+          "spoken": "scissors",
+          "symbol": "mulberry/scissors",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "paper",
+          "label": "paper",
+          "spoken": "paper",
+          "symbol": "mulberry/paper",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "computer",
+          "label": "computer",
+          "spoken": "computer",
+          "symbol": "mulberry/computer",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "desk",
+          "label": "desk",
+          "spoken": "desk",
+          "symbol": "mulberry/desk",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "chair",
+          "label": "chair",
+          "spoken": "chair",
+          "symbol": "mulberry/chair",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "mat",
+          "label": "mat",
+          "spoken": "mat",
+          "symbol": null,
+          "source": "text",
+          "colour": "orange"
+        },
+        {
+          "id": "maths",
+          "label": "maths",
+          "spoken": "maths",
+          "symbol": "mulberry/maths",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "art",
+          "label": "art",
+          "spoken": "art",
+          "symbol": "mulberry/art",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "recess",
+          "label": "recess",
+          "spoken": "recess",
+          "symbol": "mulberry/recess",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "homework",
+          "label": "homework",
+          "spoken": "homework",
+          "symbol": null,
+          "source": "text",
+          "colour": "orange"
+        },
+        {
+          "id": "sticker",
+          "label": "sticker",
+          "spoken": "sticker",
+          "symbol": "mulberry/sticker",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "line-up",
+          "label": "line up",
+          "spoken": "line up",
+          "symbol": "mulberry/line-up",
+          "source": "mulberry",
+          "colour": "green"
+        },
+        {
+          "id": "pack-away",
+          "label": "pack away",
+          "spoken": "pack away",
+          "symbol": "mulberry/pack-away",
+          "source": "mulberry",
+          "colour": "green"
+        },
+        {
+          "id": "classroom",
+          "label": "classroom",
+          "spoken": "classroom",
+          "symbol": "mulberry/classroom",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "principal",
+          "label": "principal",
+          "spoken": "principal",
+          "symbol": "mulberry/principal",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "hat",
+          "label": "hat",
+          "spoken": "hat",
+          "symbol": "mulberry/hat",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "lunchbox",
+          "label": "lunchbox",
+          "spoken": "lunchbox",
+          "symbol": "mulberry/lunchbox",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "drink-bottle",
+          "label": "drink bottle",
+          "spoken": "drink bottle",
+          "symbol": null,
+          "source": "text",
+          "colour": "orange"
+        }
+      ]
+    },
+    {
+      "id": "home",
+      "label": "Home",
+      "colour": "orange",
+      "words": [
+        {
+          "id": "house",
+          "label": "house",
+          "spoken": "house",
+          "symbol": "mulberry/house",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "door",
+          "label": "door",
+          "spoken": "door",
+          "symbol": "mulberry/door",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "window",
+          "label": "window",
+          "spoken": "window",
+          "symbol": "mulberry/window",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "table",
+          "label": "table",
+          "spoken": "table",
+          "symbol": "mulberry/table",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "bed",
+          "label": "bed",
+          "spoken": "bed",
+          "symbol": "openmoji/bed",
+          "source": "openmoji",
+          "colour": "orange"
+        },
+        {
+          "id": "sofa",
+          "label": "sofa",
+          "spoken": "sofa",
+          "symbol": "mulberry/sofa",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "fridge",
+          "label": "fridge",
+          "spoken": "fridge",
+          "symbol": "mulberry/fridge",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "stove",
+          "label": "stove",
+          "spoken": "stove",
+          "symbol": "mulberry/stove",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "plate",
+          "label": "plate",
+          "spoken": "plate",
+          "symbol": "mulberry/plate",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "bowl",
+          "label": "bowl",
+          "spoken": "bowl",
+          "symbol": "mulberry/bowl",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "cup",
+          "label": "cup",
+          "spoken": "cup",
+          "symbol": "mulberry/cup",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "spoon",
+          "label": "spoon",
+          "spoken": "spoon",
+          "symbol": "mulberry/spoon",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "fork",
+          "label": "fork",
+          "spoken": "fork",
+          "symbol": "mulberry/fork",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "knife",
+          "label": "knife",
+          "spoken": "knife",
+          "symbol": "mulberry/knife",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "bath",
+          "label": "bath",
+          "spoken": "bath",
+          "symbol": "mulberry/bath",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "shower",
+          "label": "shower",
+          "spoken": "shower",
+          "symbol": "mulberry/shower",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "toothbrush",
+          "label": "toothbrush",
+          "spoken": "toothbrush",
+          "symbol": "mulberry/toothbrush",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "soap",
+          "label": "soap",
+          "spoken": "soap",
+          "symbol": "mulberry/soap",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "towel",
+          "label": "towel",
+          "spoken": "towel",
+          "symbol": "mulberry/towel",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "clothes",
+          "label": "clothes",
+          "spoken": "clothes",
+          "symbol": "mulberry/clothes",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "shirt",
+          "label": "shirt",
+          "spoken": "shirt",
+          "symbol": "mulberry/shirt",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "pants",
+          "label": "pants",
+          "spoken": "pants",
+          "symbol": "mulberry/pants",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "dress",
+          "label": "dress",
+          "spoken": "dress",
+          "symbol": "mulberry/dress",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "shoes",
+          "label": "shoes",
+          "spoken": "shoes",
+          "symbol": "mulberry/shoes",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "socks",
+          "label": "socks",
+          "spoken": "socks",
+          "symbol": "mulberry/socks",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "jumper",
+          "label": "jumper",
+          "spoken": "jumper",
+          "symbol": "mulberry/jumper",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "jacket",
+          "label": "jacket",
+          "spoken": "jacket",
+          "symbol": "mulberry/jacket",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "bin",
+          "label": "bin",
+          "spoken": "bin",
+          "symbol": "mulberry/bin",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "key",
+          "label": "key",
+          "spoken": "key",
+          "symbol": "openmoji/key",
+          "source": "openmoji",
+          "colour": "orange"
+        },
+        {
+          "id": "phone",
+          "label": "phone",
+          "spoken": "phone",
+          "symbol": "mulberry/phone",
+          "source": "mulberry",
+          "colour": "orange"
+        }
+      ]
+    },
+    {
+      "id": "body-and-health",
+      "label": "Body and health",
+      "colour": "orange",
+      "words": [
+        {
+          "id": "body",
+          "label": "body",
+          "spoken": "body",
+          "symbol": "mulberry/body",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "head",
+          "label": "head",
+          "spoken": "head",
+          "symbol": "mulberry/head",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "hair",
+          "label": "hair",
+          "spoken": "hair",
+          "symbol": "mulberry/hair",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "eye",
+          "label": "eye",
+          "spoken": "eye",
+          "symbol": "mulberry/eye",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "ear",
+          "label": "ear",
+          "spoken": "ear",
+          "symbol": "mulberry/ear",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "nose",
+          "label": "nose",
+          "spoken": "nose",
+          "symbol": "openmoji/nose",
+          "source": "openmoji",
+          "colour": "orange"
+        },
+        {
+          "id": "mouth",
+          "label": "mouth",
+          "spoken": "mouth",
+          "symbol": "mulberry/mouth",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "tooth",
+          "label": "tooth",
+          "spoken": "tooth",
+          "symbol": "mulberry/tooth",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "tongue",
+          "label": "tongue",
+          "spoken": "tongue",
+          "symbol": "mulberry/tongue",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "neck",
+          "label": "neck",
+          "spoken": "neck",
+          "symbol": "mulberry/neck",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "arm",
+          "label": "arm",
+          "spoken": "arm",
+          "symbol": "mulberry/arm",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "hand",
+          "label": "hand",
+          "spoken": "hand",
+          "symbol": "openmoji/hand",
+          "source": "openmoji",
+          "colour": "orange"
+        },
+        {
+          "id": "finger",
+          "label": "finger",
+          "spoken": "finger",
+          "symbol": "mulberry/finger",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "tummy",
+          "label": "tummy",
+          "spoken": "tummy",
+          "symbol": "mulberry/tummy",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "back",
+          "label": "back",
+          "spoken": "back",
+          "symbol": "mulberry/back",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "leg",
+          "label": "leg",
+          "spoken": "leg",
+          "symbol": "mulberry/leg",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "foot",
+          "label": "foot",
+          "spoken": "foot",
+          "symbol": "mulberry/foot",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "toes",
+          "label": "toes",
+          "spoken": "toes",
+          "symbol": null,
+          "source": "text",
+          "colour": "orange"
         },
         {
           "id": "medicine",
           "label": "medicine",
           "spoken": "medicine",
           "symbol": "mulberry/medicine",
-          "source": "mulberry"
+          "source": "mulberry",
+          "colour": "orange"
         },
         {
-          "id": "hot",
-          "label": "hot",
-          "spoken": "hot",
-          "symbol": "mulberry/hot",
-          "source": "mulberry"
-        }
-      ]
-    },
-    {
-      "id": "social",
-      "label": "Social",
-      "colour": "social",
-      "words": [
-        {
-          "id": "hello",
-          "label": "hello",
-          "spoken": "hello",
-          "symbol": "mulberry/hello",
-          "source": "mulberry"
+          "id": "plaster",
+          "label": "plaster",
+          "spoken": "plaster",
+          "symbol": "openmoji/plaster",
+          "source": "openmoji",
+          "colour": "orange"
         },
         {
-          "id": "goodbye",
-          "label": "goodbye",
-          "spoken": "goodbye",
-          "symbol": "openmoji/goodbye",
-          "source": "openmoji"
+          "id": "wash",
+          "label": "wash",
+          "spoken": "wash",
+          "symbol": "mulberry/wash",
+          "source": "mulberry",
+          "colour": "green"
         },
         {
-          "id": "please",
-          "label": "please",
-          "spoken": "please",
-          "symbol": null,
-          "source": "text"
+          "id": "sleep",
+          "label": "sleep",
+          "spoken": "sleep",
+          "symbol": "mulberry/sleep",
+          "source": "mulberry",
+          "colour": "green"
         },
         {
-          "id": "thank-you",
-          "label": "thank you",
-          "spoken": "thank you",
-          "symbol": null,
-          "source": "text"
+          "id": "sit",
+          "label": "sit",
+          "spoken": "sit",
+          "symbol": "mulberry/sit",
+          "source": "mulberry",
+          "colour": "green"
         },
         {
-          "id": "sorry",
-          "label": "sorry",
-          "spoken": "sorry",
-          "symbol": "openmoji/sorry",
-          "source": "openmoji"
-        },
-        {
-          "id": "yes",
-          "label": "yes",
-          "spoken": "yes",
-          "symbol": "openmoji/yes",
-          "source": "openmoji"
-        },
-        {
-          "id": "no",
-          "label": "no",
-          "spoken": "no",
-          "symbol": "openmoji/no",
-          "source": "openmoji"
+          "id": "stand",
+          "label": "stand",
+          "spoken": "stand",
+          "symbol": "mulberry/stand",
+          "source": "mulberry",
+          "colour": "green"
         }
       ]
     }

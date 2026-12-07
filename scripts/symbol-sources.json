@@ -1,0 +1,29 @@
+{
+  "sources": {
+    "mulberry": {
+      "name": "Mulberry Symbols",
+      "version": "3.6.1",
+      "url": "https://mulberrysymbols.org",
+      "repository": "https://github.com/mulberrysymbols/mulberry-symbols",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "credit": "Mulberry Symbols by Steve Lee are licenced under the Creative Commons Attribution-ShareAlike 4.0 License. See https://mulberrysymbols.org for details."
+    },
+    "openmoji": {
+      "name": "OpenMoji",
+      "version": "17.0.0",
+      "url": "https://openmoji.org",
+      "repository": "https://github.com/hfg-gmuend/openmoji",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "credit": "All emojis designed by OpenMoji – the open-source emoji and icon project. License: CC BY-SA 4.0",
+      "attributionUrl": "https://openmoji.org/faq/"
+    }
+  },
+  "qualityLevels": {
+    "exact": "Same word or concept",
+    "good": "Right concept in a different form (gendered, verb form, singular/plural)",
+    "weak": "Approximation that may need review",
+    "none": "No suitable symbol in Mulberry or OpenMoji (or deliberately not used); styled text-only button"
+  }
+}
