@@ -212,12 +212,12 @@
       }
     },
     "about.symbols.body": {
-      "comment": "About: Mulberry attribution (wording suggested by the publisher of the symbols)",
+      "comment": "About: Mulberry attribution (text supplied by mulberrysymbols.org)",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mulberry Symbols by Steve Lee are licensed under the Creative Commons Attribution-ShareAlike 4.0 License. See https://mulberrysymbols.org for details."
+            "value": "Mulberry Symbols by Steve Lee are licenced under the Creative Commons Attribution-ShareAlike 4.0 License. See https://mulberrysymbols.org for details."
           }
         }
       }
@@ -234,12 +234,12 @@
       }
     },
     "about.vocabulary.body": {
-      "comment": "About: Project Core attribution",
+      "comment": "About: Project Core attribution (credit line from project-core.com)",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The home board is informed by the Universal Core vocabulary from Project Core, which is licensed under the Creative Commons Attribution-ShareAlike 4.0 License. The board layout in this app is original."
+            "value": "The 36 core words on the home board are the Universal Core vocabulary from Project Core. © 2026 by the Center for Literacy and Disability Studies, Department of Health Sciences, School of Medicine, UNC-Chapel Hill is licensed under CC BY-SA 4.0. See https://project-core.com/communication-systems/ for details. The board layout in this app is original."
           }
         }
       }
@@ -251,6 +251,39 @@
           "stringUnit": {
             "state": "translated",
             "value": "Version %@"
+          }
+        }
+      }
+    },
+    "message.hint": {
+      "comment": "VoiceOver hint on the message bar (tapping it speaks the message)",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Double-tap to speak the message"
+          }
+        }
+      }
+    },
+    "delete.button": {
+      "comment": "Button label: removes the last word from the message",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete last word"
+          }
+        }
+      }
+    },
+    "clear.button": {
+      "comment": "Button label: empties the message",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear message"
           }
         }
       }

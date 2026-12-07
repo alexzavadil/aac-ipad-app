@@ -45,6 +45,9 @@ final class BoardViewModel: ObservableObject {
 
     var canSpeak: Bool { !message.isEmpty }
 
+    /// Delete and Clear are only useful when there is something in the bar.
+    var canEdit: Bool { !message.isEmpty }
+
     // MARK: Actions
 
     /// A cell was tapped: add its word to the bar, and speak it if speak-on-select is on.
@@ -59,6 +62,18 @@ final class BoardViewModel: ObservableObject {
     func speakMessage() {
         guard canSpeak else { return }
         speaker.speak(spokenMessage)
+    }
+
+    /// Removes the last word from the message bar. Does not speak.
+    func deleteLastWord() {
+        guard !message.isEmpty else { return }
+        message.removeLast()
+    }
+
+    /// Empties the message bar and stops any speech in progress.
+    func clearMessage() {
+        speaker.stop()
+        message.removeAll()
     }
 
     // MARK: Grid
