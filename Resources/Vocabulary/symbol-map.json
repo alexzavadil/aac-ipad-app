@@ -1,0 +1,717 @@
+{
+  "schemaVersion": 1,
+  "status": "draft-pending-clinical-review",
+  "source": {
+    "name": "Mulberry Symbols",
+    "version": "3.6.1",
+    "url": "https://mulberrysymbols.org",
+    "repository": "https://github.com/mulberrysymbols/mulberry-symbols",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "credit": "Mulberry Symbols by Steve Lee are licensed under the Creative Commons Attribution-ShareAlike 4.0 License. See https://mulberrysymbols.org for details."
+  },
+  "qualityLevels": {
+    "exact": "Same word or concept",
+    "good": "Right concept in a different form (gendered, verb form, singular/plural)",
+    "weak": "Approximation that may need review",
+    "none": "No Mulberry symbol; the button shows text only"
+  },
+  "mappings": {
+    "i": {
+      "label": "I",
+      "folder": "core",
+      "file": null,
+      "asset": null,
+      "quality": "none",
+      "note": "Mulberry 'I' is the alphabet letter, not the pronoun"
+    },
+    "you": {
+      "label": "you",
+      "folder": "core",
+      "file": null,
+      "asset": null,
+      "quality": "none",
+      "note": "No pronoun symbols in Mulberry"
+    },
+    "want": {
+      "label": "want",
+      "folder": "core",
+      "file": "want_,_to.svg",
+      "asset": "mulberry/want",
+      "quality": "exact",
+      "note": ""
+    },
+    "like": {
+      "label": "like",
+      "folder": "core",
+      "file": null,
+      "asset": null,
+      "quality": "none",
+      "note": "No 'like' (verb of liking) symbol; 'desiring_*' faces mean wanting"
+    },
+    "he": {
+      "label": "he",
+      "folder": "core",
+      "file": null,
+      "asset": null,
+      "quality": "none",
+      "note": "No pronoun symbols; 'man_-_face' is an emotion face"
+    },
+    "she": {
+      "label": "she",
+      "folder": "core",
+      "file": null,
+      "asset": null,
+      "quality": "none",
+      "note": "No pronoun symbols; 'lady_-_face' is an emotion face"
+    },
+    "more": {
+      "label": "more",
+      "folder": "core",
+      "file": "more.svg",
+      "asset": "mulberry/more",
+      "quality": "exact",
+      "note": ""
+    },
+    "stop": {
+      "label": "stop",
+      "folder": "core",
+      "file": null,
+      "asset": null,
+      "quality": "none",
+      "note": "No stop symbol (only 'backstop')"
+    },
+    "not": {
+      "label": "not",
+      "folder": "core",
+      "file": null,
+      "asset": null,
+      "quality": "none",
+      "note": "No negation symbol"
+    },
+    "help": {
+      "label": "help",
+      "folder": "core",
+      "file": "help_,_to.svg",
+      "asset": "mulberry/help",
+      "quality": "exact",
+      "note": ""
+    },
+    "it": {
+      "label": "it",
+      "folder": "core",
+      "file": null,
+      "asset": null,
+      "quality": "none",
+      "note": "Only IT-assistant (computing) symbols"
+    },
+    "that": {
+      "label": "that",
+      "folder": "core",
+      "file": null,
+      "asset": null,
+      "quality": "none",
+      "note": "No demonstrative symbols"
+    },
+    "go": {
+      "label": "go",
+      "folder": "core",
+      "file": "go_,_to.svg",
+      "asset": "mulberry/go",
+      "quality": "exact",
+      "note": ""
+    },
+    "get": {
+      "label": "get",
+      "folder": "core",
+      "file": "get_,_to.svg",
+      "asset": "mulberry/get",
+      "quality": "exact",
+      "note": ""
+    },
+    "do": {
+      "label": "do",
+      "folder": "core",
+      "file": null,
+      "asset": null,
+      "quality": "none",
+      "note": "No 'do' symbol"
+    },
+    "finished": {
+      "label": "finished",
+      "folder": "core",
+      "file": "finish.svg",
+      "asset": "mulberry/finished",
+      "quality": "weak",
+      "note": "Shows an arrow entering a doorway/finish marker (Descriptive Direction); not obviously 'finished' or 'all done'"
+    },
+    "here": {
+      "label": "here",
+      "folder": "core",
+      "file": null,
+      "asset": null,
+      "quality": "none",
+      "note": "No 'here' symbol"
+    },
+    "in": {
+      "label": "in",
+      "folder": "core",
+      "file": "in.svg",
+      "asset": "mulberry/in",
+      "quality": "exact",
+      "note": ""
+    },
+    "can": {
+      "label": "can",
+      "folder": "core",
+      "file": null,
+      "asset": null,
+      "quality": "none",
+      "note": "Only 'can opener', 'tin can', 'watering can' (the noun)"
+    },
+    "look": {
+      "label": "look",
+      "folder": "core",
+      "file": "look_,_to.svg",
+      "asset": "mulberry/look",
+      "quality": "exact",
+      "note": ""
+    },
+    "what": {
+      "label": "what",
+      "folder": "core",
+      "file": "what.svg",
+      "asset": "mulberry/what",
+      "quality": "exact",
+      "note": ""
+    },
+    "good": {
+      "label": "good",
+      "folder": "core",
+      "file": "good.svg",
+      "asset": "mulberry/good",
+      "quality": "exact",
+      "note": ""
+    },
+    "on": {
+      "label": "on",
+      "folder": "core",
+      "file": "on.svg",
+      "asset": "mulberry/on",
+      "quality": "exact",
+      "note": ""
+    },
+    "up": {
+      "label": "up",
+      "folder": "core",
+      "file": "up.svg",
+      "asset": "mulberry/up",
+      "quality": "exact",
+      "note": ""
+    },
+    "make": {
+      "label": "make",
+      "folder": "core",
+      "file": "make_,_to.svg",
+      "asset": "mulberry/make",
+      "quality": "exact",
+      "note": ""
+    },
+    "put": {
+      "label": "put",
+      "folder": "core",
+      "file": "put_,_to.svg",
+      "asset": "mulberry/put",
+      "quality": "exact",
+      "note": ""
+    },
+    "turn": {
+      "label": "turn",
+      "folder": "core",
+      "file": "turn_,_to.svg",
+      "asset": "mulberry/turn",
+      "quality": "exact",
+      "note": ""
+    },
+    "open": {
+      "label": "open",
+      "folder": "core",
+      "file": "open_,_to.svg",
+      "asset": "mulberry/open",
+      "quality": "exact",
+      "note": "Verb form; 'open' (adjective) also exists"
+    },
+    "some": {
+      "label": "some",
+      "folder": "core",
+      "file": "some.svg",
+      "asset": "mulberry/some",
+      "quality": "exact",
+      "note": ""
+    },
+    "all": {
+      "label": "all",
+      "folder": "core",
+      "file": "every.svg",
+      "asset": "mulberry/all",
+      "quality": "weak",
+      "note": "'every' is the closest quantity symbol; no 'all'. 'whole' is another option"
+    },
+    "who": {
+      "label": "who",
+      "folder": "core",
+      "file": "who.svg",
+      "asset": "mulberry/who",
+      "quality": "exact",
+      "note": ""
+    },
+    "when": {
+      "label": "when",
+      "folder": "core",
+      "file": "when.svg",
+      "asset": "mulberry/when",
+      "quality": "exact",
+      "note": ""
+    },
+    "where": {
+      "label": "where",
+      "folder": "core",
+      "file": "where.svg",
+      "asset": "mulberry/where",
+      "quality": "exact",
+      "note": "Alternative: 'where_1'"
+    },
+    "why": {
+      "label": "why",
+      "folder": "core",
+      "file": "why.svg",
+      "asset": "mulberry/why",
+      "quality": "exact",
+      "note": ""
+    },
+    "same": {
+      "label": "same",
+      "folder": "core",
+      "file": "same.svg",
+      "asset": "mulberry/same",
+      "quality": "exact",
+      "note": ""
+    },
+    "different": {
+      "label": "different",
+      "folder": "core",
+      "file": null,
+      "asset": null,
+      "quality": "none",
+      "note": "No 'different' symbol"
+    },
+    "eat": {
+      "label": "eat",
+      "folder": "food",
+      "file": "eat_,_to.svg",
+      "asset": "mulberry/eat",
+      "quality": "exact",
+      "note": "Variants eat_1/eat_2 exist"
+    },
+    "drink": {
+      "label": "drink",
+      "folder": "food",
+      "file": "drink_,_to.svg",
+      "asset": "mulberry/drink",
+      "quality": "exact",
+      "note": ""
+    },
+    "water": {
+      "label": "water",
+      "folder": "food",
+      "file": "water.svg",
+      "asset": "mulberry/water",
+      "quality": "exact",
+      "note": ""
+    },
+    "juice": {
+      "label": "juice",
+      "folder": "food",
+      "file": "orange_juice.svg",
+      "asset": "mulberry/juice",
+      "quality": "weak",
+      "note": "Specific juice (orange); no generic juice symbol"
+    },
+    "milk": {
+      "label": "milk",
+      "folder": "food",
+      "file": "milk.svg",
+      "asset": "mulberry/milk",
+      "quality": "exact",
+      "note": ""
+    },
+    "biscuit": {
+      "label": "biscuit",
+      "folder": "food",
+      "file": "biscuit_chocolate_chip.svg",
+      "asset": "mulberry/biscuit",
+      "quality": "weak",
+      "note": "Specific biscuit (choc chip); no generic biscuit"
+    },
+    "hungry": {
+      "label": "hungry",
+      "folder": "food",
+      "file": "hungry.svg",
+      "asset": "mulberry/hungry",
+      "quality": "exact",
+      "note": ""
+    },
+    "thirsty": {
+      "label": "thirsty",
+      "folder": "food",
+      "file": "thirsty.svg",
+      "asset": "mulberry/thirsty",
+      "quality": "exact",
+      "note": ""
+    },
+    "happy": {
+      "label": "happy",
+      "folder": "feelings",
+      "file": "happy_lady.svg",
+      "asset": "mulberry/happy",
+      "quality": "good",
+      "note": "Gendered face; 'happy_man' also exists. Clinical Advisor may prefer a neutral face"
+    },
+    "sad": {
+      "label": "sad",
+      "folder": "feelings",
+      "file": "sad_lady.svg",
+      "asset": "mulberry/sad",
+      "quality": "good",
+      "note": "Gendered face; 'sad_man' also exists"
+    },
+    "angry": {
+      "label": "angry",
+      "folder": "feelings",
+      "file": "angry_lady.svg",
+      "asset": "mulberry/angry",
+      "quality": "good",
+      "note": "Gendered face; 'angry_man' also exists"
+    },
+    "tired": {
+      "label": "tired",
+      "folder": "feelings",
+      "file": "yawn_,_to.svg",
+      "asset": "mulberry/tired",
+      "quality": "weak",
+      "note": "Yawning, not 'tired' as such"
+    },
+    "sick": {
+      "label": "sick",
+      "folder": "feelings",
+      "file": "thermometer.svg",
+      "asset": "mulberry/sick",
+      "quality": "weak",
+      "note": "Thermometer suggests illness/fever; no 'sick' symbol"
+    },
+    "scared": {
+      "label": "scared",
+      "folder": "feelings",
+      "file": "afraid_lady.svg",
+      "asset": "mulberry/scared",
+      "quality": "good",
+      "note": "Gendered face; 'afraid_man' also exists"
+    },
+    "mum": {
+      "label": "mum",
+      "folder": "people",
+      "file": "mum_parent.svg",
+      "asset": "mulberry/mum",
+      "quality": "exact",
+      "note": ""
+    },
+    "dad": {
+      "label": "dad",
+      "folder": "people",
+      "file": "dad_parent.svg",
+      "asset": "mulberry/dad",
+      "quality": "exact",
+      "note": ""
+    },
+    "teacher": {
+      "label": "teacher",
+      "folder": "people",
+      "file": "teacher_1a.svg",
+      "asset": "mulberry/teacher",
+      "quality": "good",
+      "note": "Person variants 1a/1b/2a/2b; pick one"
+    },
+    "friend": {
+      "label": "friend",
+      "folder": "people",
+      "file": null,
+      "asset": null,
+      "quality": "none",
+      "note": "No friend symbol"
+    },
+    "brother": {
+      "label": "brother",
+      "folder": "people",
+      "file": "brother.svg",
+      "asset": "mulberry/brother",
+      "quality": "exact",
+      "note": ""
+    },
+    "sister": {
+      "label": "sister",
+      "folder": "people",
+      "file": "sister.svg",
+      "asset": "mulberry/sister",
+      "quality": "exact",
+      "note": ""
+    },
+    "home": {
+      "label": "home",
+      "folder": "places",
+      "file": "house.svg",
+      "asset": "mulberry/home",
+      "quality": "good",
+      "note": "'house' (building) used for 'home'"
+    },
+    "school": {
+      "label": "school",
+      "folder": "places",
+      "file": "school.svg",
+      "asset": "mulberry/school",
+      "quality": "exact",
+      "note": ""
+    },
+    "church": {
+      "label": "church",
+      "folder": "places",
+      "file": "church.svg",
+      "asset": "mulberry/church",
+      "quality": "exact",
+      "note": "Building symbol; Clinical Advisor/PM to confirm it suits the church context"
+    },
+    "toilet": {
+      "label": "toilet",
+      "folder": "places",
+      "file": "toilet.svg",
+      "asset": "mulberry/toilet",
+      "quality": "exact",
+      "note": ""
+    },
+    "outside": {
+      "label": "outside",
+      "folder": "places",
+      "file": "outside.svg",
+      "asset": "mulberry/outside",
+      "quality": "exact",
+      "note": ""
+    },
+    "shops": {
+      "label": "shops",
+      "folder": "places",
+      "file": "shop.svg",
+      "asset": "mulberry/shops",
+      "quality": "good",
+      "note": "Singular shop symbol"
+    },
+    "play": {
+      "label": "play",
+      "folder": "actions",
+      "file": "play_,_to.svg",
+      "asset": "mulberry/play",
+      "quality": "exact",
+      "note": ""
+    },
+    "read": {
+      "label": "read",
+      "folder": "actions",
+      "file": "read_,_to.svg",
+      "asset": "mulberry/read",
+      "quality": "exact",
+      "note": "Variants read_2/read_3 exist"
+    },
+    "sing": {
+      "label": "sing",
+      "folder": "actions",
+      "file": "sing_,_to.svg",
+      "asset": "mulberry/sing",
+      "quality": "exact",
+      "note": ""
+    },
+    "watch": {
+      "label": "watch",
+      "folder": "actions",
+      "file": "watch_,_to.svg",
+      "asset": "mulberry/watch",
+      "quality": "exact",
+      "note": "Verb form (not the wristwatch)"
+    },
+    "walk": {
+      "label": "walk",
+      "folder": "actions",
+      "file": "walk_,_to.svg",
+      "asset": "mulberry/walk",
+      "quality": "exact",
+      "note": ""
+    },
+    "sleep": {
+      "label": "sleep",
+      "folder": "actions",
+      "file": "sleep_female_,_to.svg",
+      "asset": "mulberry/sleep",
+      "quality": "good",
+      "note": "Gendered; 'sleep_male_,_to' also exists"
+    },
+    "book": {
+      "label": "book",
+      "folder": "things",
+      "file": "read_book_,_to.svg",
+      "asset": "mulberry/book",
+      "quality": "weak",
+      "note": "Shows reading a book; there is no plain 'book' symbol"
+    },
+    "toy": {
+      "label": "toy",
+      "folder": "things",
+      "file": "toy_car.svg",
+      "asset": "mulberry/toy",
+      "quality": "weak",
+      "note": "Specific toy; no generic toy"
+    },
+    "ball": {
+      "label": "ball",
+      "folder": "things",
+      "file": "ball.svg",
+      "asset": "mulberry/ball",
+      "quality": "exact",
+      "note": ""
+    },
+    "ipad": {
+      "label": "iPad",
+      "folder": "things",
+      "file": null,
+      "asset": null,
+      "quality": "none",
+      "note": "No tablet/iPad symbol (only 'touch_screen')"
+    },
+    "music": {
+      "label": "music",
+      "folder": "things",
+      "file": "music.svg",
+      "asset": "mulberry/music",
+      "quality": "exact",
+      "note": ""
+    },
+    "car": {
+      "label": "car",
+      "folder": "things",
+      "file": "car.svg",
+      "asset": "mulberry/car",
+      "quality": "exact",
+      "note": ""
+    },
+    "head": {
+      "label": "head",
+      "folder": "body",
+      "file": "head.svg",
+      "asset": "mulberry/head",
+      "quality": "exact",
+      "note": ""
+    },
+    "tummy": {
+      "label": "tummy",
+      "folder": "body",
+      "file": "stomach.svg",
+      "asset": "mulberry/tummy",
+      "quality": "good",
+      "note": "Body-part symbol; 'stomach_ache' is a separate symbol"
+    },
+    "hand": {
+      "label": "hand",
+      "folder": "body",
+      "file": "right_hand.svg",
+      "asset": "mulberry/hand",
+      "quality": "weak",
+      "note": "Specific hand (right); 'left_hand' also exists"
+    },
+    "hurts": {
+      "label": "hurts",
+      "folder": "body",
+      "file": null,
+      "asset": null,
+      "quality": "none",
+      "note": "No generic 'hurts/pain' symbol; 'stomach_ache', 'headache', 'toothache', 'back_ache' are body-part specific"
+    },
+    "medicine": {
+      "label": "medicine",
+      "folder": "body",
+      "file": "medicine.svg",
+      "asset": "mulberry/medicine",
+      "quality": "exact",
+      "note": ""
+    },
+    "hot": {
+      "label": "hot",
+      "folder": "body",
+      "file": "hot.svg",
+      "asset": "mulberry/hot",
+      "quality": "exact",
+      "note": ""
+    },
+    "hello": {
+      "label": "hello",
+      "folder": "social",
+      "file": "hello.svg",
+      "asset": "mulberry/hello",
+      "quality": "exact",
+      "note": ""
+    },
+    "goodbye": {
+      "label": "goodbye",
+      "folder": "social",
+      "file": null,
+      "asset": null,
+      "quality": "none",
+      "note": "No goodbye/wave symbol"
+    },
+    "please": {
+      "label": "please",
+      "folder": "social",
+      "file": null,
+      "asset": null,
+      "quality": "none",
+      "note": "No social-word symbol"
+    },
+    "thank-you": {
+      "label": "thank you",
+      "folder": "social",
+      "file": null,
+      "asset": null,
+      "quality": "none",
+      "note": "No social-word symbol"
+    },
+    "sorry": {
+      "label": "sorry",
+      "folder": "social",
+      "file": null,
+      "asset": null,
+      "quality": "none",
+      "note": "No social-word symbol"
+    },
+    "yes": {
+      "label": "yes",
+      "folder": "social",
+      "file": null,
+      "asset": null,
+      "quality": "none",
+      "note": "No yes symbol ('thumb'/'thumbs' are body-part symbols)"
+    },
+    "no": {
+      "label": "no",
+      "folder": "social",
+      "file": null,
+      "asset": null,
+      "quality": "none",
+      "note": "No no symbol ('no_class', 'no_smoking_sign' are different things)"
+    }
+  }
+}

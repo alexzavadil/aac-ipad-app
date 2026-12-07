@@ -127,7 +127,7 @@
           "id": "friend",
           "label": "friend",
           "spoken": "friend",
-          "symbol": "mulberry/friend"
+          "symbol": null
         },
         {
           "id": "brother",
@@ -256,7 +256,7 @@
           "id": "ipad",
           "label": "iPad",
           "spoken": "iPad",
-          "symbol": "mulberry/ipad"
+          "symbol": null
         },
         {
           "id": "music",
@@ -299,7 +299,7 @@
           "id": "hurts",
           "label": "hurts",
           "spoken": "hurts",
-          "symbol": "mulberry/hurts"
+          "symbol": null
         },
         {
           "id": "medicine",
@@ -330,37 +330,37 @@
           "id": "goodbye",
           "label": "goodbye",
           "spoken": "goodbye",
-          "symbol": "mulberry/goodbye"
+          "symbol": null
         },
         {
           "id": "please",
           "label": "please",
           "spoken": "please",
-          "symbol": "mulberry/please"
+          "symbol": null
         },
         {
           "id": "thank-you",
           "label": "thank you",
           "spoken": "thank you",
-          "symbol": "mulberry/thank-you"
+          "symbol": null
         },
         {
           "id": "sorry",
           "label": "sorry",
           "spoken": "sorry",
-          "symbol": "mulberry/sorry"
+          "symbol": null
         },
         {
           "id": "yes",
           "label": "yes",
           "spoken": "yes",
-          "symbol": "mulberry/yes"
+          "symbol": null
         },
         {
           "id": "no",
           "label": "no",
           "spoken": "no",
-          "symbol": "mulberry/no"
+          "symbol": null
         }
       ]
     }
