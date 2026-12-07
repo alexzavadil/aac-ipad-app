@@ -1,3 +1,4 @@
+import Combine
 import SwiftUI
 
 enum BoardMetrics {
@@ -12,23 +13,28 @@ final class BoardViewModel: ObservableObject {
     /// nil if the bundled vocabulary could not be loaded.
     let data: VocabularyData?
     let settings: AppSettings
-    let preset: GridPreset
+
+    /// The grid size in use (stored in settings, 4x4 by default). Changing it only masks cells.
+    var preset: GridPreset { settings.gridPreset }
 
     /// Words added to the message bar, in order. Duplicates are allowed.
     @Published private(set) var message: [BoardItem] = []
 
     private let speaker: Speaking
+    private var settingsChange: AnyCancellable?
 
     var loadFailed: Bool { data == nil }
 
     init(data: VocabularyData? = try? VocabularyData.loadBundled(),
          settings: AppSettings = AppSettings(),
-         speaker: Speaking = SpeechService(),
-         preset: GridPreset = .default) {
+         speaker: Speaking = SpeechService()) {
         self.data = data
         self.settings = settings
         self.speaker = speaker
-        self.preset = preset
+        // Redraw the board when a setting (such as the grid size) changes.
+        settingsChange = settings.objectWillChange.sink { [weak self] _ in
+            self?.objectWillChange.send()
+        }
     }
 
     // MARK: Message bar
@@ -51,7 +57,10 @@ final class BoardViewModel: ObservableObject {
     // MARK: Actions
 
     /// A cell was tapped: add its word to the bar, and speak it if speak-on-select is on.
+    /// While a full message is being spoken the tap is ignored (nothing is added or spoken),
+    /// so it can never cut the message off. Taps work again as soon as the message ends.
     func select(_ item: BoardItem) {
+        guard !speaker.isSpeakingMessage else { return }
         message.append(item)
         if settings.speakOnSelect {
             speaker.speak(item.spoken)
@@ -61,7 +70,7 @@ final class BoardViewModel: ObservableObject {
     /// Speak the whole message.
     func speakMessage() {
         guard canSpeak else { return }
-        speaker.speak(spokenMessage)
+        speaker.speak(spokenMessage, kind: .message)
     }
 
     /// Removes the last word from the message bar. Does not speak.
@@ -86,6 +95,12 @@ final class BoardViewModel: ObservableObject {
         guard let rgb = data?.colours.categories[item.colour]?.rgb else {
             return Color(white: 0.9)
         }
+        return Color(red: rgb.red, green: rgb.green, blue: rgb.blue)
+    }
+
+    /// Text colour on every cell: near-black, chosen for AA contrast on all the Fitzgerald colours.
+    var textColour: Color {
+        guard let rgb = data?.colours.textRGB else { return .black }
         return Color(red: rgb.red, green: rgb.green, blue: rgb.blue)
     }
 }

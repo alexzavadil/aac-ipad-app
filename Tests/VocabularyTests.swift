@@ -20,10 +20,72 @@ final class VocabularyTests: XCTestCase {
         XCTAssertEqual(data.validationErrors(), [])
     }
 
-    func testDefaultGridIs6x6() throws {
-        XCTAssertEqual(GridPreset.default, .grid6x6)
-        XCTAssertEqual(GridPreset.default.size, 6)
-        XCTAssertEqual(try loadData().board.defaultPreset, .grid6x6)
+    func testDefaultGridIs4x4() throws {
+        XCTAssertEqual(GridPreset.default, .grid4x4)
+        XCTAssertEqual(GridPreset.default.size, 4)
+        XCTAssertEqual(try loadData().board.defaultPreset, .grid4x4)
+    }
+
+    /// The Clinical Advisor's layout, exactly. Rows top to bottom, columns left to right (8x8).
+    /// The top-left 4x4 is the 4x4 preset and the top-left 6x6 is the 6x6 preset.
+    static let advisorLayout: [[String]] = [
+        ["I", "want", "stop", "not", "good", "who", "yes", "and"],
+        ["you", "go", "do", "more", "same", "where", "no", "because"],
+        ["it", "like", "look", "here", "different", "when", "please", "to"],
+        ["that", "help", "finished", "what", "in", "why", "thank you", "for"],
+        ["he", "get", "put", "some", "on", "can", "sorry", "with"],
+        ["she", "make", "turn", "all", "up", "open", "hello", "this"],
+        ["me", "come", "need", "is", "out", "now", "goodbye", "they"],
+        ["my", "see", "play", "have", "off", "then", "maybe", "we"],
+    ]
+
+    func testEveryWordSitsInItsExactSeatInTheEightByEightLayout() throws {
+        let board = try loadData().board
+        for (row, words) in Self.advisorLayout.enumerated() {
+            for (column, word) in words.enumerated() {
+                XCTAssertEqual(board.item(row: row, column: column, in: .grid8x8)?.label, word,
+                               "Wrong word at row \(row + 1), column \(column + 1)")
+            }
+        }
+    }
+
+    func testSixBySixAndFourByFourAreTheTopLeftOfTheSameLayout() throws {
+        let board = try loadData().board
+        for size in [4, 6] {
+            let preset: GridPreset = size == 4 ? .grid4x4 : .grid6x6
+            for row in 0..<size {
+                for column in 0..<size {
+                    XCTAssertEqual(board.item(row: row, column: column, in: preset)?.label,
+                                   Self.advisorLayout[row][column], "\(size)x\(size) at \(row + 1),\(column + 1)")
+                }
+            }
+        }
+    }
+
+    func testFirstSixRowsAndColumnsAreTheSpecifiedThirtySix() throws {
+        let expected = [
+            ["I", "want", "stop", "not", "good", "who"], ["you", "go", "do", "more", "same", "where"],
+            ["it", "like", "look", "here", "different", "when"], ["that", "help", "finished", "what", "in", "why"],
+            ["he", "get", "put", "some", "on", "can"], ["she", "make", "turn", "all", "up", "open"],
+        ]
+        for row in 0..<6 {
+            XCTAssertEqual(Array(Self.advisorLayout[row].prefix(6)), expected[row])
+        }
+    }
+
+    func testVisibleFromMatchesTheSmallestGridThatContainsTheSeat() throws {
+        for item in try loadData().board.items {
+            let need = max(item.row, item.column) + 1
+            let expected: GridPreset = need <= 4 ? .grid4x4 : (need <= 6 ? .grid6x6 : .grid8x8)
+            XCTAssertEqual(item.visibleFrom, expected, item.id)
+        }
+    }
+
+    func testPresetsShowSixteenThirtySixAndSixtyFourWords() throws {
+        let board = try loadData().board
+        XCTAssertEqual(board.visibleItems(in: .grid4x4).count, 16)
+        XCTAssertEqual(board.visibleItems(in: .grid6x6).count, 36)
+        XCTAssertEqual(board.visibleItems(in: .grid8x8).count, 64)
     }
 
     func testHomeBoardHasExactlyThe36UniversalCoreWords() throws {
@@ -33,12 +95,14 @@ final class VocabularyTests: XCTestCase {
         XCTAssertEqual(Set(labels), Set(Self.universalCoreWords))
     }
 
-    func testEveryDefaultCellIsFilledAndEachWordHasASeat() throws {
+    func testEverySeatIsFilledInEveryPreset() throws {
         let board = try loadData().board
-        for row in 0..<6 {
-            for column in 0..<6 {
-                XCTAssertNotNil(board.item(row: row, column: column, in: .grid6x6),
-                                "Empty seat at \(row),\(column)")
+        for preset in GridPreset.allCases {
+            for row in 0..<preset.size {
+                for column in 0..<preset.size {
+                    XCTAssertNotNil(board.item(row: row, column: column, in: preset),
+                                    "Empty seat at \(row),\(column) in \(preset.rawValue)")
+                }
             }
         }
     }
@@ -89,11 +153,43 @@ final class VocabularyTests: XCTestCase {
         }
     }
 
-    func testCoreSymbolCoverageHasNotRegressed() throws {
+    /// The 36-word home board audit (docs/symbol-gaps.md): no OpenMoji, Mulberry only for good or exact matches.
+    static let coreWithMulberry: Set<String> = [
+        "want", "go", "get", "help", "look", "make", "put", "turn", "open", "more", "good", "same", "some",
+        "in", "on", "up", "what", "where", "when", "who", "why",
+    ]
+
+    func testHomeBoardAuditMulberryWhereGoodAndStyledTextElsewhere() throws {
         let board = try loadData().board
-        let withSymbol = board.items.filter { $0.symbol != nil }.count
-        XCTAssertGreaterThanOrEqual(withSymbol, 24)  // see docs/symbol-gaps.md
-        XCTAssertEqual(board.items.filter { $0.source == .text }.count, 12)
+        let core = board.visibleItems(in: .grid6x6)
+        XCTAssertEqual(core.count, 36)
+        for item in core {
+            let expected: SymbolSource = Self.coreWithMulberry.contains(item.label) ? .mulberry : .text
+            XCTAssertEqual(item.source, expected, item.label)
+        }
+        XCTAssertEqual(core.filter { $0.source == .mulberry }.count, 21)
+        XCTAssertEqual(core.filter { $0.source == .text }.count, 15)
+    }
+
+    func testNoOpenMojiOnTheHomeBoardCore36() throws {
+        let board = try loadData().board
+        XCTAssertTrue(board.visibleItems(in: .grid6x6).allSatisfy { $0.source != .openmoji })
+    }
+
+    func testMisleadingMatchesAreNotUsedOnTheHomeBoard() throws {
+        let board = try loadData().board
+        // "I" must not be the letter I, "can" must not be a tin can or can opener, and so on.
+        for label in ["I", "can", "all", "stop", "finished", "it", "he", "she", "you"] {
+            let item = try XCTUnwrap(board.items.first { $0.label == label }, label)
+            XCTAssertEqual(item.source, .text, label)
+            XCTAssertNil(item.symbol, label)
+        }
+    }
+
+    func testEightByEightExtrasMayUseOpenMojiButOnlyThoseFive() throws {
+        let board = try loadData().board
+        let openmoji = board.items.filter { $0.source == .openmoji }.map(\.label)
+        XCTAssertEqual(Set(openmoji), ["yes", "no", "sorry", "goodbye"])
     }
 
     func testEveryMappingSourceIsConsistent() throws {
@@ -111,23 +207,19 @@ final class VocabularyTests: XCTestCase {
         }
     }
 
-    func testOpenMojiFillsTheAgreedGaps() throws {
+    func testFringeUsesOpenMojiForFeelingsAndTextForTheRest() throws {
         let map = try SymbolMap.loadBundled()
-        let expected = ["stop", "yes", "no", "goodbye", "hurts", "sorry", "tired", "sick", "ipad", "friend",
-                        "finished", "book", "toy", "hand"]
-        for id in expected {
+        for id in ["happy", "sad", "angry", "scared", "tired", "sick", "hurts", "ipad", "friend", "book", "hand"] {
             XCTAssertEqual(map.mappings[id]?.source, .openmoji, id)
         }
-        // Pronouns and the remaining social words stay styled text-only.
-        for id in ["i", "you", "he", "she", "it", "that", "like", "not", "do", "can", "here", "different",
-                   "please", "thank-you"] {
-            XCTAssertEqual(map.mappings[id]?.source, .text, id)
+        for id in ["mum", "dad", "eat", "drink", "water", "school", "dog"] {
+            XCTAssertEqual(map.mappings[id]?.source, .mulberry, id)
         }
     }
 
     func testTextOnlySourceIsRejectedIfASymbolIsPresent() throws {
         let bad = BoardItem(id: "a", label: "a", spoken: "a", symbol: "mulberry/a", source: .text,
-                            colour: "verb", row: 0, column: 0, visibleFrom: .grid6x6, folder: "home")
+                            colour: "green", row: 0, column: 0, visibleFrom: .grid6x6, folder: "home")
         XCTAssertFalse(try makeData(items: [bad]).validationErrors().isEmpty)
     }
 
@@ -147,12 +239,65 @@ final class VocabularyTests: XCTestCase {
         }
     }
 
-    func testEightByEightKeepsAllSixBySixSeatsAndLeavesTheRestFree() throws {
+    func testEveryWordKeepsItsSeatAcrossAllPresetsThatShowIt() throws {
         let board = try loadData().board
-        XCTAssertEqual(board.visibleItems(in: .grid8x8).count, 36)
-        XCTAssertNil(board.item(row: 7, column: 7, in: .grid8x8))
-        XCTAssertNil(board.item(row: 0, column: 5, in: .grid4x4)) // masked in 4x4
-        XCTAssertNotNil(board.item(row: 0, column: 5, in: .grid6x6))
+        for preset in GridPreset.allCases {
+            for item in board.visibleItems(in: preset) {
+                let full = board.items.first { $0.id == item.id }
+                XCTAssertEqual(full?.row, item.row)
+                XCTAssertEqual(full?.column, item.column)
+                XCTAssertEqual(board.item(row: item.row, column: item.column, in: .grid8x8)?.id, item.id)
+            }
+        }
+    }
+
+    func testMaskedSeatsAreEmptyNotRearranged() throws {
+        let board = try loadData().board
+        XCTAssertNil(board.item(row: 0, column: 5, in: .grid4x4)) // "who" is masked in 4x4 ...
+        XCTAssertEqual(board.item(row: 0, column: 5, in: .grid6x6)?.label, "who") // ... and back in the same seat
+        XCTAssertNil(board.item(row: 7, column: 7, in: .grid6x6))
+        XCTAssertEqual(board.item(row: 7, column: 7, in: .grid8x8)?.label, "we")
+    }
+
+    // Colours: modified Fitzgerald, near-black text, WCAG AA.
+
+    static let advisorColours: [String: String] = [
+        "yellow": "#F6E59B", "green": "#C5E6C9", "orange": "#F8D0A8", "blue": "#C5D9F2",
+        "pink": "#F5C6D4", "purple": "#D9C8EC", "grey": "#D8D8D8", "red": "#F5B7B1",
+    ]
+
+    func testColourMapIsTheAdvisorsEightColoursWithNearBlackText() throws {
+        let colours = try loadData().colours
+        XCTAssertEqual(colours.textHex, "#1A1A1A")
+        XCTAssertEqual(colours.categories.mapValues(\.hex), Self.advisorColours)
+    }
+
+    func testEveryColourMeetsWCAGAAContrastWithTheTextColour() throws {
+        let colours = try loadData().colours
+        for key in colours.categories.keys {
+            let ratio = try XCTUnwrap(colours.textContrast(on: key), key)
+            XCTAssertGreaterThanOrEqual(ratio, 4.5, "\(key) has contrast \(ratio)")
+        }
+    }
+
+    func testContrastRatioKnownValues() throws {
+        let black = try XCTUnwrap(parseHexColour("#000000"))
+        let white = try XCTUnwrap(parseHexColour("#FFFFFF"))
+        XCTAssertEqual(contrastRatio(black, white), 21, accuracy: 0.01)
+        XCTAssertEqual(contrastRatio(white, white), 1, accuracy: 0.001)
+    }
+
+    func testAdvisorColourAssignments() throws {
+        let board = try loadData().board
+        func colour(_ label: String) -> String? { board.items.first { $0.label == label }?.colour }
+        for word in ["I", "you", "he", "she", "it", "that", "me", "my", "we", "they"] { XCTAssertEqual(colour(word), "yellow", word) }
+        for word in ["want", "go", "like", "help", "get", "make", "stop", "do", "look", "finished", "put",
+                     "turn", "open", "can", "come", "see", "need", "play", "is", "have"] { XCTAssertEqual(colour(word), "green", word) }
+        for word in ["more", "good", "same", "different", "some", "all", "now", "then"] { XCTAssertEqual(colour(word), "blue", word) }
+        for word in ["here", "in", "on", "up", "out", "off", "and", "because", "to", "for", "with", "this"] { XCTAssertEqual(colour(word), "grey", word) }
+        for word in ["what", "where", "when", "who", "why"] { XCTAssertEqual(colour(word), "purple", word) }
+        for word in ["yes", "please", "thank you", "sorry", "hello", "goodbye", "maybe"] { XCTAssertEqual(colour(word), "pink", word) }
+        for word in ["not", "no"] { XCTAssertEqual(colour(word), "red", word) }
     }
 
     func testEverySeatedItemUsesAKnownColourCategory() throws {
@@ -165,10 +310,30 @@ final class VocabularyTests: XCTestCase {
         }
     }
 
-    func testFringeListHasAboutEightFolders() throws {
+    // Fringe: the eight folders from the Clinical Advisor's CSV (docs/clinical/fringe-starter-list.csv).
+
+    func testFringeHasTheEightAgreedFoldersAndNoChurchFolder() throws {
         let fringe = try loadData().fringe
-        XCTAssertEqual(fringe.folders.count, 8)
-        XCTAssertTrue(fringe.folders.allSatisfy { !$0.words.isEmpty })
+        XCTAssertEqual(fringe.folders.map(\.label),
+                       ["People", "Places", "Food and drink", "Feelings", "Activities", "School", "Home", "Body and health"])
+        XCTAssertFalse(fringe.folders.contains { $0.label.lowercased().contains("church") })
+    }
+
+    func testFringeFolderSizesMatchTheCSV() throws {
+        let fringe = try loadData().fringe
+        XCTAssertEqual(fringe.folders.map { $0.words.count }, [24, 28, 39, 23, 31, 22, 30, 24])
+        XCTAssertEqual(fringe.folders.flatMap(\.words).count, 221)
+    }
+
+    func testEveryFringeWordHasAColourAndSpeaksItsLabel() throws {
+        for word in try loadData().fringe.folders.flatMap(\.words) {
+            XCTAssertNotNil(word.colour, word.id)
+            XCTAssertEqual(word.spoken, word.label, word.id)
+        }
+    }
+
+    func testAllTwoHundredEightyFiveWordsHaveAMapping() throws {
+        XCTAssertEqual(try SymbolMap.loadBundled().mappings.count, 285)
     }
 
     // Validation catches bad data, so the JSON can be edited safely.
@@ -180,7 +345,7 @@ final class VocabularyTests: XCTestCase {
     }
 
     private func item(_ id: String, row: Int, column: Int, from: GridPreset = .grid6x6,
-                      colour: String = "verb", spoken: String? = nil) -> BoardItem {
+                      colour: String = "green", spoken: String? = nil) -> BoardItem {
         BoardItem(id: id, label: id, spoken: spoken ?? id, symbol: nil, source: .text, colour: colour,
                   row: row, column: column, visibleFrom: from, folder: "home")
     }
@@ -210,7 +375,7 @@ final class VocabularyTests: XCTestCase {
 
     func testJSONMatchesTheSchemaShapeFromTheUserStory() throws {
         let json = """
-        {"id":"want","label":"want","spoken":"want","symbol":"mulberry/want","source":"mulberry","colour":"verb",
+        {"id":"want","label":"want","spoken":"want","symbol":"mulberry/want","source":"mulberry","colour":"green",
          "row":2,"column":3,"visibleFrom":"4x4","folder":"home"}
         """
         let decoded = try JSONDecoder().decode(BoardItem.self, from: Data(json.utf8))

@@ -74,4 +74,72 @@ final class SpeechTests: XCTestCase {
     func testPreferredLanguageIsAustralianEnglish() {
         XCTAssertEqual(VoiceSelector.preferredLanguage, "en-AU")
     }
+
+    // Speaking rate
+
+    func testDefaultRateIsSlightlySlowerThanTheSystemDefault() {
+        XCTAssertEqual(SpeechService.defaultRate, 0.45)
+        XCTAssertLessThan(SpeechService.defaultRate, AVSpeechUtteranceDefaultSpeechRate)
+        XCTAssertGreaterThan(SpeechService.defaultRate, AVSpeechUtteranceMinimumSpeechRate)
+    }
+
+    func testEveryUtteranceUsesTheDefaultRate() {
+        let output = FakeOutput()
+        let service = SpeechService(output: output, installedVoices: { [] })
+        service.speak("want")
+        service.speak("I want more", kind: .message)
+        XCTAssertEqual(output.utterances.map(\.rate), [SpeechService.defaultRate, SpeechService.defaultRate])
+    }
+
+    // A tap must not cut off a message being spoken
+
+    func testWordTapIsIgnoredWhileAMessageIsBeingSpoken() {
+        let output = FakeOutput()
+        let service = SpeechService(output: output, installedVoices: { [] })
+        service.speak("I want more", kind: .message)
+        XCTAssertTrue(service.isSpeakingMessage)
+
+        service.speak("stop", kind: .word)
+        XCTAssertEqual(output.events, [.stop, .speak("I want more")], "the tap must not stop or replace the message")
+        XCTAssertTrue(service.isSpeakingMessage)
+    }
+
+    func testWordsSpeakAgainOnceTheMessageHasFinished() {
+        let output = FakeOutput()
+        let service = SpeechService(output: output, installedVoices: { [] })
+        service.speak("I want more", kind: .message)
+        output.finish(output.utterances[0])
+        XCTAssertFalse(service.isSpeakingMessage)
+
+        service.speak("stop", kind: .word)
+        XCTAssertEqual(output.events.last, .speak("stop"))
+    }
+
+    func testLateCancelCallbackFromAReplacedMessageDoesNotClearTheNewOne() {
+        let output = FakeOutput()
+        let service = SpeechService(output: output, installedVoices: { [] })
+        service.speak("first message", kind: .message)
+        service.speak("second message", kind: .message)
+        output.finish(output.utterances[0]) // the system reports the replaced utterance as cancelled
+        XCTAssertTrue(service.isSpeakingMessage)
+        output.finish(output.utterances[1])
+        XCTAssertFalse(service.isSpeakingMessage)
+    }
+
+    func testAMessageAlwaysReplacesSpeechInProgress() {
+        let output = FakeOutput()
+        let service = SpeechService(output: output, installedVoices: { [] })
+        service.speak("want")
+        service.speak("I want more", kind: .message)
+        XCTAssertEqual(output.events, [.stop, .speak("want"), .stop, .speak("I want more")])
+    }
+
+    func testStopClearsTheSpeakingFlag() {
+        let output = FakeOutput()
+        let service = SpeechService(output: output, installedVoices: { [] })
+        service.speak("I want more", kind: .message)
+        service.stop()
+        XCTAssertFalse(service.isSpeakingMessage)
+        XCTAssertEqual(output.events.last, .stop)
+    }
 }

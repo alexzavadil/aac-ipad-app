@@ -1,7 +1,7 @@
 import XCTest
 @testable import SCTalk
 
-/// US-02 and US-03: tap to speak, message bar, Speak, speak-on-select setting.
+/// US-02 and US-03: tap to speak, message bar, Speak, speak-on-select setting; grid size and first-run setup.
 @MainActor
 final class BoardViewModelTests: XCTestCase {
     /// A fresh, empty settings store for every test (XCTest makes a new instance per test).
@@ -135,9 +135,115 @@ final class BoardViewModelTests: XCTestCase {
 
     func testHomeBoardSeatsComeFromTheDefaultPreset() throws {
         let model = try makeModel(speaker: FakeSpeaker())
-        XCTAssertEqual(model.preset, .grid6x6)
+        XCTAssertEqual(model.preset, .grid4x4)
         XCTAssertEqual(model.item(row: 0, column: 0)?.label, "I")
-        XCTAssertNil(model.item(row: 6, column: 0))
+        XCTAssertEqual(model.item(row: 3, column: 3)?.label, "what")
+        XCTAssertNil(model.item(row: 4, column: 0), "he is hidden in 4x4")
+    }
+
+    // Speech never cuts off a message
+
+    func testTapWhileAMessageIsBeingSpokenIsIgnored() throws {
+        let speaker = FakeSpeaker()
+        let model = try makeModel(speaker: speaker)
+        try tap("i", on: model)
+        try tap("want", on: model)
+        model.speakMessage()
+        speaker.isSpeakingMessage = true // the synthesizer is now reading "I want"
+        let spokenBefore = speaker.spoken
+
+        try tap("more", on: model)
+
+        XCTAssertEqual(speaker.spoken, spokenBefore, "a tap must not speak over the message")
+        XCTAssertEqual(model.messageText, "I want", "the ignored tap adds nothing")
+    }
+
+    func testTapsWorkAgainWhenTheMessageHasFinished() throws {
+        let speaker = FakeSpeaker()
+        let model = try makeModel(speaker: speaker)
+        try tap("want", on: model)
+        speaker.isSpeakingMessage = true
+        try tap("more", on: model)
+        speaker.isSpeakingMessage = false
+        try tap("more", on: model)
+        XCTAssertEqual(model.messageText, "want more")
+        XCTAssertEqual(speaker.spoken.last, "more")
+    }
+
+    func testSpeakMessageIsSentAsAMessageAndTappedWordsAsWords() throws {
+        let speaker = FakeSpeaker()
+        let model = try makeModel(speaker: speaker)
+        try tap("want", on: model)
+        model.speakMessage()
+        XCTAssertEqual(speaker.kinds, [.word, .message])
+    }
+
+    func testClearWhileSpeakingStopsTheMessageAndFreesTheBoard() throws {
+        let speaker = FakeSpeaker()
+        let model = try makeModel(speaker: speaker)
+        try tap("want", on: model)
+        speaker.isSpeakingMessage = true
+        model.clearMessage()
+        try tap("go", on: model)
+        XCTAssertEqual(model.messageText, "go")
+    }
+
+    // Grid size and first-run setup
+
+    func testFirstRunStartsWith4x4AndSetupNotDone() {
+        let settings = AppSettings(defaults: defaults)
+        XCTAssertEqual(settings.gridPreset, .grid4x4)
+        XCTAssertFalse(settings.hasCompletedSetup)
+    }
+
+    func testCompletingSetupStoresTheChoiceOnTheDevice() {
+        let settings = AppSettings(defaults: defaults)
+        settings.completeSetup(with: .grid8x8)
+        let reloaded = AppSettings(defaults: defaults)
+        XCTAssertTrue(reloaded.hasCompletedSetup)
+        XCTAssertEqual(reloaded.gridPreset, .grid8x8)
+    }
+
+    func testAcceptingTheDefaultInSetupKeeps4x4() {
+        let settings = AppSettings(defaults: defaults)
+        settings.completeSetup(with: .default)
+        XCTAssertEqual(AppSettings(defaults: defaults).gridPreset, .grid4x4)
+        XCTAssertTrue(AppSettings(defaults: defaults).hasCompletedSetup)
+    }
+
+    func testUnknownStoredPresetFallsBackTo4x4() {
+        defaults.set("12x12", forKey: AppSettings.gridPresetKey)
+        XCTAssertEqual(AppSettings(defaults: defaults).gridPreset, .grid4x4)
+    }
+
+    func testChangingThePresetOnlyMasksNeverMoves() throws {
+        let model = try makeModel(speaker: FakeSpeaker())
+        let seats: [(row: Int, column: Int, label: String)] = [(0, 0, "I"), (0, 3, "not"), (3, 3, "what")]
+        for preset in [GridPreset.grid4x4, .grid6x6, .grid8x8, .grid4x4] {
+            model.settings.gridPreset = preset
+            XCTAssertEqual(model.preset, preset)
+            for seat in seats {
+                XCTAssertEqual(model.item(row: seat.row, column: seat.column)?.label, seat.label,
+                               "\(seat.label) moved in \(preset.rawValue)")
+            }
+        }
+        model.settings.gridPreset = .grid8x8
+        XCTAssertEqual(model.item(row: 7, column: 7)?.label, "we")
+        model.settings.gridPreset = .grid6x6
+        XCTAssertNil(model.item(row: 7, column: 7))
+        XCTAssertEqual(model.item(row: 5, column: 5)?.label, "open")
+    }
+
+    func testChangingThePresetKeepsTheMessage() throws {
+        let model = try makeModel(speaker: FakeSpeaker(), speakOnSelect: false)
+        try tap("want", on: model)
+        model.settings.gridPreset = .grid8x8
+        XCTAssertEqual(model.messageText, "want")
+    }
+
+    func testEditLockHookIsOpenUntilUS14() {
+        // TODO(US-14): when the real lock exists this test should cover locked and unlocked states.
+        XCTAssertTrue(EditLock.isUnlocked)
     }
 
     func testFailedLoadIsReported() {

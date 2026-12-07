@@ -140,7 +140,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "When this is off, tapping a word only adds it to the message. Tap Speak to hear the message."
+            "value": "On by default. When this is off, tapping a word only adds it to the message. Tap Speak to hear the message. A word tapped while the whole message is being spoken is ignored, so the message is never cut off."
           }
         }
       }
@@ -306,6 +306,171 @@
           "stringUnit": {
             "state": "translated",
             "value": "All emojis designed by OpenMoji – the open-source emoji and icon project. License: CC BY-SA 4.0. See https://openmoji.org for details."
+          }
+        }
+      }
+    },
+    "setup.title": {
+      "comment": "First-run setup title",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose a grid size"
+          }
+        }
+      }
+    },
+    "setup.explanation": {
+      "comment": "First-run setup explanation",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start small. You can change this later in Settings. A smaller grid hides some words; it never moves any word."
+          }
+        }
+      }
+    },
+    "setup.option.4x4": {
+      "comment": "Setup option",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "4 × 4: 16 words (start here)"
+          }
+        }
+      }
+    },
+    "setup.option.6x6": {
+      "comment": "Setup option",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "6 × 6: 36 words"
+          }
+        }
+      }
+    },
+    "setup.option.8x8": {
+      "comment": "Setup option",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "8 × 8: 64 words"
+          }
+        }
+      }
+    },
+    "setup.detail.4x4": {
+      "comment": "Setup option detail",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Big buttons. Best for beginning communicators."
+          }
+        }
+      }
+    },
+    "setup.detail.6x6": {
+      "comment": "Setup option detail",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The core words used every day."
+          }
+        }
+      }
+    },
+    "setup.detail.8x8": {
+      "comment": "Setup option detail",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The full core board, with yes, no, please and more."
+          }
+        }
+      }
+    },
+    "setup.start": {
+      "comment": "First-run setup button",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start"
+          }
+        }
+      }
+    },
+    "settings.grid": {
+      "comment": "Settings section title and picker label",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grid size"
+          }
+        }
+      }
+    },
+    "settings.grid.4x4": {
+      "comment": "Segmented picker label",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "4 × 4"
+          }
+        }
+      }
+    },
+    "settings.grid.6x6": {
+      "comment": "Segmented picker label",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "6 × 6"
+          }
+        }
+      }
+    },
+    "settings.grid.8x8": {
+      "comment": "Segmented picker label",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "8 × 8"
+          }
+        }
+      }
+    },
+    "settings.grid.footer": {
+      "comment": "Explains grid size",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A smaller grid hides words but never moves them, so a word is always in the same place."
+          }
+        }
+      }
+    },
+    "settings.locked": {
+      "comment": "Shown when the edit lock is on (US-14)",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "These settings are locked."
           }
         }
       }

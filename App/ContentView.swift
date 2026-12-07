@@ -21,6 +21,12 @@ struct ContentView: View {
         .sheet(isPresented: $showingSettings) {
             SettingsView(settings: model.settings)
         }
+        // First run only: choose the grid size. Cannot be swiped away, so setup is always completed once.
+        .fullScreenCover(isPresented: Binding(
+            get: { !model.settings.hasCompletedSetup && !model.loadFailed },
+            set: { _ in })) {
+            SetupView(settings: model.settings)
+        }
     }
 
     /// Visual order: message bar and its controls at the top, then the grid, then settings.

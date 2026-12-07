@@ -37,6 +37,7 @@ struct BoardGridView: View {
         if let item = model.item(row: row, column: column) {
             WordButton(item: item,
                        fill: model.fillColour(for: item),
+                       text: model.textColour,
                        onTap: { model.select(item) })
         } else {
             // Masked or unused seat: keeps its place so other cells never move.
@@ -48,6 +49,7 @@ struct BoardGridView: View {
 struct WordButton: View {
     let item: BoardItem
     let fill: Color
+    let text: Color
     let onTap: () -> Void
 
     var body: some View {
@@ -58,7 +60,7 @@ struct WordButton: View {
                     // Large bold type on the Fitzgerald colour, so position and colour carry the motor plan.
                     Text(verbatim: item.label)
                         .font(.system(size: 28, weight: .bold, design: .rounded))
-                        .foregroundStyle(Color.black)
+                        .foregroundStyle(text)
                         .minimumScaleFactor(0.4)
                         .lineLimit(2)
                         .multilineTextAlignment(.center)
@@ -73,7 +75,7 @@ struct WordButton: View {
                         }
                         Text(verbatim: item.label)
                             .font(.title3.weight(.semibold))
-                            .foregroundStyle(Color.black)
+                            .foregroundStyle(text)
                             .minimumScaleFactor(0.5)
                             .lineLimit(2)
                             .multilineTextAlignment(.center)

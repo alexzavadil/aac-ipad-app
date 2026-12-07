@@ -46,7 +46,8 @@ enum GridPreset: String, Codable, CaseIterable, Equatable {
     case grid6x6 = "6x6"
     case grid8x8 = "8x8"
 
-    static let `default`: GridPreset = .grid6x6
+    /// Beginning communicators start with the smallest grid.
+    static let `default`: GridPreset = .grid4x4
 
     /// Number of rows and of columns.
     var size: Int {
@@ -101,7 +102,7 @@ struct CoreBoard: Codable, Equatable {
     }
 }
 
-// MARK: - Fringe word list (starter content until the Clinical Advisor refines it)
+// MARK: - Fringe word list (loaded from the Clinical Advisor's CSV by scripts/generate_vocabulary.py)
 
 struct FringeWord: Codable, Equatable, Identifiable {
     let id: String
@@ -128,25 +129,51 @@ struct FringeList: Codable, Equatable {
 
 // MARK: - Colour map (Modified Fitzgerald categories)
 
+/// Parses "#RRGGBB" into components in 0...1.
+func parseHexColour(_ hex: String) -> (red: Double, green: Double, blue: Double)? {
+    guard hex.count == 7, hex.hasPrefix("#"),
+          let value = UInt32(hex.dropFirst(), radix: 16) else { return nil }
+    return (Double((value >> 16) & 0xFF) / 255.0,
+            Double((value >> 8) & 0xFF) / 255.0,
+            Double(value & 0xFF) / 255.0)
+}
+
+/// WCAG 2.x contrast ratio (1...21) between two colours given as 0...1 components.
+func contrastRatio(_ first: (red: Double, green: Double, blue: Double),
+                   _ second: (red: Double, green: Double, blue: Double)) -> Double {
+    func linear(_ component: Double) -> Double {
+        component <= 0.03928 ? component / 12.92 : pow((component + 0.055) / 1.055, 2.4)
+    }
+    func luminance(_ c: (red: Double, green: Double, blue: Double)) -> Double {
+        0.2126 * linear(c.red) + 0.7152 * linear(c.green) + 0.0722 * linear(c.blue)
+    }
+    let a = luminance(first), b = luminance(second)
+    return (max(a, b) + 0.05) / (min(a, b) + 0.05)
+}
+
 struct ColourCategory: Codable, Equatable {
     let label: String
-    /// "#RRGGBB"
+    /// Cell background, "#RRGGBB".
     let hex: String
 
     /// Components in 0...1, or nil if `hex` is not "#RRGGBB".
-    var rgb: (red: Double, green: Double, blue: Double)? {
-        guard hex.count == 7, hex.hasPrefix("#"),
-              let value = UInt32(hex.dropFirst(), radix: 16) else { return nil }
-        return (Double((value >> 16) & 0xFF) / 255.0,
-                Double((value >> 8) & 0xFF) / 255.0,
-                Double(value & 0xFF) / 255.0)
-    }
+    var rgb: (red: Double, green: Double, blue: Double)? { parseHexColour(hex) }
 }
 
 struct ColourMap: Codable, Equatable {
     let schemaVersion: Int
     let status: String?
+    /// Text colour used on every cell, "#RRGGBB" (near-black).
+    let textHex: String
     let categories: [String: ColourCategory]
+
+    var textRGB: (red: Double, green: Double, blue: Double)? { parseHexColour(textHex) }
+
+    /// Contrast of the text colour on the given category's background, or nil if either colour is invalid.
+    func textContrast(on key: String) -> Double? {
+        guard let text = textRGB, let background = categories[key]?.rgb else { return nil }
+        return contrastRatio(text, background)
+    }
 }
 
 // MARK: - All vocabulary data
@@ -198,6 +225,9 @@ struct VocabularyData: Equatable {
             problems.append("Unsupported schemaVersion \(version)")
         }
 
+        if colours.textRGB == nil {
+            problems.append("Text colour has an invalid hex value \(colours.textHex)")
+        }
         for (key, category) in colours.categories where category.rgb == nil {
             problems.append("Colour \(key) has an invalid hex value \(category.hex)")
         }

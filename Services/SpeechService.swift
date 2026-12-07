@@ -1,10 +1,26 @@
 import AVFoundation
 import Foundation
 
+/// What an utterance is for. A tapped word is `.word`; the Speak control and the message bar are `.message`.
+enum SpeechKind: Equatable {
+    case word
+    case message
+}
+
 /// Anything that can speak a phrase. Lets tests use a fake instead of real audio.
+/// Used from the main thread only.
 protocol Speaking: AnyObject {
-    func speak(_ text: String)
+    /// True from the moment a full message starts until it finishes or is stopped.
+    var isSpeakingMessage: Bool { get }
+    /// A `.word` utterance is ignored while a message is being spoken, so a stray tap can never cut it off.
+    /// A `.message` utterance always replaces whatever is being spoken.
+    func speak(_ text: String, kind: SpeechKind)
     func stop()
+}
+
+extension Speaking {
+    /// Convenience for a single tapped word.
+    func speak(_ text: String) { speak(text, kind: .word) }
 }
 
 // MARK: - Voice selection (pure, testable)
@@ -55,17 +71,40 @@ enum VoiceSelector {
 
 /// The small part of `AVSpeechSynthesizer` we use, so tests can observe it.
 protocol UtteranceOutput: AnyObject {
+    /// Called on the main thread when an utterance finished or was cancelled.
+    var onFinish: ((AVSpeechUtterance) -> Void)? { get set }
     func stopImmediately()
     func enqueue(_ utterance: AVSpeechUtterance)
 }
 
-extension AVSpeechSynthesizer: UtteranceOutput {
+/// The real output: an `AVSpeechSynthesizer` that reports when an utterance ends.
+final class SystemSynthesizer: NSObject, UtteranceOutput, AVSpeechSynthesizerDelegate {
+    private let synthesizer = AVSpeechSynthesizer()
+    var onFinish: ((AVSpeechUtterance) -> Void)?
+
+    override init() {
+        super.init()
+        synthesizer.delegate = self
+    }
+
     func stopImmediately() {
-        _ = stopSpeaking(at: .immediate)
+        _ = synthesizer.stopSpeaking(at: .immediate)
     }
 
     func enqueue(_ utterance: AVSpeechUtterance) {
-        speak(utterance)
+        synthesizer.speak(utterance)
+    }
+
+    func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didFinish utterance: AVSpeechUtterance) {
+        notify(utterance)
+    }
+
+    func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didCancel utterance: AVSpeechUtterance) {
+        notify(utterance)
+    }
+
+    private func notify(_ utterance: AVSpeechUtterance) {
+        DispatchQueue.main.async { [weak self] in self?.onFinish?(utterance) }
     }
 }
 
@@ -73,26 +112,47 @@ extension AVSpeechSynthesizer: UtteranceOutput {
 
 /// On-device text-to-speech with `AVSpeechSynthesizer`. No network, no cloud voices.
 final class SpeechService: Speaking {
+    /// Default speaking rate. `AVSpeechUtterance` rates run from 0 (slowest) to 1 (fastest) and the system
+    /// default (`AVSpeechUtteranceDefaultSpeechRate`) is 0.5, so 0.45 is 90% of the default: slightly slower,
+    /// for beginning communicators. Documented choice; a rate setting can come later.
+    static let defaultRate: Float = 0.45
+
     private let output: UtteranceOutput
     private let installedVoices: () -> [VoiceCandidate]
+    private let rate: Float
+    /// The full-message utterance in progress, if any. Compared by identity so a late "cancelled"
+    /// callback from a replaced utterance cannot clear the flag for the new one.
+    private var currentMessage: AVSpeechUtterance?
 
-    init(output: UtteranceOutput = AVSpeechSynthesizer(),
+    var isSpeakingMessage: Bool { currentMessage != nil }
+
+    init(output: UtteranceOutput = SystemSynthesizer(),
+         rate: Float = SpeechService.defaultRate,
          installedVoices: @escaping () -> [VoiceCandidate] = SpeechService.systemVoices) {
         self.output = output
+        self.rate = rate
         self.installedVoices = installedVoices
         // .playback so speech is still audible with the iPad's silent switch on.
         try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .spokenAudio)
+        output.onFinish = { [weak self] utterance in
+            guard let self, self.currentMessage === utterance else { return }
+            self.currentMessage = nil
+        }
     }
 
-    func speak(_ text: String) {
+    func speak(_ text: String, kind: SpeechKind) {
         let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return }
 
-        // A new utterance replaces the previous one, so speech never piles up.
+        // A tapped word never cuts off a message that is being spoken.
+        if kind == .word && isSpeakingMessage { return }
+
+        // Otherwise a new utterance replaces the previous one, so speech never piles up.
         output.stopImmediately()
         try? AVAudioSession.sharedInstance().setActive(true)
 
         let utterance = AVSpeechUtterance(string: trimmed)
+        utterance.rate = rate
         if let chosen = VoiceSelector.choose(from: installedVoices()),
            let voice = AVSpeechSynthesisVoice(identifier: chosen.identifier) {
             utterance.voice = voice
@@ -101,10 +161,12 @@ final class SpeechService: Speaking {
             // is used. Either way we still speak rather than failing silently.
             utterance.voice = AVSpeechSynthesisVoice(language: VoiceSelector.preferredLanguage)
         }
+        currentMessage = (kind == .message) ? utterance : nil
         output.enqueue(utterance)
     }
 
     func stop() {
+        currentMessage = nil
         output.stopImmediately()
     }
 

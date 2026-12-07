@@ -7,12 +7,36 @@ struct SettingsView: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section {
-                    Toggle("settings.speakOnSelect", isOn: $settings.speakOnSelect)
+                // TODO(US-14): these two sections are for the adult, not the child. They sit behind
+                // `EditLock`; until the lock exists `EditLock.isUnlocked` is always true.
+                if EditLock.isUnlocked {
+                    Section {
+                        Picker("settings.grid", selection: $settings.gridPreset) {
+                            ForEach(GridPreset.allCases, id: \.self) { preset in
+                                Text(preset.pickerTitle).tag(preset)
+                            }
+                        }
+                        .pickerStyle(.segmented)
                         .frame(minHeight: BoardMetrics.minTargetSize)
-                        .accessibilityIdentifier("speak-on-select-toggle")
-                } footer: {
-                    Text("settings.speakOnSelect.footer")
+                        .accessibilityIdentifier("grid-size-picker")
+                    } header: {
+                        Text("settings.grid")
+                    } footer: {
+                        Text("settings.grid.footer")
+                    }
+
+                    Section {
+                        Toggle("settings.speakOnSelect", isOn: $settings.speakOnSelect)
+                            .frame(minHeight: BoardMetrics.minTargetSize)
+                            .accessibilityIdentifier("speak-on-select-toggle")
+                    } footer: {
+                        Text("settings.speakOnSelect.footer")
+                    }
+                } else {
+                    Section {
+                        Label("settings.locked", systemImage: "lock.fill")
+                            .frame(minHeight: BoardMetrics.minTargetSize)
+                    }
                 }
 
                 Section {

@@ -33,6 +33,11 @@ jobs:
             echo "Networking API found in app code"; exit 1
           fi
 
+      - name: Check generated vocabulary is up to date
+        run: |
+          # The Clinical Advisor's CSV is the source of truth; the bundled JSON is generated from it.
+          python3 scripts/generate_vocabulary.py --check
+
       - name: Install XcodeGen
         run: brew install xcodegen
 
