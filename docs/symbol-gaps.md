@@ -1,8 +1,16 @@
 # Symbol coverage and gaps
 
-For the Clinical Advisor to review. Source: Mulberry Symbols 3.6.1 (https://mulberrysymbols.org), licence CC BY-SA 4.0. The mapping lives in `Resources/Vocabulary/symbol-map.json`; symbols are bundled as vector PDFs in `Resources/Assets.xcassets/mulberry/`.
+For the Clinical Advisor to review.
 
-## Coverage
+**Sets used**
+- Mulberry Symbols 3.6.1 ([https://mulberrysymbols.org](https://mulberrysymbols.org)), CC BY-SA 4.0. Mapping and files as before; licence in `Resources/Symbols/LICENSE-Mulberry.txt`.
+- OpenMoji 17.0.0 ([https://openmoji.org](https://openmoji.org)), CC BY-SA 4.0. Official attribution (from [https://openmoji.org/faq/](https://openmoji.org/faq/)): “All emojis designed by OpenMoji – the open-source emoji and icon project. License: CC BY-SA 4.0.” Licence in `Resources/Symbols/LICENSE-OpenMoji.txt`. Graphics are converted from SVG to PDF unchanged in appearance.
+
+The mapping lives in `Resources/Vocabulary/symbol-map.json` (each word has a `source` of `mulberry`, `openmoji` or `text`). Symbols are bundled as vector PDFs in `Resources/Assets.xcassets/mulberry/` and `Resources/Assets.xcassets/openmoji/`. Text-only words use a styled large-bold label on their Fitzgerald colour; they are deliberate, not missing art.
+
+## Coverage, before and after OpenMoji
+
+Before (Mulberry only):
 
 | Set | Words | Exact | Good | Weak | None (text only) | Has a symbol |
 |---|---|---|---|---|---|---|
@@ -10,68 +18,66 @@ For the Clinical Advisor to review. Source: Mulberry Symbols 3.6.1 (https://mulb
 | Fringe (starter list) | 51 | 26 | 9 | 7 | 9 | 42 |
 | All | 87 | 47 | 9 | 9 | 22 | 65 |
 
-Quality levels: **exact** = same word or concept; **good** = right concept in a different form (gendered, verb form); **weak** = approximation; **none** = no Mulberry symbol, so the button shows text only (the word is still spoken and labelled for VoiceOver).
+After (Mulberry + OpenMoji):
 
-## Why the core board has gaps
-Mulberry is a noun- and verb-heavy set and has almost no function-word symbols. Pronouns (I, you, he, she, it, that), negation (not), and words such as do, can, like, stop, here and different have no symbol. These are some of the most important core words, so this is the main finding for the Clinical Advisor.
+| Set | Words | Exact | Good | Weak | None (styled text) | Has a symbol |
+|---|---|---|---|---|---|---|
+| Core 36 | 36 | 23 | 0 | 1 | 12 | 24 |
+| Fringe (starter list) | 51 | 36 | 11 | 2 | 2 | 49 |
+| All | 87 | 59 | 11 | 3 | 14 | 73 |
 
-## Missing (no symbol)
+Of the 73 pictured words, 59 use Mulberry and 14 use OpenMoji. Quality levels: **exact** = same word or concept; **good** = right concept in a different form; **weak** = approximation, please review; **none** = styled text-only button.
 
-| Word | Folder | Mulberry file | Quality | Reason |
-|---|---|---|---|---|
-| I | core | (none) | none | Mulberry 'I' is the alphabet letter, not the pronoun |
-| you | core | (none) | none | No pronoun symbols in Mulberry |
-| like | core | (none) | none | No 'like' (verb of liking) symbol; 'desiring_*' faces mean wanting |
-| he | core | (none) | none | No pronoun symbols; 'man_-_face' is an emotion face |
-| she | core | (none) | none | No pronoun symbols; 'lady_-_face' is an emotion face |
-| stop | core | (none) | none | No stop symbol (only 'backstop') |
-| not | core | (none) | none | No negation symbol |
-| it | core | (none) | none | Only IT-assistant (computing) symbols |
-| that | core | (none) | none | No demonstrative symbols |
-| do | core | (none) | none | No 'do' symbol |
-| here | core | (none) | none | No 'here' symbol |
-| can | core | (none) | none | Only 'can opener', 'tin can', 'watering can' (the noun) |
-| different | core | (none) | none | No 'different' symbol |
-| friend | people | (none) | none | No friend symbol |
-| iPad | things | (none) | none | No tablet/iPad symbol (only 'touch_screen') |
-| hurts | body | (none) | none | No generic 'hurts/pain' symbol; 'stomach_ache', 'headache', 'toothache', 'back_ache' are body-part specific |
-| goodbye | social | (none) | none | No goodbye/wave symbol |
-| please | social | (none) | none | No social-word symbol |
-| thank you | social | (none) | none | No social-word symbol |
-| sorry | social | (none) | none | No social-word symbol |
-| yes | social | (none) | none | No yes symbol ('thumb'/'thumbs' are body-part symbols) |
-| no | social | (none) | none | No no symbol ('no_class', 'no_smoking_sign' are different things) |
+## OpenMoji additions
 
-## Weak matches (please review)
+Filled from the agreed gap list, judged visually against a contact sheet. Folded hands was not used for please or thank you, because it reads as prayer. Thumbs up/down were not used for yes/no, because thumbs up already means “good” on the core board.
 
-| Word | Folder | Mulberry file | Quality | Reason |
-|---|---|---|---|---|
-| finished | core | `finish.svg` | weak | Shows an arrow entering a doorway/finish marker (Descriptive Direction); not obviously 'finished' or 'all done' |
-| all | core | `every.svg` | weak | 'every' is the closest quantity symbol; no 'all'. 'whole' is another option |
-| juice | food | `orange_juice.svg` | weak | Specific juice (orange); no generic juice symbol |
-| biscuit | food | `biscuit_chocolate_chip.svg` | weak | Specific biscuit (choc chip); no generic biscuit |
-| tired | feelings | `yawn_,_to.svg` | weak | Yawning, not 'tired' as such |
-| sick | feelings | `thermometer.svg` | weak | Thermometer suggests illness/fever; no 'sick' symbol |
-| book | things | `read_book_,_to.svg` | weak | Shows reading a book; there is no plain 'book' symbol |
-| toy | things | `toy_car.svg` | weak | Specific toy; no generic toy |
-| hand | body | `right_hand.svg` | weak | Specific hand (right); 'left_hand' also exists |
+| Word | OpenMoji file | Quality | Why |
+|---|---|---|---|
+| stop | `1F6D1.svg` (stop sign) | exact | Unambiguous stop sign. |
+| yes | `2705.svg` (check mark button) | exact | Green tick. |
+| no | `274C.svg` (cross mark) | exact | Red cross. |
+| goodbye | `1F44B.svg` (waving hand) | exact | Wave / bye. |
+| hurts | `1F915.svg` (face with head-bandage) | exact | Injury, hurt. |
+| sorry | `1F647.svg` (person bowing) | exact | Apology / sorry gesture. |
+| tired | `1F62B.svg` (tired face) | exact | Replaces weak Mulberry `yawn_,_to`. |
+| sick | `1F912.svg` (face with thermometer) | exact | Replaces a thermometer object. |
+| iPad | `E1CC.svg` (tablet, OpenMoji extras) | exact | A tablet computer. |
+| friend | `1FAC2.svg` (people hugging) | good | Friendship / a hug; a little broader than “friend”. |
+| finished | `1F3C1.svg` (chequered flag) | exact | Replaces a weak Mulberry doorway/arrow. |
+| book | `1F4D6.svg` (open book) | exact | Replaces Mulberry “person reading”. |
+| toy | `1F9F8.svg` (teddy bear) | good | A generic toy; replaces `toy_car`, which clashes with the word “car”. |
+| hand | `270B.svg` (raised hand) | exact | Replaces Mulberry `right_hand` (two hands and an arrow). |
 
-## Good matches with a caveat (gendered faces, verb forms)
+## Remaining styled text-only words
 
-| Word | Folder | Mulberry file | Quality | Reason |
-|---|---|---|---|---|
-| happy | feelings | `happy_lady.svg` | good | Gendered face; 'happy_man' also exists. Clinical Advisor may prefer a neutral face |
-| sad | feelings | `sad_lady.svg` | good | Gendered face; 'sad_man' also exists |
-| angry | feelings | `angry_lady.svg` | good | Gendered face; 'angry_man' also exists |
-| scared | feelings | `afraid_lady.svg` | good | Gendered face; 'afraid_man' also exists |
-| teacher | people | `teacher_1a.svg` | good | Person variants 1a/1b/2a/2b; pick one |
-| home | places | `house.svg` | good | 'house' (building) used for 'home' |
-| shops | places | `shop.svg` | good | Singular shop symbol |
-| sleep | actions | `sleep_female_,_to.svg` | good | Gendered; 'sleep_male_,_to' also exists |
-| tummy | body | `stomach.svg` | good | Body-part symbol; 'stomach_ache' is a separate symbol |
+These have no clearly unambiguous picture in Mulberry or OpenMoji. The button shows the word in large bold type on its Fitzgerald colour, so the seat and the colour still carry the motor plan.
 
-## Options for the gaps
-- Keep text-only buttons for missing words (they are already colour-coded and spoken). This is what the app does now.
-- Draw original symbols for the highest-value gaps (pronouns, not, stop, do, like, can, here, different, yes, no, please, thank you, sorry, goodbye) and release them under CC BY-SA 4.0 so they can be contributed back to Mulberry.
+They are **v1.x Should-have** candidates for original symbols, drawn in a consistent style and released under CC BY-SA 4.0 (so they can be contributed back to Mulberry or OpenMoji if the authors want them).
+
+**Core (12):** I, you, like, he, she, not, it, that, do, can, here, different.
+
+- Pronouns (I, you, he, she, it, that): Mulberry has no pronoun set. OpenMoji “index pointing at the viewer” reads as a fist in this set, so it is not unambiguous for “you”. A “man” or “woman” glyph would mean a person, not the pronoun.
+- like: no verb-of-liking symbol; thumbs up already means “good”.
+- not: a prohibition sign would clash with “no”.
+- do, can, here, different: no clear symbol (Mulberry “can” is a tin can).
+
+**Fringe (2):** please, thank you.
+
+- Folded hands was not used, because it reads as prayer.
+
+## Weak matches kept for Clinical Advisor review
+
+| Word | Folder | File | Why it stayed |
+|---|---|---|---|
+| all | core | Mulberry `every` | Closest quantity symbol; OpenMoji “100 points” is not “all”. |
+| juice | food | Mulberry `orange_juice` | A glass and an orange. OpenMoji “beverage box” is also a specific drink, not clearly better. |
+| biscuit | food | Mulberry `biscuit_chocolate_chip` | OpenMoji “cookie” is essentially the same picture. |
+
+The “good” OpenMoji choices **friend** (hug) and **toy** (teddy) are also worth a look, as are the existing gendered Mulberry faces (happy, sad, angry, scared, sleep).
+
+## Options for the remaining gaps
+- Keep the styled text-only buttons (what the app does now).
+- Commission original CC BY-SA 4.0 symbols in one consistent style, starting with the 12 core function words, then please and thank you.
 - Do **not** substitute ARASAAC, PCS or other sets: their licences do not allow this app (see `docs/technical-plan.md`, section 4).
-- The 'weak' and 'good' choices can be changed in `symbol-map.json` and the asset catalog without touching Swift code.
+- Mappings can be changed in `symbol-map.json` and the asset catalog without touching Swift code.

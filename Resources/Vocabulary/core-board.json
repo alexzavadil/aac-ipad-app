@@ -13,7 +13,8 @@
       "row": 0,
       "column": 0,
       "visibleFrom": "4x4",
-      "folder": "home"
+      "folder": "home",
+      "source": "text"
     },
     {
       "id": "you",
@@ -24,7 +25,8 @@
       "row": 0,
       "column": 1,
       "visibleFrom": "4x4",
-      "folder": "home"
+      "folder": "home",
+      "source": "text"
     },
     {
       "id": "want",
@@ -35,7 +37,8 @@
       "row": 0,
       "column": 2,
       "visibleFrom": "4x4",
-      "folder": "home"
+      "folder": "home",
+      "source": "mulberry"
     },
     {
       "id": "like",
@@ -46,7 +49,8 @@
       "row": 0,
       "column": 3,
       "visibleFrom": "4x4",
-      "folder": "home"
+      "folder": "home",
+      "source": "text"
     },
     {
       "id": "he",
@@ -57,7 +61,8 @@
       "row": 0,
       "column": 4,
       "visibleFrom": "6x6",
-      "folder": "home"
+      "folder": "home",
+      "source": "text"
     },
     {
       "id": "she",
@@ -68,7 +73,8 @@
       "row": 0,
       "column": 5,
       "visibleFrom": "6x6",
-      "folder": "home"
+      "folder": "home",
+      "source": "text"
     },
     {
       "id": "more",
@@ -79,18 +85,20 @@
       "row": 1,
       "column": 0,
       "visibleFrom": "4x4",
-      "folder": "home"
+      "folder": "home",
+      "source": "mulberry"
     },
     {
       "id": "stop",
       "label": "stop",
       "spoken": "stop",
-      "symbol": null,
+      "symbol": "openmoji/stop",
       "colour": "verb",
       "row": 1,
       "column": 1,
       "visibleFrom": "4x4",
-      "folder": "home"
+      "folder": "home",
+      "source": "openmoji"
     },
     {
       "id": "not",
@@ -101,7 +109,8 @@
       "row": 1,
       "column": 2,
       "visibleFrom": "4x4",
-      "folder": "home"
+      "folder": "home",
+      "source": "text"
     },
     {
       "id": "help",
@@ -112,7 +121,8 @@
       "row": 1,
       "column": 3,
       "visibleFrom": "4x4",
-      "folder": "home"
+      "folder": "home",
+      "source": "mulberry"
     },
     {
       "id": "it",
@@ -123,7 +133,8 @@
       "row": 1,
       "column": 4,
       "visibleFrom": "6x6",
-      "folder": "home"
+      "folder": "home",
+      "source": "text"
     },
     {
       "id": "that",
@@ -134,7 +145,8 @@
       "row": 1,
       "column": 5,
       "visibleFrom": "6x6",
-      "folder": "home"
+      "folder": "home",
+      "source": "text"
     },
     {
       "id": "go",
@@ -145,7 +157,8 @@
       "row": 2,
       "column": 0,
       "visibleFrom": "4x4",
-      "folder": "home"
+      "folder": "home",
+      "source": "mulberry"
     },
     {
       "id": "get",
@@ -156,7 +169,8 @@
       "row": 2,
       "column": 1,
       "visibleFrom": "4x4",
-      "folder": "home"
+      "folder": "home",
+      "source": "mulberry"
     },
     {
       "id": "do",
@@ -167,18 +181,20 @@
       "row": 2,
       "column": 2,
       "visibleFrom": "4x4",
-      "folder": "home"
+      "folder": "home",
+      "source": "text"
     },
     {
       "id": "finished",
       "label": "finished",
       "spoken": "finished",
-      "symbol": "mulberry/finished",
+      "symbol": "openmoji/finished",
       "colour": "descriptive",
       "row": 2,
       "column": 3,
       "visibleFrom": "4x4",
-      "folder": "home"
+      "folder": "home",
+      "source": "openmoji"
     },
     {
       "id": "here",
@@ -189,7 +205,8 @@
       "row": 2,
       "column": 4,
       "visibleFrom": "6x6",
-      "folder": "home"
+      "folder": "home",
+      "source": "text"
     },
     {
       "id": "in",
@@ -200,7 +217,8 @@
       "row": 2,
       "column": 5,
       "visibleFrom": "6x6",
-      "folder": "home"
+      "folder": "home",
+      "source": "mulberry"
     },
     {
       "id": "can",
@@ -211,7 +229,8 @@
       "row": 3,
       "column": 0,
       "visibleFrom": "4x4",
-      "folder": "home"
+      "folder": "home",
+      "source": "text"
     },
     {
       "id": "look",
@@ -222,7 +241,8 @@
       "row": 3,
       "column": 1,
       "visibleFrom": "4x4",
-      "folder": "home"
+      "folder": "home",
+      "source": "mulberry"
     },
     {
       "id": "what",
@@ -233,7 +253,8 @@
       "row": 3,
       "column": 2,
       "visibleFrom": "4x4",
-      "folder": "home"
+      "folder": "home",
+      "source": "mulberry"
     },
     {
       "id": "good",
@@ -244,7 +265,8 @@
       "row": 3,
       "column": 3,
       "visibleFrom": "4x4",
-      "folder": "home"
+      "folder": "home",
+      "source": "mulberry"
     },
     {
       "id": "on",
@@ -255,7 +277,8 @@
       "row": 3,
       "column": 4,
       "visibleFrom": "6x6",
-      "folder": "home"
+      "folder": "home",
+      "source": "mulberry"
     },
     {
       "id": "up",
@@ -266,7 +289,8 @@
       "row": 3,
       "column": 5,
       "visibleFrom": "6x6",
-      "folder": "home"
+      "folder": "home",
+      "source": "mulberry"
     },
     {
       "id": "make",
@@ -277,7 +301,8 @@
       "row": 4,
       "column": 0,
       "visibleFrom": "6x6",
-      "folder": "home"
+      "folder": "home",
+      "source": "mulberry"
     },
     {
       "id": "put",
@@ -288,7 +313,8 @@
       "row": 4,
       "column": 1,
       "visibleFrom": "6x6",
-      "folder": "home"
+      "folder": "home",
+      "source": "mulberry"
     },
     {
       "id": "turn",
@@ -299,7 +325,8 @@
       "row": 4,
       "column": 2,
       "visibleFrom": "6x6",
-      "folder": "home"
+      "folder": "home",
+      "source": "mulberry"
     },
     {
       "id": "open",
@@ -310,7 +337,8 @@
       "row": 4,
       "column": 3,
       "visibleFrom": "6x6",
-      "folder": "home"
+      "folder": "home",
+      "source": "mulberry"
     },
     {
       "id": "some",
@@ -321,7 +349,8 @@
       "row": 4,
       "column": 4,
       "visibleFrom": "6x6",
-      "folder": "home"
+      "folder": "home",
+      "source": "mulberry"
     },
     {
       "id": "all",
@@ -332,7 +361,8 @@
       "row": 4,
       "column": 5,
       "visibleFrom": "6x6",
-      "folder": "home"
+      "folder": "home",
+      "source": "mulberry"
     },
     {
       "id": "who",
@@ -343,7 +373,8 @@
       "row": 5,
       "column": 0,
       "visibleFrom": "6x6",
-      "folder": "home"
+      "folder": "home",
+      "source": "mulberry"
     },
     {
       "id": "when",
@@ -354,7 +385,8 @@
       "row": 5,
       "column": 1,
       "visibleFrom": "6x6",
-      "folder": "home"
+      "folder": "home",
+      "source": "mulberry"
     },
     {
       "id": "where",
@@ -365,7 +397,8 @@
       "row": 5,
       "column": 2,
       "visibleFrom": "6x6",
-      "folder": "home"
+      "folder": "home",
+      "source": "mulberry"
     },
     {
       "id": "why",
@@ -376,7 +409,8 @@
       "row": 5,
       "column": 3,
       "visibleFrom": "6x6",
-      "folder": "home"
+      "folder": "home",
+      "source": "mulberry"
     },
     {
       "id": "same",
@@ -387,7 +421,8 @@
       "row": 5,
       "column": 4,
       "visibleFrom": "6x6",
-      "folder": "home"
+      "folder": "home",
+      "source": "mulberry"
     },
     {
       "id": "different",
@@ -398,7 +433,8 @@
       "row": 5,
       "column": 5,
       "visibleFrom": "6x6",
-      "folder": "home"
+      "folder": "home",
+      "source": "text"
     }
   ]
 }

@@ -11,49 +11,57 @@
           "id": "eat",
           "label": "eat",
           "spoken": "eat",
-          "symbol": "mulberry/eat"
+          "symbol": "mulberry/eat",
+          "source": "mulberry"
         },
         {
           "id": "drink",
           "label": "drink",
           "spoken": "drink",
-          "symbol": "mulberry/drink"
+          "symbol": "mulberry/drink",
+          "source": "mulberry"
         },
         {
           "id": "water",
           "label": "water",
           "spoken": "water",
-          "symbol": "mulberry/water"
+          "symbol": "mulberry/water",
+          "source": "mulberry"
         },
         {
           "id": "juice",
           "label": "juice",
           "spoken": "juice",
-          "symbol": "mulberry/juice"
+          "symbol": "mulberry/juice",
+          "source": "mulberry"
         },
         {
           "id": "milk",
           "label": "milk",
           "spoken": "milk",
-          "symbol": "mulberry/milk"
+          "symbol": "mulberry/milk",
+          "source": "mulberry"
         },
         {
           "id": "biscuit",
           "label": "biscuit",
           "spoken": "biscuit",
-          "symbol": "mulberry/biscuit"
+          "symbol": "mulberry/biscuit",
+          "source": "mulberry"
         },
         {
           "id": "hungry",
           "label": "hungry",
           "spoken": "hungry",
-          "symbol": "mulberry/hungry"
+          "symbol": "mulberry/hungry",
+          "source": "mulberry"
         },
         {
           "id": "thirsty",
           "label": "thirsty",
           "spoken": "thirsty",
-          "symbol": "mulberry/thirsty"
+          "symbol": "mulberry/thirsty",
+          "source": "mulberry"
         }
       ]
     },
@@ -66,37 +74,43 @@
           "id": "happy",
           "label": "happy",
           "spoken": "happy",
-          "symbol": "mulberry/happy"
+          "symbol": "mulberry/happy",
+          "source": "mulberry"
         },
         {
           "id": "sad",
           "label": "sad",
           "spoken": "sad",
-          "symbol": "mulberry/sad"
+          "symbol": "mulberry/sad",
+          "source": "mulberry"
         },
         {
           "id": "angry",
           "label": "angry",
           "spoken": "angry",
-          "symbol": "mulberry/angry"
+          "symbol": "mulberry/angry",
+          "source": "mulberry"
         },
         {
           "id": "tired",
           "label": "tired",
           "spoken": "tired",
-          "symbol": "mulberry/tired"
+          "symbol": "openmoji/tired",
+          "source": "openmoji"
         },
         {
           "id": "sick",
           "label": "sick",
           "spoken": "sick",
-          "symbol": "mulberry/sick"
+          "symbol": "openmoji/sick",
+          "source": "openmoji"
         },
         {
           "id": "scared",
           "label": "scared",
           "spoken": "scared",
-          "symbol": "mulberry/scared"
+          "symbol": "mulberry/scared",
+          "source": "mulberry"
         }
       ]
     },
@@ -109,37 +123,43 @@
           "id": "mum",
           "label": "mum",
           "spoken": "mum",
-          "symbol": "mulberry/mum"
+          "symbol": "mulberry/mum",
+          "source": "mulberry"
         },
         {
           "id": "dad",
           "label": "dad",
           "spoken": "dad",
-          "symbol": "mulberry/dad"
+          "symbol": "mulberry/dad",
+          "source": "mulberry"
         },
         {
           "id": "teacher",
           "label": "teacher",
           "spoken": "teacher",
-          "symbol": "mulberry/teacher"
+          "symbol": "mulberry/teacher",
+          "source": "mulberry"
         },
         {
           "id": "friend",
           "label": "friend",
           "spoken": "friend",
-          "symbol": null
+          "symbol": "openmoji/friend",
+          "source": "openmoji"
         },
         {
           "id": "brother",
           "label": "brother",
           "spoken": "brother",
-          "symbol": "mulberry/brother"
+          "symbol": "mulberry/brother",
+          "source": "mulberry"
         },
         {
           "id": "sister",
           "label": "sister",
           "spoken": "sister",
-          "symbol": "mulberry/sister"
+          "symbol": "mulberry/sister",
+          "source": "mulberry"
         }
       ]
     },
@@ -152,37 +172,43 @@
           "id": "home",
           "label": "home",
           "spoken": "home",
-          "symbol": "mulberry/home"
+          "symbol": "mulberry/home",
+          "source": "mulberry"
         },
         {
           "id": "school",
           "label": "school",
           "spoken": "school",
-          "symbol": "mulberry/school"
+          "symbol": "mulberry/school",
+          "source": "mulberry"
         },
         {
           "id": "church",
           "label": "church",
           "spoken": "church",
-          "symbol": "mulberry/church"
+          "symbol": "mulberry/church",
+          "source": "mulberry"
         },
         {
           "id": "toilet",
           "label": "toilet",
           "spoken": "toilet",
-          "symbol": "mulberry/toilet"
+          "symbol": "mulberry/toilet",
+          "source": "mulberry"
         },
         {
           "id": "outside",
           "label": "outside",
           "spoken": "outside",
-          "symbol": "mulberry/outside"
+          "symbol": "mulberry/outside",
+          "source": "mulberry"
         },
         {
           "id": "shops",
           "label": "shops",
           "spoken": "shops",
-          "symbol": "mulberry/shops"
+          "symbol": "mulberry/shops",
+          "source": "mulberry"
         }
       ]
     },
@@ -195,37 +221,43 @@
           "id": "play",
           "label": "play",
           "spoken": "play",
-          "symbol": "mulberry/play"
+          "symbol": "mulberry/play",
+          "source": "mulberry"
         },
         {
           "id": "read",
           "label": "read",
           "spoken": "read",
-          "symbol": "mulberry/read"
+          "symbol": "mulberry/read",
+          "source": "mulberry"
         },
         {
           "id": "sing",
           "label": "sing",
           "spoken": "sing",
-          "symbol": "mulberry/sing"
+          "symbol": "mulberry/sing",
+          "source": "mulberry"
         },
         {
           "id": "watch",
           "label": "watch",
           "spoken": "watch",
-          "symbol": "mulberry/watch"
+          "symbol": "mulberry/watch",
+          "source": "mulberry"
         },
         {
           "id": "walk",
           "label": "walk",
           "spoken": "walk",
-          "symbol": "mulberry/walk"
+          "symbol": "mulberry/walk",
+          "source": "mulberry"
         },
         {
           "id": "sleep",
           "label": "sleep",
           "spoken": "sleep",
-          "symbol": "mulberry/sleep"
+          "symbol": "mulberry/sleep",
+          "source": "mulberry"
         }
       ]
     },
@@ -238,37 +270,43 @@
           "id": "book",
           "label": "book",
           "spoken": "book",
-          "symbol": "mulberry/book"
+          "symbol": "openmoji/book",
+          "source": "openmoji"
         },
         {
           "id": "toy",
           "label": "toy",
           "spoken": "toy",
-          "symbol": "mulberry/toy"
+          "symbol": "openmoji/toy",
+          "source": "openmoji"
         },
         {
           "id": "ball",
           "label": "ball",
           "spoken": "ball",
-          "symbol": "mulberry/ball"
+          "symbol": "mulberry/ball",
+          "source": "mulberry"
         },
         {
           "id": "ipad",
           "label": "iPad",
           "spoken": "iPad",
-          "symbol": null
+          "symbol": "openmoji/ipad",
+          "source": "openmoji"
         },
         {
           "id": "music",
           "label": "music",
           "spoken": "music",
-          "symbol": "mulberry/music"
+          "symbol": "mulberry/music",
+          "source": "mulberry"
         },
         {
           "id": "car",
           "label": "car",
           "spoken": "car",
-          "symbol": "mulberry/car"
+          "symbol": "mulberry/car",
+          "source": "mulberry"
         }
       ]
     },
@@ -281,37 +319,43 @@
           "id": "head",
           "label": "head",
           "spoken": "head",
-          "symbol": "mulberry/head"
+          "symbol": "mulberry/head",
+          "source": "mulberry"
         },
         {
           "id": "tummy",
           "label": "tummy",
           "spoken": "tummy",
-          "symbol": "mulberry/tummy"
+          "symbol": "mulberry/tummy",
+          "source": "mulberry"
         },
         {
           "id": "hand",
           "label": "hand",
           "spoken": "hand",
-          "symbol": "mulberry/hand"
+          "symbol": "openmoji/hand",
+          "source": "openmoji"
         },
         {
           "id": "hurts",
           "label": "hurts",
           "spoken": "hurts",
-          "symbol": null
+          "symbol": "openmoji/hurts",
+          "source": "openmoji"
         },
         {
           "id": "medicine",
           "label": "medicine",
           "spoken": "medicine",
-          "symbol": "mulberry/medicine"
+          "symbol": "mulberry/medicine",
+          "source": "mulberry"
         },
         {
           "id": "hot",
           "label": "hot",
           "spoken": "hot",
-          "symbol": "mulberry/hot"
+          "symbol": "mulberry/hot",
+          "source": "mulberry"
         }
       ]
     },
@@ -324,43 +368,50 @@
           "id": "hello",
           "label": "hello",
           "spoken": "hello",
-          "symbol": "mulberry/hello"
+          "symbol": "mulberry/hello",
+          "source": "mulberry"
         },
         {
           "id": "goodbye",
           "label": "goodbye",
           "spoken": "goodbye",
-          "symbol": null
+          "symbol": "openmoji/goodbye",
+          "source": "openmoji"
         },
         {
           "id": "please",
           "label": "please",
           "spoken": "please",
-          "symbol": null
+          "symbol": null,
+          "source": "text"
         },
         {
           "id": "thank-you",
           "label": "thank you",
           "spoken": "thank you",
-          "symbol": null
+          "symbol": null,
+          "source": "text"
         },
         {
           "id": "sorry",
           "label": "sorry",
           "spoken": "sorry",
-          "symbol": null
+          "symbol": "openmoji/sorry",
+          "source": "openmoji"
         },
         {
           "id": "yes",
           "label": "yes",
           "spoken": "yes",
-          "symbol": null
+          "symbol": "openmoji/yes",
+          "source": "openmoji"
         },
         {
           "id": "no",
           "label": "no",
           "spoken": "no",
-          "symbol": null
+          "symbol": "openmoji/no",
+          "source": "openmoji"
         }
       ]
     }
