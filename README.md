@@ -12,13 +12,14 @@ in an Australian English voice. No accounts, no network, no data collected.
 Audience: beginning communicators, mainly children, with age-neutral design.
 
 ## Status
-Milestone M0: skeleton app and CI.
+Milestone M0 plus the speaking prototype (US-01 to US-03); see
+[`docs/stories-status.md`](docs/stories-status.md) for exactly what is done and what needs a device.
 - SwiftUI, iPadOS 17+, iPad-first (adaptive layout)
-- Data-driven 6x6 board loaded from `Resources/vocabulary.json` (fixed row/column positions)
-- On-device speech with `AVSpeechSynthesizer`, preferring `en-AU`
-- Minimum 60pt touch targets, VoiceOver labels and hints
-- Strings in a String Catalog (`Resources/Localizable.xcstrings`)
-- Unit tests and GitHub Actions CI on an iPad simulator (no signing)
+- Home board from bundled JSON in `Resources/Vocabulary/` (36 core words in a 6x6 grid, fringe list, colour map)
+- Message bar, Speak button, optional speak-on-select (on by default)
+- On-device speech with `AVSpeechSynthesizer` (Karen or Lee, else another en-AU voice)
+- Minimum 60pt touch targets, VoiceOver labels, String Catalog, About screen
+- Unit tests and GitHub Actions CI on an iPad simulator (no signing, no networking APIs allowed)
 
 See [`docs/technical-plan.md`](docs/technical-plan.md) for the full plan,
 [`docs/ci/README.md`](docs/ci/README.md) for CI and the (disabled) TestFlight workflow, and
@@ -37,9 +38,15 @@ open SCTalk.xcodeproj
 CI does the same on every push (see `.github/workflows/ci.yml`).
 
 ## Editing the vocabulary
-Edit `Resources/vocabulary.json`. Each item has `id`, `word` (spoken), `label` (shown),
-optional `symbol` (image filename) and a fixed zero-based `row`/`col`. Tests fail if two
-items overlap or fall outside the grid.
+Edit the JSON files in `Resources/Vocabulary/`; no Swift changes are needed.
+- `core-board.json`: each item has `id`, `label` (shown), `spoken`, `symbol`, `colour`,
+  zero-based `row`/`column`, `visibleFrom` (`4x4`, `6x6` or `8x8`) and `folder`.
+  A cell visible from a smaller grid must sit inside that grid, so shrinking the grid hides
+  cells but never moves them.
+- `fringe-words.json`: fringe folders and their words.
+- `fitzgerald-colours.json`: colour category to hex colour.
+
+The unit tests fail on overlapping seats, unknown colours or empty spoken text.
 
 ## Licences
 - **Code:** [MIT](LICENSE).

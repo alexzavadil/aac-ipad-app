@@ -4,12 +4,8 @@ import XCTest
 /// US-02 and US-03: tap to speak, message bar, Speak, speak-on-select setting.
 @MainActor
 final class BoardViewModelTests: XCTestCase {
-    private var defaults: UserDefaults!
-
-    override func setUp() {
-        super.setUp()
-        defaults = UserDefaults(suiteName: "SCTalkTests-\(UUID().uuidString)")
-    }
+    /// A fresh, empty settings store for every test (XCTest makes a new instance per test).
+    private let defaults = UserDefaults(suiteName: "SCTalkTests-\(UUID().uuidString)")!
 
     private func makeModel(speaker: FakeSpeaker, speakOnSelect: Bool? = nil) throws -> BoardViewModel {
         let settings = AppSettings(defaults: defaults)
