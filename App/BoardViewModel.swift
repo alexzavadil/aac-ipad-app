@@ -49,13 +49,16 @@ final class BoardViewModel: ObservableObject {
 
     var loadFailed: Bool { data == nil }
 
+    // Defaults for the main actor-isolated stores are created in the body rather than as
+    // default arguments: default argument expressions are evaluated in the caller's
+    // (possibly nonisolated) context, which newer compilers reject.
     init(data: VocabularyData? = try? VocabularyData.loadBundled(),
-         settings: AppSettings = AppSettings(),
-         photos: CustomPhotoStore = CustomPhotoStore(),
+         settings: AppSettings? = nil,
+         photos: CustomPhotoStore? = nil,
          speaker: Speaking = SpeechService()) {
         self.data = data
-        self.settings = settings
-        self.photos = photos
+        self.settings = settings ?? AppSettings()
+        self.photos = photos ?? CustomPhotoStore()
         self.speaker = speaker
         // Redraw the board when a setting (such as grid size) or a custom photo changes.
         settings.objectWillChange.sink { [weak self] _ in
