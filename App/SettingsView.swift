@@ -2,13 +2,15 @@ import SwiftUI
 
 struct SettingsView: View {
     @ObservedObject var settings: AppSettings
+    var photos: CustomPhotoStore?
+    var vocabulary: VocabularyData?
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         NavigationStack {
             Form {
-                // TODO(US-14): these two sections are for the adult, not the child. They sit behind
-                // `EditLock`; until the lock exists `EditLock.isUnlocked` is always true.
+                // TODO(US-14): these adult sections sit behind `EditLock`; until the lock exists
+                // `EditLock.isUnlocked` is always true.
                 if EditLock.isUnlocked {
                     Section {
                         Picker("settings.grid", selection: $settings.gridPreset) {
@@ -31,6 +33,18 @@ struct SettingsView: View {
                             .accessibilityIdentifier("speak-on-select-toggle")
                     } footer: {
                         Text("settings.speakOnSelect.footer")
+                    }
+
+                    if let photos, let vocabulary {
+                        Section {
+                            NavigationLink("settings.customPhotos") {
+                                CustomPhotosView(vocabulary: vocabulary, photos: photos)
+                            }
+                            .frame(minHeight: BoardMetrics.minTargetSize)
+                            .accessibilityIdentifier("custom-photos-link")
+                        } footer: {
+                            Text("settings.customPhotos.footer")
+                        }
                     }
                 } else {
                     Section {

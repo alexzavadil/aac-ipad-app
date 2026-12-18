@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 struct ContentView: View {
     @StateObject private var model = BoardViewModel()
@@ -15,11 +16,11 @@ struct ContentView: View {
                     boardScreen
                 }
             }
-            .navigationTitle(Text("app.title"))
+            .navigationTitle(navigationTitle)
             .navigationBarTitleDisplayMode(.inline)
         }
         .sheet(isPresented: $showingSettings) {
-            SettingsView(settings: model.settings)
+            SettingsView(settings: model.settings, photos: model.photos, vocabulary: model.data)
         }
         // First run only: choose the grid size. Cannot be swiped away, so setup is always completed once.
         .fullScreenCover(isPresented: Binding(
@@ -29,9 +30,17 @@ struct ContentView: View {
         }
     }
 
-    /// Visual order: message bar and its controls at the top, then the grid, then settings.
-    /// Accessibility order (VoiceOver and Switch Control): the grid first, then the message
-    /// controls, then settings. Higher sort priority is reached first.
+    private var navigationTitle: Text {
+        if let folder = model.activeFolder {
+            return Text(verbatim: folder.label)
+        }
+        return Text("app.title")
+    }
+
+    /// Visual order: message bar and controls at top, fixed Home + folder toolbar below it (never taking a core seat),
+    /// then the grid (core home board or active fringe page), then settings.
+    /// Accessibility order (VoiceOver and Switch Control): grid first (3), message controls (2),
+    /// Home + folder bar (1.5), then settings (1).
     private var boardScreen: some View {
         VStack(spacing: BoardMetrics.spacing) {
             MessageControlsView(text: model.messageText,
@@ -43,9 +52,19 @@ struct ContentView: View {
                 .accessibilityElement(children: .contain)
                 .accessibilitySortPriority(2)
 
-            BoardGridView(model: model)
+            FolderNavigationBar(model: model)
                 .accessibilityElement(children: .contain)
-                .accessibilitySortPriority(3)
+                .accessibilitySortPriority(1.5)
+
+            Group {
+                if let folder = model.activeFolder {
+                    FringeGridView(folder: folder, model: model)
+                } else {
+                    BoardGridView(model: model)
+                }
+            }
+            .accessibilityElement(children: .contain)
+            .accessibilitySortPriority(3)
 
             HStack {
                 Spacer()
@@ -63,6 +82,76 @@ struct ContentView: View {
         }
         .padding(.horizontal, BoardMetrics.spacing)
         .padding(.bottom, BoardMetrics.spacing)
+    }
+}
+
+/// US-07: Fixed Home button (at least 60 pt, always in the same leading spot on every fringe page)
+/// alongside the fringe folder toolbar, which never occupies a core-word seat.
+struct FolderNavigationBar: View {
+    @ObservedObject var model: BoardViewModel
+
+    var body: some View {
+        HStack(spacing: BoardMetrics.spacing) {
+            Button { model.returnHome() } label: {
+                VStack(spacing: 2) {
+                    Image(systemName: "house.fill")
+                        .font(.title3)
+                        .accessibilityHidden(true)
+                    Text("nav.home")
+                        .font(.caption.weight(.bold))
+                        .lineLimit(1)
+                }
+                .foregroundStyle(model.isOnHomeBoard ? Color.white : model.textColour)
+                .frame(minWidth: 76, minHeight: BoardMetrics.minTargetSize)
+                .padding(.horizontal, 6)
+                .background(model.isOnHomeBoard ? Color.accentColor : Color(.secondarySystemBackground))
+                .overlay(RoundedRectangle(cornerRadius: 10)
+                    .stroke(Color.black.opacity(0.45), lineWidth: model.isOnHomeBoard ? 3 : 2))
+                .clipShape(RoundedRectangle(cornerRadius: 10))
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(Text("nav.home"))
+            .accessibilityHint(Text("nav.home.hint"))
+            .accessibilityAddTraits(model.isOnHomeBoard ? .isSelected : [])
+            .accessibilityIdentifier("home-button")
+
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: BoardMetrics.spacing) {
+                    ForEach(model.folders) { folder in
+                        let isSelected = model.activeFolderID == folder.id
+                        Button { model.openFolder(folder) } label: {
+                            VStack(spacing: 2) {
+                                if let symbol = folder.symbol, UIImage(named: symbol) != nil {
+                                    Image(symbol)
+                                        .resizable()
+                                        .scaledToFit()
+                                        .frame(height: 30)
+                                        .accessibilityHidden(true)
+                                }
+                                Text(verbatim: folder.label)
+                                    .font(.caption.weight(.semibold))
+                                    .foregroundStyle(model.textColour)
+                                    .lineLimit(1)
+                            }
+                            .frame(minWidth: 84, minHeight: BoardMetrics.minTargetSize)
+                            .padding(.horizontal, 8)
+                            .background(model.fillColour(for: folder))
+                            .overlay(RoundedRectangle(cornerRadius: 10)
+                                .stroke(Color.black.opacity(isSelected ? 0.9 : 0.4),
+                                        lineWidth: isSelected ? 4 : 2))
+                            .clipShape(RoundedRectangle(cornerRadius: 10))
+                            .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel(folder.label)
+                        .accessibilityAddTraits(isSelected ? .isSelected : [])
+                        .accessibilityIdentifier("folder-\(folder.id)")
+                    }
+                }
+            }
+        }
+        .frame(minHeight: BoardMetrics.minTargetSize)
     }
 }
 

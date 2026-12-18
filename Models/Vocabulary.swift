@@ -12,6 +12,8 @@ extension Bundle {
 enum SymbolSource: String, Codable, CaseIterable, Equatable {
     case mulberry
     case openmoji
+    case combined
+    case original
     case text
 
     /// Asset catalog prefix, or nil for a text-only button.
@@ -19,6 +21,8 @@ enum SymbolSource: String, Codable, CaseIterable, Equatable {
         switch self {
         case .mulberry: return "mulberry/"
         case .openmoji: return "openmoji/"
+        case .combined: return "combined/"
+        case .original: return "original/"
         case .text: return nil
         }
     }
@@ -28,7 +32,7 @@ enum SymbolSource: String, Codable, CaseIterable, Equatable {
         switch self {
         case .text:
             return symbol == nil ? [] : ["\(id) is text-only but has a symbol"]
-        case .mulberry, .openmoji:
+        case .mulberry, .openmoji, .combined, .original:
             let prefix = assetPrefix!
             guard let symbol, symbol.hasPrefix(prefix) else {
                 return ["\(id) source \(rawValue) does not match symbol \(symbol ?? "nil")"]
@@ -68,9 +72,9 @@ struct BoardItem: Codable, Equatable, Identifiable {
     let label: String
     /// Text spoken aloud.
     let spoken: String
-    /// Optional symbol name, e.g. "mulberry/want" or "openmoji/stop". Nil when `source` is `.text`.
+    /// Optional symbol name, e.g. "mulberry/want" or "openmoji/yes". Nil when `source` is `.text`.
     let symbol: String?
-    /// mulberry, openmoji, or text (a styled text-only button).
+    /// mulberry, openmoji, combined, original, or text (a styled text-only button).
     let source: SymbolSource
     /// Key into the colour map (Modified Fitzgerald category).
     let colour: String
@@ -80,6 +84,22 @@ struct BoardItem: Codable, Equatable, Identifiable {
     let visibleFrom: GridPreset
     /// "home" for the core board.
     let folder: String
+
+    /// Negation cells ("not", "no") get a thicker dark border as a non-colour cue.
+    var isNegation: Bool { colour == "red" }
+}
+
+/// A core word removed from the default 8x8 seats that remains available as an optional word (e.g. "then").
+struct OptionalCoreWord: Codable, Equatable, Identifiable {
+    let id: String
+    let label: String
+    let spoken: String
+    let symbol: String?
+    let source: SymbolSource
+    let colour: String
+    let optional: Bool?
+
+    var isOptional: Bool { optional ?? true }
 }
 
 struct CoreBoard: Codable, Equatable {
@@ -88,8 +108,23 @@ struct CoreBoard: Codable, Equatable {
     let id: String
     let defaultPreset: GridPreset
     let items: [BoardItem]
+    let optionalWords: [OptionalCoreWord]?
 
     static let homeFolder = "home"
+
+    init(schemaVersion: Int,
+         status: String?,
+         id: String,
+         defaultPreset: GridPreset,
+         items: [BoardItem],
+         optionalWords: [OptionalCoreWord]? = nil) {
+        self.schemaVersion = schemaVersion
+        self.status = status
+        self.id = id
+        self.defaultPreset = defaultPreset
+        self.items = items
+        self.optionalWords = optionalWords
+    }
 
     /// Items visible on the home board in the given preset.
     func visibleItems(in preset: GridPreset) -> [BoardItem] {
@@ -112,13 +147,50 @@ struct FringeWord: Codable, Equatable, Identifiable {
     let source: SymbolSource
     /// Overrides the folder's colour when present.
     let colour: String?
+    /// True for optional words (e.g. "favourite" in Feelings, or optional Describe words).
+    let optional: Bool?
+
+    init(id: String,
+         label: String,
+         spoken: String,
+         symbol: String?,
+         source: SymbolSource,
+         colour: String?,
+         optional: Bool? = nil) {
+        self.id = id
+        self.label = label
+        self.spoken = spoken
+        self.symbol = symbol
+        self.source = source
+        self.colour = colour
+        self.optional = optional
+    }
+
+    var isOptional: Bool { optional ?? false }
+    var isNegation: Bool { colour == "red" }
 }
 
 struct FringeFolder: Codable, Equatable, Identifiable {
     let id: String
     let label: String
     let colour: String
+    let symbol: String?
+    let source: SymbolSource?
     let words: [FringeWord]
+
+    init(id: String,
+         label: String,
+         colour: String,
+         symbol: String? = nil,
+         source: SymbolSource? = nil,
+         words: [FringeWord]) {
+        self.id = id
+        self.label = label
+        self.colour = colour
+        self.symbol = symbol
+        self.source = source
+        self.words = words
+    }
 }
 
 struct FringeList: Codable, Equatable {
@@ -232,10 +304,10 @@ struct VocabularyData: Equatable {
             problems.append("Colour \(key) has an invalid hex value \(category.hex)")
         }
 
-        var ids = Set<String>()
+        var globalWordIDs = Set<String>()
         var seats = Set<String>()
         for item in board.items {
-            if !ids.insert("\(item.folder)/\(item.id)").inserted {
+            if !globalWordIDs.insert(item.id).inserted {
                 problems.append("Duplicate id \(item.id)")
             }
             if item.row < 0 || item.column < 0 || item.row >= maxSize || item.column >= maxSize {
@@ -260,15 +332,33 @@ struct VocabularyData: Equatable {
             problems.append(contentsOf: item.source.validationErrors(id: item.id, symbol: item.symbol))
         }
 
+        for word in board.optionalWords ?? [] {
+            if !globalWordIDs.insert(word.id).inserted {
+                problems.append("Duplicate id \(word.id)")
+            }
+            if word.spoken.trimmingCharacters(in: .whitespaces).isEmpty {
+                problems.append("optional/\(word.id) has no spoken text")
+            }
+            if word.label.trimmingCharacters(in: .whitespaces).isEmpty {
+                problems.append("optional/\(word.id) has no label")
+            }
+            if colours.categories[word.colour] == nil {
+                problems.append("optional/\(word.id) uses unknown colour \(word.colour)")
+            }
+            problems.append(contentsOf: word.source.validationErrors(id: "optional/\(word.id)", symbol: word.symbol))
+        }
+
         var folderIDs = Set<String>()
         for folder in fringe.folders {
             if !folderIDs.insert(folder.id).inserted { problems.append("Duplicate folder \(folder.id)") }
             if colours.categories[folder.colour] == nil {
                 problems.append("Folder \(folder.id) uses unknown colour \(folder.colour)")
             }
-            var wordIDs = Set<String>()
+            if let folderSource = folder.source {
+                problems.append(contentsOf: folderSource.validationErrors(id: "folder/\(folder.id)", symbol: folder.symbol))
+            }
             for word in folder.words {
-                if !wordIDs.insert(word.id).inserted { problems.append("Duplicate word \(folder.id)/\(word.id)") }
+                if !globalWordIDs.insert(word.id).inserted { problems.append("Duplicate word id \(word.id)") }
                 if word.spoken.trimmingCharacters(in: .whitespaces).isEmpty {
                     problems.append("\(folder.id)/\(word.id) has no spoken text")
                 }

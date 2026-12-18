@@ -1,79 +1,51 @@
 # User story status
 
-Stories are from the PM's v1 user stories (7 December 2026). Nothing here has been compiled or
-run yet: the bot team has no Mac, so every result is **"CI pending"** until the first GitHub
-Actions run, and device checks need a real iPad via TestFlight.
+What is built in this repo, where it lives, and what still needs a real iPad (or CI) to check.
+Updated for the 18 Dec 2026 clinical-review spec (local work; Swift not yet compiled on Linux).
 
-Legend: Done = implemented in code with unit tests; Device = needs a person with an iPad.
+Legend: **Done in code** = written and covered by unit tests (not yet run on macOS CI). **Device** = can only be verified on an iPad via TestFlight.
 
 ## US-01 Core-word home board
 
 | Acceptance criterion | Status | Where | Tests |
 |---|---|---|---|
-| Home grid visible on launch, **default 4x4** (changed from 6x6 by the Clinical Advisor's brief, 7 Dec 2026), no account or network | Done | `App/ContentView.swift`, `App/BoardGridView.swift`, `Models/Vocabulary.swift` (`GridPreset.default`) | `VocabularyTests.testDefaultGridIs4x4`, `testEverySeatIsFilledInEveryPreset`, `testPresetsShowSixteenThirtySixAndSixtyFourWords` |
-| The 36 Project Core Universal Core words, in the Clinical Advisor's exact layout (8x8 adds 28 more) | Done | `scripts/core-layout.json` generates `Resources/Vocabulary/core-board.json` | `testHomeBoardHasExactlyThe36UniversalCoreWords`, `testEveryWordSitsInItsExactSeatInTheEightByEightLayout`, `testSixBySixAndFourByFourAreTheTopLeftOfTheSameLayout`, `testFirstSixRowsAndColumnsAreTheSpecifiedThirtySix` |
-| Each cell shows a symbol and a visible text label | **Partly, by clinical decision.** Home board (core 36): 21 Mulberry pictures, 15 styled text-only buttons (large bold word on the Fitzgerald colour, fixed seat, VoiceOver word), no OpenMoji. See `docs/symbol-gaps.md` | `Resources/Vocabulary/symbol-map.json`, `Resources/Assets.xcassets/mulberry/` and `openmoji/`, `WordButton` in `App/BoardGridView.swift` | `testHomeBoardAuditMulberryWhereGoodAndStyledTextElsewhere`, `testNoOpenMojiOnTheHomeBoardCore36`, `testMisleadingMatchesAreNotUsedOnTheHomeBoard`, `testSymbolMapCoversEveryCoreAndFringeWord`, `testEverySymbolNamedInTheVocabularyIsBundled`, `testEveryMappingSourceIsConsistent` |
-| Vocabulary loaded from bundled JSON (id, label, spoken, symbol, colour, row, column, smallest visible grid, folder) | Done | `Models/Vocabulary.swift`, `Resources/Vocabulary/*.json` | `testJSONMatchesTheSchemaShapeFromTheUserStory`, validation tests |
-| Fringe folder buttons on a fixed edge (once US-07 exists) | Not in scope yet (US-07). The 8 folders (221 words) are generated from the Advisor's CSV with symbols and colours, loaded and validated | `Resources/Vocabulary/fringe-words.json` | `testFringeHasTheEightAgreedFoldersAndNoChurchFolder`, `testFringeFolderSizesMatchTheCSV` |
-| VoiceOver label is the word | Done (Device check) | `WordButton` `.accessibilityLabel(item.label)` | n/a (UI) |
-| Switch Control can land on each cell | Native `Button`s in row-major order (Device check) | `BoardGridView` | n/a |
-| Each cell at least 60x60 pt | Done by construction (`max(60, ...)`, grid scrolls instead of shrinking). Device check on iPad mini | `BoardGridView`, `BoardMetrics.minTargetSize` | `testMinimumTargetIs60Points` |
-| Airplane Mode, no network calls | Done by design; CI fails if networking APIs appear in app code. Device check | `.github/workflows/ci.yml` ("Check app code uses no networking APIs") | n/a |
+| Bundled JSON vocabulary, no network | Done in code | `Resources/Vocabulary/*.json`, `Models/Vocabulary.swift`, `scripts/generate_vocabulary.py` | `VocabularyTests.testBundledDataLoadsAndValidates`, CI networking check |
+| Updated 8x8 layout: "something else" at R4 C4 (blue, text-only), "what" at R6 C6, "open" at R8 C6, "then" optional off default board | Done in code | `scripts/core-layout.json`, `Resources/Vocabulary/core-board.json` | `testEveryWordSitsInItsExactSeatInTheEightByEightLayout`, `testSixBySixHasSomethingElseInsteadOfOpenAndEightByEightHasAll36UniversalCoreWords` |
+| Grid presets 4x4 (default, 16), 6x6 (36), 8x8 (64); masking never moves seats | Done in code | `CoreBoard.visibleItems`, `BoardGridView`, `SetupView` | `testSmallerGridsHideCellsWithoutMovingThem`, `testChangingThePresetOnlyMasksNeverMoves` |
+| Modified Fitzgerald colours with `#1A1A1A` text, pink `#F5C6D4`, red `#F1948A` (7.74:1 contrast), thicker dark border on negation cells ("not", "no") | Done in code | `Resources/Vocabulary/fitzgerald-colours.json`, `BoardItem.isNegation`, `WordButton` | `testEveryColourMeetsWCAGAAContrastWithTheTextColour`, `testNegationCellsAreFlaggedForThickerDarkBorder` |
+| Mulberry 3.6.1 & OpenMoji 17.0.0 (never on 36-word home board), combined group images, original colour swatches — all CC BY-SA 4.0 | Done in code | `Resources/Assets.xcassets/{mulberry,openmoji,combined,original}`, `symbol-map.json` | `testNoOpenMojiOnTheHomeBoardCore36`, `testEverySymbolNamedInTheVocabularyIsBundled` |
+| Original CC BY-SA 4.0 glyphs for remaining text-only core words (16 in 6x6, 17 in 8x8 extras) | Planned (not yet drawn) | `docs/symbol-gaps.md` | — |
+| Minimum 60x60 pt cells, VoiceOver labels, Switch Control | Done in code / **Device** | `BoardMetrics.minTargetSize`, `WordButton` | `testMinimumTargetIs60Points` |
 
-Also from the PM's and the Clinical Advisor's decisions:
-- Stable positions (masking, never moving) via `visibleFrom`: `testSmallerGridsHideCellsWithoutMovingThem`,
-  `testEveryWordKeepsItsSeatAcrossAllPresetsThatShowIt`, `testMaskedSeatsAreEmptyNotRearranged`,
-  `testChangingThePresetOnlyMasksNeverMoves`.
-- Colours: the Advisor's eight Fitzgerald colours with `#1A1A1A` text, WCAG AA checked
-  (`testEveryColourMeetsWCAGAAContrastWithTheTextColour`, `testAdvisorColourAssignments`).
-- First-run setup (`App/SetupView.swift`): offers 4x4 (selected), 6x6 or 8x8; the choice is stored in
-  `UserDefaults` on the device (`AppSettings.gridPreset`, `hasCompletedSetup`). Grid size can be changed later in
-  Settings. `testFirstRunStartsWith4x4AndSetupNotDone`, `testCompletingSetupStoresTheChoiceOnTheDevice`.
-  The grid-size picker and the speak-on-select switch sit behind `EditLock.isUnlocked`, a TODO hook for US-14
-  (always unlocked until the lock exists). US-08 (full preset settings) is therefore partly covered.
-
-## US-02 Tap a symbol to speak
+## US-02 Tap to speak & US-03 Message bar
 
 | Acceptance criterion | Status | Where | Tests |
 |---|---|---|---|
-| Tapping "want" speaks "want" with `AVSpeechSynthesizer`, no network, about one second | Done in code. **Device**: timing and Airplane Mode | `Services/SpeechService.swift`, `BoardViewModel.select` | `BoardViewModelTests.testTappingWantSpeaksWant` |
-| Speak-on-select on by default | Done | `Services/AppSettings.swift` | `testSpeakOnSelectIsOnByDefault` |
-| Default voice: Karen or Lee if installed, else first (best-quality) en-AU voice, else another English voice, still speaks | Done | `VoiceSelector` in `Services/SpeechService.swift` | `SpeechTests.testPrefersKarenOverOtherAustralianVoices`, `testPrefersLeeWhenKarenIsMissing`, `testUsesBestInstalledAustralianVoiceWhenNeitherKarenNorLee`, `testFallsBackToAnotherEnglishVoiceWhenNoAustralianVoice`, `testServiceStillSpeaksWithNoEnglishVoiceInstalled` |
-| A second tap speaks that word; a new utterance replaces the previous (but a tap never cuts off a full message: it is ignored while the message is speaking) | Done | `SpeechService.speak(_:kind:)`, `BoardViewModel.select` | `testTappingASecondWordSpeaksThatWord`, `testServiceStopsPreviousSpeechBeforeSpeakingANewWord`, `testWordTapIsIgnoredWhileAMessageIsBeingSpoken`, `testTapWhileAMessageIsBeingSpokenIsIgnored`, `testLateCancelCallbackFromAReplacedMessageDoesNotClearTheNewOne` |
-| Speaking rate slightly slower than the system default (0.45 vs 0.5) | Done | `SpeechService.defaultRate` | `testDefaultRateIsSlightlySlowerThanTheSystemDefault`, `testEveryUtteranceUsesTheDefaultRate` |
-| VoiceOver announces the word; Switch Control selects and speaks; 60 pt; no network | See US-01 rows. **Device** | | |
-
-Personal Voice (US-19) is deliberately not implemented.
-
-## US-03 Message bar and Speak
-
-Layout: the message bar is at the top with Speak, Delete (last word) and Clear beside it, then the
-grid, then a Settings gear at the bottom.
-
-| Acceptance criterion | Status | Where | Tests |
-|---|---|---|---|
-| Tapping I, want, more shows "I want more" in the bar | Done | `BoardViewModel.messageText`, `MessageControlsView` in `App/ContentView.swift` | `testTappingIWantMoreBuildsTheMessage` |
-| Speak says the full message with the current voice, offline | Done in code. **Device**: Airplane Mode | `BoardViewModel.speakMessage`, `MessageControlsView` | `testSpeakSpeaksTheWholeMessage` |
-| Tapping the message bar also speaks it (PM decision) | Done (the bar is a button with the same action as Speak) | `MessageControlsView.messageBar` | `testTappingTheMessageBarSpeaksTheMessage` (view model action) |
-| Speak-on-select is on by default; it can be turned off in Settings, now **behind the edit lock hook** (TODO US-14); off = add only, on = speak and add | Done (lock itself is US-14) | `App/SettingsView.swift`, `Services/EditLock.swift`, `AppSettings` (persisted in UserDefaults) | `testWithSpeakOnSelectOffTappingAddsButDoesNotSpeak`, `testWithSpeakOnSelectOnTappingSpeaksAndAdds`, `testSpeakOnSelectSettingPersists` |
-| VoiceOver reads the bar; Speak labelled, at least 60x60 pt, Switch Control reachable | Done in code: bar is one labelled element ("Message: ..."), Speak, Delete, Clear each at least 60x60 pt with VoiceOver labels. Scan order is grid first, then the message controls, then Settings (`accessibilitySortPriority` 3, 2, 1). **Device**: confirm the order with VoiceOver and Switch Control | `MessageControlsView`, `ContentView.boardScreen` | `testMinimumTargetIs60Points` |
-| Standard checks (Airplane Mode, no network, labels, Switch Control, 60 pt) | **Device** | | |
+| Speak-on-select on by default, en-AU voice (Karen/Lee preferred), rate 0.45, taps ignored while full message speaks | Done in code | `SpeechService`, `BoardViewModel` | `SpeechTests`, `BoardViewModelTests` |
+| Message bar + Speak, Delete (last word), Clear; tap bar to speak; scan order grid (3) -> message bar (2) -> folder/Home bar (1.5) -> Settings (1) | Done in code / **Device** | `MessageControlsView`, `ContentView.boardScreen` | `BoardViewModelTests` |
 
 ## US-04 Delete and clear (partly covered)
 
-Delete last word and Clear are built because they sit next to the message bar. Not yet done from
-US-04: its remaining acceptance criteria (see the PM's page), including any confirmation or undo
-behaviour, haven't been reviewed against this build.
+Delete last word and Clear sit next to the message bar. Any confirmation or undo criteria remain to be reviewed against the full US-04 spec.
 
-| Behaviour | Where | Tests |
-|---|---|---|
-| Delete removes only the last word, does not speak | `BoardViewModel.deleteLastWord` | `testDeleteRemovesOnlyTheLastWordAndDoesNotSpeak`, `testDeleteOnAnEmptyMessageDoesNothing`, `testDeleteThenSpeakSpeaksTheShortenedMessage` |
-| Clear empties the bar and stops speech | `BoardViewModel.clearMessage` | `testClearEmptiesTheMessageAndStopsSpeech` |
-| Both are disabled while the bar is empty | `canEdit` | `testDeleteOnAnEmptyMessageDoesNothing` |
+## US-07 Fringe folders and navigation
+
+| Behaviour | Status | Where | Tests |
+|---|---|---|---|
+| 10 fringe folders (283 words): People, Places, Food and drink, Feelings (with "I like", "I don't like", optional "favourite"), Activities (combined toy), School, Home, Body and health, Church (21 words), Describe (38 blue words, 11 colour swatches, 14 optional) | Done in code | `docs/clinical/fringe-starter-list.csv`, `Resources/Vocabulary/fringe-words.json` | `testFringeHasTheTenAgreedFolders`, `testFringeFolderSizesMatchTheCSV`, `testChurchAndDescribeAndPreferenceDetails` |
+| Folder buttons on a fixed toolbar (never take a core-word seat), with single or combined CC BY-SA 4.0 symbols | Done in code | `FolderNavigationBar` in `App/ContentView.swift` | `testVocabularySymbolNamesAndSourcesMatchTheSymbolMap` |
+| After choosing a fringe word, stay on the fringe page; fixed Home button (>= 60 pt) on every fringe page returns to core board | Done in code | `BoardViewModel.select(_:FringeWord)`, `BoardViewModel.returnHome()`, `FringeGridView`, `FolderNavigationBar` | `testSelectingAFringeWordSpeaksAddsAndStaysOnTheFringePage` |
+| Subfolders inside fringe pages | Deferred to v1.x | — | — |
+
+## US-16 Custom photo replacements (local override store)
+
+| Behaviour | Status | Where | Tests |
+|---|---|---|---|
+| Replace the picture on any existing core or fringe button (including feelings) with a local photo stored on device; bundled seats unchanged; reset restores bundled symbol | Done in code | `Services/CustomPhotoStore.swift`, `App/CustomPhotosView.swift`, `WordButton` | `testCustomPhotoStoreReplacesAndResetsAnyExistingButtonLocally` |
+| Gated behind `EditLock.isUnlocked` in Settings | Hooked (stub open until US-14) | `Services/EditLock.swift`, `App/SettingsView.swift` | `testEditLockHookIsOpenUntilUS14` |
+| Real edit lock (US-14), camera capture, and adding brand-new personal buttons | Not yet built | — | — |
 
 ## Other items
-- About screen (`App/AboutView.swift`, from Settings): publisher, Mulberry and Project Core credit lines, version.
-- Settings and About stay a plain sheet behind the gear; no PIN until US-14.
-- Privacy policy link in Settings reads `SCPrivacyPolicyURL` from Info.plist, set by `PRIVACY_POLICY_URL` in `project.yml` (`AppConfigTests`). The policy text is a **draft**; not final.
-- App icon: warm amber with a navy speech bubble. Target device family stays iPad only.
-- Strings are in `Resources/Localizable.xcstrings`.
+- About screen (`App/AboutView.swift`): publisher, Mulberry, OpenMoji (updated for combined images), combined/original symbols, Project Core (CC BY-SA 4.0), version.
+- Privacy policy (`docs/privacy-policy.md`): local **draft** only (contact `developer@sc.org.au`); not published and waiting on Alex's approval.
+- Key Word Sign / Auslan Signbank drawings are not bundled (licences do not permit bundling).

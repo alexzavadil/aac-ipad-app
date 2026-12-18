@@ -1,3 +1,4 @@
+import UIKit
 import XCTest
 @testable import SCTalk
 
@@ -137,7 +138,7 @@ final class BoardViewModelTests: XCTestCase {
         let model = try makeModel(speaker: FakeSpeaker())
         XCTAssertEqual(model.preset, .grid4x4)
         XCTAssertEqual(model.item(row: 0, column: 0)?.label, "I")
-        XCTAssertEqual(model.item(row: 3, column: 3)?.label, "what")
+        XCTAssertEqual(model.item(row: 3, column: 3)?.label, "something else")
         XCTAssertNil(model.item(row: 4, column: 0), "he is hidden in 4x4")
     }
 
@@ -218,7 +219,7 @@ final class BoardViewModelTests: XCTestCase {
 
     func testChangingThePresetOnlyMasksNeverMoves() throws {
         let model = try makeModel(speaker: FakeSpeaker())
-        let seats: [(row: Int, column: Int, label: String)] = [(0, 0, "I"), (0, 3, "not"), (3, 3, "what")]
+        let seats: [(row: Int, column: Int, label: String)] = [(0, 0, "I"), (0, 3, "not"), (3, 3, "something else")]
         for preset in [GridPreset.grid4x4, .grid6x6, .grid8x8, .grid4x4] {
             model.settings.gridPreset = preset
             XCTAssertEqual(model.preset, preset)
@@ -231,7 +232,9 @@ final class BoardViewModelTests: XCTestCase {
         XCTAssertEqual(model.item(row: 7, column: 7)?.label, "we")
         model.settings.gridPreset = .grid6x6
         XCTAssertNil(model.item(row: 7, column: 7))
-        XCTAssertEqual(model.item(row: 5, column: 5)?.label, "open")
+        XCTAssertEqual(model.item(row: 5, column: 5)?.label, "what")
+        model.settings.gridPreset = .grid8x8
+        XCTAssertEqual(model.item(row: 7, column: 5)?.label, "open")
     }
 
     func testChangingThePresetKeepsTheMessage() throws {
@@ -244,6 +247,65 @@ final class BoardViewModelTests: XCTestCase {
     func testEditLockHookIsOpenUntilUS14() {
         // TODO(US-14): when the real lock exists this test should cover locked and unlocked states.
         XCTAssertTrue(EditLock.isUnlocked)
+    }
+
+    // US-07: fringe navigation stays on the fringe page; Home returns to core board
+
+    func testSelectingAFringeWordSpeaksAddsAndStaysOnTheFringePage() throws {
+        let speaker = FakeSpeaker()
+        let model = try makeModel(speaker: speaker)
+        let feelings = try XCTUnwrap(model.folders.first { $0.id == "feelings" })
+        model.openFolder(feelings)
+        XCTAssertEqual(model.activeFolderID, "feelings")
+        XCTAssertFalse(model.isOnHomeBoard)
+
+        let iLike = try XCTUnwrap(feelings.words.first { $0.label == "I like" })
+        model.select(iLike)
+
+        XCTAssertEqual(model.activeFolderID, "feelings", "US-07: stay on fringe page after selecting a word")
+        XCTAssertEqual(model.messageText, "I like")
+        XCTAssertEqual(speaker.spoken, ["I like"])
+
+        model.returnHome()
+        XCTAssertNil(model.activeFolderID)
+        XCTAssertTrue(model.isOnHomeBoard)
+        XCTAssertEqual(model.messageText, "I like", "Returning home keeps the message bar")
+    }
+
+    // US-16: local custom photo override store
+
+    func testCustomPhotoStoreReplacesAndResetsAnyExistingButtonLocally() throws {
+        let tmp = FileManager.default.temporaryDirectory.appendingPathComponent("SCTalkPhotoTest-\(UUID().uuidString)", isDirectory: true)
+        defer { try? FileManager.default.removeItem(at: tmp) }
+
+        let store = CustomPhotoStore(directory: tmp)
+        XCTAssertFalse(store.hasCustomPhoto(for: "happy"))
+
+        // Build a tiny 2x2 PNG in memory
+        let renderer = UIGraphicsImageRenderer(size: CGSize(width: 2, height: 2))
+        let img = renderer.image { ctx in
+            UIColor.systemBlue.setFill()
+            ctx.fill(CGRect(x: 0, y: 0, width: 2, height: 2))
+        }
+        let data = try XCTUnwrap(img.pngData())
+
+        try store.setPhoto(data, for: "happy")
+        XCTAssertTrue(store.hasCustomPhoto(for: "happy"))
+        XCTAssertNotNil(store.image(for: "happy"))
+
+        // Persists across reloads on device
+        let reloaded = CustomPhotoStore(directory: tmp)
+        XCTAssertTrue(reloaded.hasCustomPhoto(for: "happy"))
+        XCTAssertNotNil(reloaded.image(for: "happy"))
+
+        // Reset restores bundled symbol
+        try reloaded.removePhoto(for: "happy")
+        XCTAssertFalse(reloaded.hasCustomPhoto(for: "happy"))
+        XCTAssertNil(reloaded.image(for: "happy"))
+
+        // Rejects invalid image data and path traversal ids
+        XCTAssertThrowsError(try reloaded.setPhoto(Data("not an image".utf8), for: "happy"))
+        XCTAssertThrowsError(try reloaded.setPhoto(data, for: "../escape"))
     }
 
     func testFailedLoadIsReported() {

@@ -300,12 +300,12 @@
       }
     },
     "about.openmoji.body": {
-      "comment": "About: OpenMoji attribution (official wording from https://openmoji.org/faq/)",
+      "comment": "OpenMoji attribution in About",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "All emojis designed by OpenMoji – the open-source emoji and icon project. License: CC BY-SA 4.0. See https://openmoji.org for details."
+            "value": "All emojis designed by OpenMoji – the open-source emoji and icon project. License: CC BY-SA 4.0 (https://openmoji.org, https://creativecommons.org/licenses/by-sa/4.0/). Selected OpenMoji graphics are also modified by combining them into group images, released under CC BY-SA 4.0."
           }
         }
       }
@@ -471,6 +471,127 @@
           "stringUnit": {
             "state": "translated",
             "value": "These settings are locked."
+          }
+        }
+      }
+    },
+    "about.combined.heading": {
+      "comment": "Combined and original symbols section heading in About",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Combined images and colour swatches"
+          }
+        }
+      }
+    },
+    "about.combined.body": {
+      "comment": "Combined images and original colour swatches attribution in About",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Group button images combine Mulberry Symbols 3.6.1 (© Steve Lee) and/or OpenMoji 17.0.0 symbols (modified by combining). Plain colour swatches are original graphics created for SC Talk by Southern Cross Community Church. Both are released under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)."
+          }
+        }
+      }
+    },
+    "nav.home": {
+      "comment": "Fixed Home button label on fringe pages",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home"
+          }
+        }
+      }
+    },
+    "nav.home.hint": {
+      "comment": "Accessibility hint for Home button",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Returns to the core home board"
+          }
+        }
+      }
+    },
+    "settings.customPhotos": {
+      "comment": "Navigation link to replace button pictures with local photos",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Button photos"
+          }
+        }
+      }
+    },
+    "settings.customPhotos.footer": {
+      "comment": "Footer for Button photos setting",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Replace the picture on any existing button with a photo from this iPad. Photos stay on this device."
+          }
+        }
+      }
+    },
+    "photos.title": {
+      "comment": "Title of CustomPhotosView",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Button photos"
+          }
+        }
+      }
+    },
+    "photos.choose": {
+      "comment": "Button to pick a local photo for a vocabulary button",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose photo"
+          }
+        }
+      }
+    },
+    "photos.reset": {
+      "comment": "Button to remove a custom photo and restore the bundled symbol",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reset"
+          }
+        }
+      }
+    },
+    "photos.customBadge": {
+      "comment": "Subtitle when a button has a custom photo",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Custom photo on this device"
+          }
+        }
+      }
+    },
+    "photos.homeSection": {
+      "comment": "Section header for core board buttons in CustomPhotosView",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home board"
           }
         }
       }

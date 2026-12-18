@@ -15,7 +15,7 @@ Audience: beginning communicators, mainly children, with age-neutral design.
 Milestone M0 plus the speaking prototype (US-01 to US-03); see
 [`docs/stories-status.md`](docs/stories-status.md) for exactly what is done and what needs a device.
 - SwiftUI, iPadOS 17+, iPad-first (adaptive layout)
-- Home board from bundled JSON in `Resources/Vocabulary/`: the Clinical Advisor's core layout (4x4 = 16 words by default, 6x6 = 36, 8x8 = 64; fixed seats, presets only mask), 8 fringe folders (221 words) and the modified Fitzgerald colours
+- Home board from bundled JSON in `Resources/Vocabulary/`: the Clinical Advisor's core layout (4x4 = 16 words by default, 6x6 = 36, 8x8 = 64; fixed seats, presets only mask), 10 fringe folders (283 words, including Church and Describe) and the modified Fitzgerald colours
 - First-run setup offers 4x4 (default), 6x6 or 8x8; stored on the device only
 - Message bar, Speak button, speak-on-select (on by default; its switch is in Settings, to move behind the edit lock in US-14); a tap never cuts off a message being spoken
 - On-device speech with `AVSpeechSynthesizer` (Karen or Lee, else another en-AU voice), slightly slower than the system default (rate 0.45)
@@ -49,7 +49,7 @@ python3 scripts/generate_vocabulary.py --check  # CI: fail if they are out of da
 - `docs/clinical/fringe-starter-list.csv`: every word (core, growth and fringe), its folder and its colour.
 - `scripts/core-layout.json`: the exact 8x8 seat of each of the 64 core words. `visibleFrom` is derived,
   so shrinking the grid hides cells but never moves them.
-- `scripts/symbol-choices.json`: the picture (`mulberry`, `openmoji` or `text`), quality and a note per word.
+- `scripts/symbol-choices.json`: the picture (`mulberry`, `openmoji`, `combined`, `original` or `text`), quality and a note per word.
   The home board (the 36 core words) never uses OpenMoji.
 - `Resources/Vocabulary/fitzgerald-colours.json`: hand-maintained colours (and the `#1A1A1A` text colour).
 - Generated, do not edit: `core-board.json`, `fringe-words.json`, `symbol-map.json`, `docs/symbol-gaps.md`.
@@ -72,11 +72,16 @@ that does not match the `symbol`, a word out of its seat, or text/background con
     `Resources/Symbols/LICENSE-OpenMoji.txt`): CC BY-SA 4.0. Official credit line, from
     https://openmoji.org/faq/: "All emojis designed by OpenMoji – the open-source emoji and icon
     project. License: CC BY-SA 4.0." Source: https://openmoji.org
-    (https://github.com/hfg-gmuend/openmoji). Graphics are converted from SVG to PDF unchanged
-    in appearance; any modified graphics must also be shared under CC BY-SA 4.0.
+    (https://github.com/hfg-gmuend/openmoji). Single-word OpenMoji graphics are converted from SVG to PDF unchanged in appearance; selected
+    OpenMoji graphics are also modified by combining them into group images in `combined/`,
+    which are released under CC BY-SA 4.0.
+  - **Combined images and original colour swatches** (bundled in `Resources/Assets.xcassets/combined/`
+    and `Resources/Assets.xcassets/original/`; details in `Resources/Symbols/ATTRIBUTION-Combined-and-Original.txt`):
+    CC BY-SA 4.0. Group images combine Mulberry Symbols 3.6.1 and/or OpenMoji 17.0.0 symbols (modified by combining).
+    Plain colour swatches are original graphics created for SC Talk by Southern Cross Community Church.
   - **Project Core Universal Core vocabulary** (the 36 core words): CC BY-SA 4.0. Credit line:
     "(c) 2026 by the Center for Literacy and Disability Studies, Department of Health Sciences,
     School of Medicine, UNC-Chapel Hill is licensed under CC BY-SA 4.0." Source:
     https://project-core.com/communication-systems/. The board layout in this app is original.
-  - All three credits appear in the app under Settings > About SC Talk.
+  - All symbol and vocabulary credits appear in the app under Settings > About SC Talk.
 - Symbol coverage and remaining text-only words: [`docs/symbol-gaps.md`](docs/symbol-gaps.md).

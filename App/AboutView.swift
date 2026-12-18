@@ -12,6 +12,7 @@ struct AboutView: View {
             section(heading: "about.publisher.heading", body: "about.publisher.body")
             section(heading: "about.symbols.heading", body: "about.symbols.body")
             section(heading: "about.openmoji.heading", body: "about.openmoji.body")
+            section(heading: "about.combined.heading", body: "about.combined.body")
             section(heading: "about.vocabulary.heading", body: "about.vocabulary.body")
             Section {
                 versionText.foregroundStyle(.secondary)

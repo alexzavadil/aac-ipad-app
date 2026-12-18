@@ -11,14 +11,21 @@ struct SymbolMap: Codable, Equatable {
         let credit: String
     }
 
+    struct FolderMapping: Codable, Equatable {
+        let label: String
+        let source: SymbolSource
+        let asset: String
+        let note: String
+    }
+
     struct Mapping: Codable, Equatable {
         let label: String
         let folder: String
-        /// mulberry, openmoji, or text.
+        /// mulberry, openmoji, combined, original, or text.
         let source: SymbolSource
         /// Original file name in that set, or nil for a text-only button.
         let file: String?
-        /// Asset catalog name, e.g. "mulberry/want" or "openmoji/stop", or nil for text-only.
+        /// Asset catalog name, e.g. "mulberry/want", "combined/toy", "original/red", or nil for text-only.
         let asset: String?
         /// exact, good, weak or none.
         let quality: String
@@ -28,6 +35,7 @@ struct SymbolMap: Codable, Equatable {
     let schemaVersion: Int
     let status: String?
     let sources: [String: Source]
+    let folders: [String: FolderMapping]?
     let mappings: [String: Mapping]
 
     static let supportedSchemaVersion = 2
@@ -47,7 +55,7 @@ struct SymbolMap: Codable, Equatable {
         if schemaVersion != Self.supportedSchemaVersion {
             problems.append("Unsupported symbol-map schemaVersion \(schemaVersion)")
         }
-        for key in ["mulberry", "openmoji"] where sources[key] == nil {
+        for key in ["mulberry", "openmoji", "combined", "original"] where sources[key] == nil {
             problems.append("Missing sources.\(key)")
         }
         let knownQuality: Set<String> = ["exact", "good", "weak", "none"]
@@ -60,6 +68,9 @@ struct SymbolMap: Codable, Equatable {
             if (mapping.quality == "none") != expectsNone {
                 problems.append("\(id) quality \(mapping.quality) does not match source \(mapping.source.rawValue)")
             }
+        }
+        for (id, folder) in folders ?? [:] {
+            problems.append(contentsOf: folder.source.validationErrors(id: "folder/\(id)", symbol: folder.asset))
         }
         return problems
     }

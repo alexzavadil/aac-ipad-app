@@ -26,17 +26,17 @@ final class VocabularyTests: XCTestCase {
         XCTAssertEqual(try loadData().board.defaultPreset, .grid4x4)
     }
 
-    /// The Clinical Advisor's layout, exactly. Rows top to bottom, columns left to right (8x8).
+    /// The Clinical Advisor's updated layout, exactly. Rows top to bottom, columns left to right (8x8).
     /// The top-left 4x4 is the 4x4 preset and the top-left 6x6 is the 6x6 preset.
     static let advisorLayout: [[String]] = [
         ["I", "want", "stop", "not", "good", "who", "yes", "and"],
         ["you", "go", "do", "more", "same", "where", "no", "because"],
         ["it", "like", "look", "here", "different", "when", "please", "to"],
-        ["that", "help", "finished", "what", "in", "why", "thank you", "for"],
+        ["that", "help", "finished", "something else", "in", "why", "thank you", "for"],
         ["he", "get", "put", "some", "on", "can", "sorry", "with"],
-        ["she", "make", "turn", "all", "up", "open", "hello", "this"],
+        ["she", "make", "turn", "all", "up", "what", "hello", "this"],
         ["me", "come", "need", "is", "out", "now", "goodbye", "they"],
-        ["my", "see", "play", "have", "off", "then", "maybe", "we"],
+        ["my", "see", "play", "have", "off", "open", "maybe", "we"],
     ]
 
     func testEveryWordSitsInItsExactSeatInTheEightByEightLayout() throws {
@@ -62,11 +62,11 @@ final class VocabularyTests: XCTestCase {
         }
     }
 
-    func testFirstSixRowsAndColumnsAreTheSpecifiedThirtySix() throws {
+    func testFirstSixRowsAndColumnsMatchTheUpdatedThirtySix() throws {
         let expected = [
             ["I", "want", "stop", "not", "good", "who"], ["you", "go", "do", "more", "same", "where"],
-            ["it", "like", "look", "here", "different", "when"], ["that", "help", "finished", "what", "in", "why"],
-            ["he", "get", "put", "some", "on", "can"], ["she", "make", "turn", "all", "up", "open"],
+            ["it", "like", "look", "here", "different", "when"], ["that", "help", "finished", "something else", "in", "why"],
+            ["he", "get", "put", "some", "on", "can"], ["she", "make", "turn", "all", "up", "what"],
         ]
         for row in 0..<6 {
             XCTAssertEqual(Array(Self.advisorLayout[row].prefix(6)), expected[row])
@@ -88,11 +88,20 @@ final class VocabularyTests: XCTestCase {
         XCTAssertEqual(board.visibleItems(in: .grid8x8).count, 64)
     }
 
-    func testHomeBoardHasExactlyThe36UniversalCoreWords() throws {
+    func testSixBySixHasSomethingElseInsteadOfOpenAndEightByEightHasAll36UniversalCoreWords() throws {
         let board = try loadData().board
-        let labels = board.visibleItems(in: .grid6x6).map(\.label)
-        XCTAssertEqual(labels.count, 36)
-        XCTAssertEqual(Set(labels), Set(Self.universalCoreWords))
+        let labels6 = Set(board.visibleItems(in: .grid6x6).map(\.label))
+        var expected6 = Set(Self.universalCoreWords)
+        expected6.remove("open")
+        expected6.insert("something else")
+        XCTAssertEqual(labels6.count, 36)
+        XCTAssertEqual(labels6, expected6)
+
+        let labels8 = Set(board.visibleItems(in: .grid8x8).map(\.label))
+        XCTAssertTrue(Set(Self.universalCoreWords).isSubset(of: labels8))
+        XCTAssertFalse(labels8.contains("then"), "then leaves the default board")
+        XCTAssertTrue(board.optionalWords?.contains(where: { $0.label == "then" && $0.isOptional }) == true,
+                      "then stays available as an optional word")
     }
 
     func testEverySeatIsFilledInEveryPreset() throws {
@@ -114,19 +123,22 @@ final class VocabularyTests: XCTestCase {
         }
     }
 
-    // Symbols (Mulberry, CC BY-SA 4.0): symbol-map.json is the source of truth.
+    // Symbols (Mulberry, OpenMoji, Combined, Original — all CC BY-SA 4.0): symbol-map.json is the source of truth.
 
-    func testSymbolMapCoversEveryCoreAndFringeWord() throws {
+    func testSymbolMapCoversEveryCoreOptionalAndFringeWord() throws {
         let data = try loadData()
         let map = try SymbolMap.loadBundled()
         XCTAssertEqual(map.validationErrors(), [])
-        XCTAssertEqual(map.sources["mulberry"]?.licence, "CC BY-SA 4.0")
-        XCTAssertEqual(map.sources["openmoji"]?.licence, "CC BY-SA 4.0")
+        for key in ["mulberry", "openmoji", "combined", "original"] {
+            XCTAssertEqual(map.sources[key]?.licence, "CC BY-SA 4.0", key)
+        }
         XCTAssertTrue(map.sources["mulberry"]?.credit.contains("Mulberry Symbols by Steve Lee") == true)
         XCTAssertTrue(map.sources["openmoji"]?.credit.contains("All emojis designed by OpenMoji") == true)
-        let ids = data.board.items.map(\.id) + data.fringe.folders.flatMap { $0.words.map(\.id) }
+        let ids = data.board.items.map(\.id)
+            + (data.board.optionalWords ?? []).map(\.id)
+            + data.fringe.folders.flatMap { $0.words.map(\.id) }
         XCTAssertEqual(Set(map.mappings.keys), Set(ids))
-        XCTAssertEqual(ids.count, Set(ids).count, "Word ids must be unique across core and fringe")
+        XCTAssertEqual(ids.count, Set(ids).count, "Word ids must be unique across core, optional core and fringe")
     }
 
     func testVocabularySymbolNamesAndSourcesMatchTheSymbolMap() throws {
@@ -142,20 +154,28 @@ final class VocabularyTests: XCTestCase {
             XCTAssertEqual(word.symbol, mapping.asset, word.id)
             XCTAssertEqual(word.source, mapping.source, word.id)
         }
+        for folder in data.fringe.folders {
+            let mapping = try XCTUnwrap(map.folders?[folder.id], folder.id)
+            XCTAssertEqual(folder.symbol, mapping.asset, folder.id)
+            XCTAssertEqual(folder.source, mapping.source, folder.id)
+        }
     }
 
     func testEverySymbolNamedInTheVocabularyIsBundled() throws {
         let data = try loadData()
-        let names = data.board.items.compactMap(\.symbol) + data.fringe.folders.flatMap(\.words).compactMap(\.symbol)
+        let names = data.board.items.compactMap(\.symbol)
+            + (data.board.optionalWords ?? []).compactMap(\.symbol)
+            + data.fringe.folders.compactMap(\.symbol)
+            + data.fringe.folders.flatMap(\.words).compactMap(\.symbol)
         XCTAssertFalse(names.isEmpty)
         for name in names {
             XCTAssertNotNil(UIImage(named: name, in: Bundle.app, compatibleWith: nil), "Missing asset \(name)")
         }
     }
 
-    /// The 36-word home board audit (docs/symbol-gaps.md): no OpenMoji, Mulberry only for good or exact matches.
+    /// The 36-word 6x6 home board audit (docs/symbol-gaps.md): no OpenMoji, Mulberry only for good or exact matches.
     static let coreWithMulberry: Set<String> = [
-        "want", "go", "get", "help", "look", "make", "put", "turn", "open", "more", "good", "same", "some",
+        "want", "go", "get", "help", "look", "make", "put", "turn", "more", "good", "same", "some",
         "in", "on", "up", "what", "where", "when", "who", "why",
     ]
 
@@ -167,8 +187,8 @@ final class VocabularyTests: XCTestCase {
             let expected: SymbolSource = Self.coreWithMulberry.contains(item.label) ? .mulberry : .text
             XCTAssertEqual(item.source, expected, item.label)
         }
-        XCTAssertEqual(core.filter { $0.source == .mulberry }.count, 21)
-        XCTAssertEqual(core.filter { $0.source == .text }.count, 15)
+        XCTAssertEqual(core.filter { $0.source == .mulberry }.count, 20)
+        XCTAssertEqual(core.filter { $0.source == .text }.count, 16)
     }
 
     func testNoOpenMojiOnTheHomeBoardCore36() throws {
@@ -178,42 +198,44 @@ final class VocabularyTests: XCTestCase {
 
     func testMisleadingMatchesAreNotUsedOnTheHomeBoard() throws {
         let board = try loadData().board
-        // "I" must not be the letter I, "can" must not be a tin can or can opener, and so on.
-        for label in ["I", "can", "all", "stop", "finished", "it", "he", "she", "you"] {
+        // "I" must not be the letter I, "can" must not be a tin can, please/thank you must not use praying hands.
+        for label in ["I", "can", "all", "stop", "finished", "it", "he", "she", "you", "something else", "please", "thank you"] {
             let item = try XCTUnwrap(board.items.first { $0.label == label }, label)
             XCTAssertEqual(item.source, .text, label)
             XCTAssertNil(item.symbol, label)
         }
     }
 
-    func testEightByEightExtrasMayUseOpenMojiButOnlyThoseFive() throws {
+    func testEightByEightExtrasMayUseOpenMojiButOnlyThoseFour() throws {
         let board = try loadData().board
         let openmoji = board.items.filter { $0.source == .openmoji }.map(\.label)
         XCTAssertEqual(Set(openmoji), ["yes", "no", "sorry", "goodbye"])
     }
 
     func testEveryMappingSourceIsConsistent() throws {
-        let known: Set<SymbolSource> = [.mulberry, .openmoji, .text]
+        let known: Set<SymbolSource> = [.mulberry, .openmoji, .combined, .original, .text]
         for (id, mapping) in try SymbolMap.loadBundled().mappings {
             XCTAssertTrue(known.contains(mapping.source), id)
             XCTAssertEqual(mapping.asset == nil, mapping.source == .text, id)
             XCTAssertEqual(mapping.quality == "none", mapping.source == .text, id)
-            if mapping.source == .mulberry {
-                XCTAssertTrue(mapping.asset?.hasPrefix("mulberry/") == true, id)
-            }
-            if mapping.source == .openmoji {
-                XCTAssertTrue(mapping.asset?.hasPrefix("openmoji/") == true, id)
+            if let prefix = mapping.source.assetPrefix {
+                XCTAssertTrue(mapping.asset?.hasPrefix(prefix) == true, id)
             }
         }
     }
 
-    func testFringeUsesOpenMojiForFeelingsAndTextForTheRest() throws {
+    func testFringeSymbolSourcesIncludeOpenMojiMulberryCombinedAndOriginal() throws {
         let map = try SymbolMap.loadBundled()
-        for id in ["happy", "sad", "angry", "scared", "tired", "sick", "hurts", "ipad", "friend", "book", "hand"] {
+        for id in ["happy", "sad", "angry", "scared", "tired", "sick", "hurts", "ipad", "friend", "book", "hand", "song"] {
             XCTAssertEqual(map.mappings[id]?.source, .openmoji, id)
         }
-        for id in ["mum", "dad", "eat", "drink", "water", "school", "dog"] {
+        for id in ["mum", "dad", "eat", "drink", "water", "school", "dog", "church", "church-folder-church", "singing", "favourite"] {
             XCTAssertEqual(map.mappings[id]?.source, .mulberry, id)
+        }
+        XCTAssertEqual(map.mappings["toy"]?.source, .combined)
+        XCTAssertEqual(map.mappings["toy"]?.asset, "combined/toy")
+        for id in ["red", "describe-orange", "yellow", "green", "blue", "purple", "pink", "brown", "black", "white", "grey"] {
+            XCTAssertEqual(map.mappings[id]?.source, .original, id)
         }
     }
 
@@ -255,15 +277,17 @@ final class VocabularyTests: XCTestCase {
         let board = try loadData().board
         XCTAssertNil(board.item(row: 0, column: 5, in: .grid4x4)) // "who" is masked in 4x4 ...
         XCTAssertEqual(board.item(row: 0, column: 5, in: .grid6x6)?.label, "who") // ... and back in the same seat
+        XCTAssertNil(board.item(row: 7, column: 5, in: .grid6x6)) // "open" is masked in 6x6 ...
+        XCTAssertEqual(board.item(row: 7, column: 5, in: .grid8x8)?.label, "open") // ... and appears in 8x8
         XCTAssertNil(board.item(row: 7, column: 7, in: .grid6x6))
         XCTAssertEqual(board.item(row: 7, column: 7, in: .grid8x8)?.label, "we")
     }
 
-    // Colours: modified Fitzgerald, near-black text, WCAG AA.
+    // Colours: modified Fitzgerald, near-black text, WCAG AA, and negation non-colour border cue.
 
     static let advisorColours: [String: String] = [
         "yellow": "#F6E59B", "green": "#C5E6C9", "orange": "#F8D0A8", "blue": "#C5D9F2",
-        "pink": "#F5C6D4", "purple": "#D9C8EC", "grey": "#D8D8D8", "red": "#F5B7B1",
+        "pink": "#F5C6D4", "purple": "#D9C8EC", "grey": "#D8D8D8", "red": "#F1948A",
     ]
 
     func testColourMapIsTheAdvisorsEightColoursWithNearBlackText() throws {
@@ -278,6 +302,15 @@ final class VocabularyTests: XCTestCase {
             let ratio = try XCTUnwrap(colours.textContrast(on: key), key)
             XCTAssertGreaterThanOrEqual(ratio, 4.5, "\(key) has contrast \(ratio)")
         }
+        let redContrast = try XCTUnwrap(colours.textContrast(on: "red"))
+        XCTAssertGreaterThanOrEqual(redContrast, 7.0, "New red #F1948A exceeds AAA contrast too")
+    }
+
+    func testNegationCellsAreFlaggedForThickerDarkBorder() throws {
+        let board = try loadData().board
+        let negations = board.items.filter(\.isNegation).map(\.label)
+        XCTAssertEqual(Set(negations), ["not", "no"])
+        XCTAssertGreaterThan(BoardMetrics.negationBorderWidth, BoardMetrics.textOnlyBorderWidth)
     }
 
     func testContrastRatioKnownValues() throws {
@@ -293,7 +326,7 @@ final class VocabularyTests: XCTestCase {
         for word in ["I", "you", "he", "she", "it", "that", "me", "my", "we", "they"] { XCTAssertEqual(colour(word), "yellow", word) }
         for word in ["want", "go", "like", "help", "get", "make", "stop", "do", "look", "finished", "put",
                      "turn", "open", "can", "come", "see", "need", "play", "is", "have"] { XCTAssertEqual(colour(word), "green", word) }
-        for word in ["more", "good", "same", "different", "some", "all", "now", "then"] { XCTAssertEqual(colour(word), "blue", word) }
+        for word in ["more", "good", "same", "different", "some", "all", "now", "something else"] { XCTAssertEqual(colour(word), "blue", word) }
         for word in ["here", "in", "on", "up", "out", "off", "and", "because", "to", "for", "with", "this"] { XCTAssertEqual(colour(word), "grey", word) }
         for word in ["what", "where", "when", "who", "why"] { XCTAssertEqual(colour(word), "purple", word) }
         for word in ["yes", "please", "thank you", "sorry", "hello", "goodbye", "maybe"] { XCTAssertEqual(colour(word), "pink", word) }
@@ -310,19 +343,49 @@ final class VocabularyTests: XCTestCase {
         }
     }
 
-    // Fringe: the eight folders from the Clinical Advisor's CSV (docs/clinical/fringe-starter-list.csv).
+    // Fringe: the ten folders from the Clinical Advisor's CSV (including Church and Describe).
 
-    func testFringeHasTheEightAgreedFoldersAndNoChurchFolder() throws {
+    func testFringeHasTheTenAgreedFolders() throws {
         let fringe = try loadData().fringe
         XCTAssertEqual(fringe.folders.map(\.label),
-                       ["People", "Places", "Food and drink", "Feelings", "Activities", "School", "Home", "Body and health"])
-        XCTAssertFalse(fringe.folders.contains { $0.label.lowercased().contains("church") })
+                       ["People", "Places", "Food and drink", "Feelings", "Activities",
+                        "School", "Home", "Body and health", "Church", "Describe"])
     }
 
     func testFringeFolderSizesMatchTheCSV() throws {
         let fringe = try loadData().fringe
-        XCTAssertEqual(fringe.folders.map { $0.words.count }, [24, 28, 39, 23, 31, 22, 30, 24])
-        XCTAssertEqual(fringe.folders.flatMap(\.words).count, 221)
+        XCTAssertEqual(fringe.folders.map { $0.words.count }, [24, 28, 39, 26, 31, 22, 30, 24, 21, 38])
+        XCTAssertEqual(fringe.folders.flatMap(\.words).count, 283)
+    }
+
+    func testChurchAndDescribeAndPreferenceDetails() throws {
+        let fringe = try loadData().fringe
+
+        let places = try XCTUnwrap(fringe.folders.first { $0.id == "places" })
+        XCTAssertTrue(places.words.contains { $0.id == "church" && $0.label == "church" })
+
+        let church = try XCTUnwrap(fringe.folders.first { $0.id == "church" })
+        XCTAssertEqual(church.words.count, 21)
+        XCTAssertTrue(church.words.contains { $0.id == "church-folder-church" && $0.label == "church" })
+        XCTAssertTrue(church.words.contains { $0.id == "singing" && $0.label == "singing" })
+        XCTAssertEqual(church.words.first { $0.id == "easter" }?.source, .text)
+
+        let feelings = try XCTUnwrap(fringe.folders.first { $0.id == "feelings" })
+        XCTAssertEqual(feelings.words[0].label, "I like")
+        XCTAssertEqual(feelings.words[0].spoken, "I like")
+        XCTAssertEqual(feelings.words[0].colour, "blue")
+        XCTAssertEqual(feelings.words[1].label, "I don't like")
+        XCTAssertEqual(feelings.words[1].spoken, "I don't like")
+        XCTAssertEqual(feelings.words[1].colour, "blue")
+        XCTAssertEqual(feelings.words[2].label, "favourite")
+        XCTAssertTrue(feelings.words[2].isOptional)
+
+        let describe = try XCTUnwrap(fringe.folders.first { $0.id == "describe" })
+        XCTAssertEqual(describe.words.count, 38)
+        XCTAssertTrue(describe.words.allSatisfy { $0.colour == "blue" })
+        XCTAssertEqual(describe.words.filter(\.isOptional).count, 14)
+        XCTAssertTrue(describe.words.contains { $0.id == "describe-oval" && $0.label == "oval" })
+        XCTAssertTrue(describe.words.contains { $0.id == "describe-orange" && $0.label == "orange" })
     }
 
     func testEveryFringeWordHasAColourAndSpeaksItsLabel() throws {
@@ -332,8 +395,8 @@ final class VocabularyTests: XCTestCase {
         }
     }
 
-    func testAllTwoHundredEightyFiveWordsHaveAMapping() throws {
-        XCTAssertEqual(try SymbolMap.loadBundled().mappings.count, 285)
+    func testAllThreeHundredFortyEightWordsHaveAMapping() throws {
+        XCTAssertEqual(try SymbolMap.loadBundled().mappings.count, 348)
     }
 
     // Validation catches bad data, so the JSON can be edited safely.
