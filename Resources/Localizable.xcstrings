@@ -487,12 +487,12 @@
       }
     },
     "about.combined.body": {
-      "comment": "Combined images and original colour swatches attribution in About",
+      "comment": "Combined images and original symbols attribution in About",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Group button images combine Mulberry Symbols 3.6.1 (© Steve Lee) and/or OpenMoji 17.0.0 symbols (modified by combining). Plain colour swatches are original graphics created for SC Talk by Southern Cross Community Church. Both are released under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)."
+            "value": "Group button images combine Mulberry Symbols 3.6.1 (© Steve Lee) and/or OpenMoji 17.0.0 symbols (modified by combining). Original SC Talk symbols (22 core pictograms, the Church Christmas star-and-stable, and 11 Describe colour swatches) were created by Southern Cross Community Church. Both are released under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)."
           }
         }
       }
@@ -592,6 +592,171 @@
           "stringUnit": {
             "state": "translated",
             "value": "Home board"
+          }
+        }
+      }
+    },
+    "settings.unlock.holdPrompt": {
+      "comment": "Press-and-hold edit lock button",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Press and hold for 2 seconds to unlock editing"
+          }
+        }
+      }
+    },
+    "settings.unlock.holdFooter": {
+      "comment": "Footer for press-and-hold edit lock",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adult controls (grid size, speech setting and button photos) stay locked so the communicator cannot change them by mistake."
+          }
+        }
+      }
+    },
+    "settings.unlock.pinFooter": {
+      "comment": "Footer for PIN edit lock",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter your 4-digit edit PIN to unlock adult controls."
+          }
+        }
+      }
+    },
+    "settings.pin.heading": {
+      "comment": "Section heading for optional Keychain PIN",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit lock PIN (optional)"
+          }
+        }
+      }
+    },
+    "settings.pin.footer": {
+      "comment": "Footer for optional PIN section",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set an optional 4-digit PIN stored in this iPad's Keychain, or remove it to use press-and-hold."
+          }
+        }
+      }
+    },
+    "settings.pin.newPlaceholder": {
+      "comment": "Placeholder for new PIN field",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New 4-digit PIN"
+          }
+        }
+      }
+    },
+    "settings.pin.enterPlaceholder": {
+      "comment": "Placeholder for PIN unlock field",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "4-digit PIN"
+          }
+        }
+      }
+    },
+    "settings.pin.save": {
+      "comment": "Button to save optional PIN",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save PIN"
+          }
+        }
+      }
+    },
+    "settings.pin.remove": {
+      "comment": "Button to remove optional PIN",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove PIN"
+          }
+        }
+      }
+    },
+    "settings.pin.unlock": {
+      "comment": "Button to unlock with PIN",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unlock"
+          }
+        }
+      }
+    },
+    "settings.pin.saved": {
+      "comment": "Status after saving PIN",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PIN saved on this device."
+          }
+        }
+      }
+    },
+    "settings.pin.removed": {
+      "comment": "Status after removing PIN",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PIN removed. Press and hold to unlock."
+          }
+        }
+      }
+    },
+    "settings.pin.invalid": {
+      "comment": "Validation error for PIN",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter 4 digits (0–9)."
+          }
+        }
+      }
+    },
+    "settings.pin.wrong": {
+      "comment": "Error when entered PIN does not match",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Incorrect PIN."
+          }
+        }
+      }
+    },
+    "settings.lockNow": {
+      "comment": "Button to re-lock adult settings immediately",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lock editing now"
           }
         }
       }

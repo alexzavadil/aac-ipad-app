@@ -14,7 +14,7 @@ Legend: **Done in code** = written and covered by unit tests (not yet run on mac
 | Grid presets 4x4 (default, 16), 6x6 (36), 8x8 (64); masking never moves seats | Done in code | `CoreBoard.visibleItems`, `BoardGridView`, `SetupView` | `testSmallerGridsHideCellsWithoutMovingThem`, `testChangingThePresetOnlyMasksNeverMoves` |
 | Modified Fitzgerald colours with `#1A1A1A` text, pink `#F5C6D4`, red `#F1948A` (7.74:1 contrast), thicker dark border on negation cells ("not", "no") | Done in code | `Resources/Vocabulary/fitzgerald-colours.json`, `BoardItem.isNegation`, `WordButton` | `testEveryColourMeetsWCAGAAContrastWithTheTextColour`, `testNegationCellsAreFlaggedForThickerDarkBorder` |
 | Mulberry 3.6.1 & OpenMoji 17.0.0 (never on 36-word home board), combined group images, original colour swatches — all CC BY-SA 4.0 | Done in code | `Resources/Assets.xcassets/{mulberry,openmoji,combined,original}`, `symbol-map.json` | `testNoOpenMojiOnTheHomeBoardCore36`, `testEverySymbolNamedInTheVocabularyIsBundled` |
-| Original CC BY-SA 4.0 glyphs for remaining text-only core words (16 in 6x6, 17 in 8x8 extras) | Planned (not yet drawn) | `docs/symbol-gaps.md` | — |
+| Original CC BY-SA 4.0 symbols for core words (14 on 6x6 including "all", 8 on 8x8 extras; 11 abstract words deliberately kept text-only) and Church Christmas | Done in code | `scripts/build_original_symbols.py`, `Resources/Assets.xcassets/original/` | `testHomeBoardAuditMulberryOriginalAndStyledText`, `testChurchAndDescribeAndPreferenceDetails` |
 | Minimum 60x60 pt cells, VoiceOver labels, Switch Control | Done in code / **Device** | `BoardMetrics.minTargetSize`, `WordButton` | `testMinimumTargetIs60Points` |
 
 ## US-02 Tap to speak & US-03 Message bar
@@ -42,8 +42,8 @@ Delete last word and Clear sit next to the message bar. Any confirmation or undo
 | Behaviour | Status | Where | Tests |
 |---|---|---|---|
 | Replace the picture on any existing core or fringe button (including feelings) with a local photo stored on device; bundled seats unchanged; reset restores bundled symbol | Done in code | `Services/CustomPhotoStore.swift`, `App/CustomPhotosView.swift`, `WordButton` | `testCustomPhotoStoreReplacesAndResetsAnyExistingButtonLocally` |
-| Gated behind `EditLock.isUnlocked` in Settings | Hooked (stub open until US-14) | `Services/EditLock.swift`, `App/SettingsView.swift` | `testEditLockHookIsOpenUntilUS14` |
-| Real edit lock (US-14), camera capture, and adding brand-new personal buttons | Not yet built | — | — |
+| Protected behind US-14 `EditLock` (locked by default; 2-second press-and-hold or optional 4-digit Keychain PIN; auto-locks on dismiss) | Done in code | `Services/EditLock.swift`, `App/SettingsView.swift`, `App/ContentView.swift` | `testEditLockStartsLockedAndSupportsHoldAndOptionalPIN` |
+| Camera capture and adding brand-new personal buttons (remaining parts of US-16) | Not yet built | — | — |
 
 ## Other items
 - About screen (`App/AboutView.swift`): publisher, Mulberry, OpenMoji (updated for combined images), combined/original symbols, Project Core (CC BY-SA 4.0), version.

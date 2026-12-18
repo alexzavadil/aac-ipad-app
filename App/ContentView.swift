@@ -3,6 +3,7 @@ import UIKit
 
 struct ContentView: View {
     @StateObject private var model = BoardViewModel()
+    @StateObject private var editLock = EditLock()
     @State private var showingSettings = false
 
     var body: some View {
@@ -20,7 +21,7 @@ struct ContentView: View {
             .navigationBarTitleDisplayMode(.inline)
         }
         .sheet(isPresented: $showingSettings) {
-            SettingsView(settings: model.settings, photos: model.photos, vocabulary: model.data)
+            SettingsView(settings: model.settings, editLock: editLock, photos: model.photos, vocabulary: model.data)
         }
         // First run only: choose the grid size. Cannot be swiped away, so setup is always completed once.
         .fullScreenCover(isPresented: Binding(

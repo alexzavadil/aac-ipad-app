@@ -244,9 +244,39 @@ final class BoardViewModelTests: XCTestCase {
         XCTAssertEqual(model.messageText, "want")
     }
 
-    func testEditLockHookIsOpenUntilUS14() {
-        // TODO(US-14): when the real lock exists this test should cover locked and unlocked states.
-        XCTAssertTrue(EditLock.isUnlocked)
+    func testEditLockStartsLockedAndSupportsHoldAndOptionalPIN() throws {
+        let store = InMemoryPinStore()
+        let lock = EditLock(store: store)
+        XCTAssertFalse(lock.isUnlocked, "US-14: edit lock must start locked")
+        XCTAssertFalse(lock.hasPIN)
+
+        // Setting a PIN while locked is rejected
+        XCTAssertThrowsError(try lock.setPIN("1234"))
+
+        // Without a PIN, press-and-hold unlocks
+        XCTAssertTrue(lock.unlockByHold())
+        XCTAssertTrue(lock.isUnlocked)
+
+        // Invalid PINs are rejected; valid 4-digit PIN is saved
+        XCTAssertThrowsError(try lock.setPIN("12"))
+        XCTAssertThrowsError(try lock.setPIN("abcd"))
+        try lock.setPIN("2468")
+        XCTAssertTrue(lock.hasPIN)
+
+        // Locking requires the PIN; hold alone no longer unlocks
+        lock.lock()
+        XCTAssertFalse(lock.isUnlocked)
+        XCTAssertFalse(lock.unlockByHold())
+        XCTAssertFalse(lock.unlock(pin: "0000"))
+        XCTAssertFalse(lock.isUnlocked)
+        XCTAssertTrue(lock.unlock(pin: "2468"))
+        XCTAssertTrue(lock.isUnlocked)
+
+        // Removing the PIN restores press-and-hold unlock
+        try lock.removePIN()
+        XCTAssertFalse(lock.hasPIN)
+        lock.lock()
+        XCTAssertTrue(lock.unlockByHold())
     }
 
     // US-07: fringe navigation stays on the fringe page; Home returns to core board
