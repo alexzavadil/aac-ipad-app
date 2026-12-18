@@ -61,10 +61,10 @@ final class BoardViewModel: ObservableObject {
         self.photos = photos ?? CustomPhotoStore()
         self.speaker = speaker
         // Redraw the board when a setting (such as grid size) or a custom photo changes.
-        settings.objectWillChange.sink { [weak self] _ in
+        self.settings.objectWillChange.sink { [weak self] _ in
             self?.objectWillChange.send()
         }.store(in: &cancellables)
-        photos.objectWillChange.sink { [weak self] _ in
+        self.photos.objectWillChange.sink { [weak self] _ in
             self?.objectWillChange.send()
         }.store(in: &cancellables)
     }
