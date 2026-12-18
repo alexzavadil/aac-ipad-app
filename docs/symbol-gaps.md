@@ -7,7 +7,7 @@ For the Clinical Advisor to review.
 - Mulberry Symbols 3.6.1 ([https://mulberrysymbols.org](https://mulberrysymbols.org)), CC BY-SA 4.0. Licence in `Resources/Symbols/LICENSE-Mulberry.txt`.
 - OpenMoji 17.0.0 ([https://openmoji.org](https://openmoji.org)), CC BY-SA 4.0, only for fringe words and the 28 extra 8x8 words, **never for the 36-word home board**. Official attribution (from [https://openmoji.org/faq/](https://openmoji.org/faq/)): “All emojis designed by OpenMoji – the open-source emoji and icon project. License: CC BY-SA 4.0.” Licence in `Resources/Symbols/LICENSE-OpenMoji.txt`.
 - Combined images (`combined/`): derived from Mulberry Symbols 3.6.1 and/or OpenMoji 17.0.0, modified by combining 2–3 symbols into one group image, released under CC BY-SA 4.0.
-- Original symbols (`original/`): plain colour swatches created for SC Talk by Southern Cross Community Church, released under CC BY-SA 4.0.
+- Original symbols (`original/`): SC Talk core pictograms, Church Christmas star-and-stable, and Describe colour swatches created by Southern Cross Community Church, released under CC BY-SA 4.0.
 
 The per-word mapping is `Resources/Vocabulary/symbol-map.json`. Symbols are vector PDFs in `Resources/Assets.xcassets/{mulberry,openmoji,combined,original}/`, built by `scripts/build_symbol_assets.py`. Words with source **text** use a large bold label on their Fitzgerald colour in a fixed position with a VoiceOver word.
 
@@ -17,8 +17,8 @@ Quality: **exact** = same word or concept; **good** = right concept in a differe
 
 | Set | Words | Mulberry | OpenMoji | Combined | Original | Text only | Exact | Good | Weak | Has a symbol |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Home board (core 36) | 36 | 20 | 0 | 0 | 0 | 16 | 17 | 3 | 0 | 20 |
-| 8x8 extras (28) | 28 | 7 | 4 | 0 | 0 | 17 | 10 | 1 | 0 | 11 |
+| Home board (core 36) | 36 | 20 | 0 | 0 | 14 | 2 | 22 | 12 | 0 | 34 |
+| 8x8 extras (28) | 28 | 7 | 4 | 0 | 8 | 9 | 10 | 9 | 0 | 19 |
 | Optional core words | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | Fringe: People | 24 | 17 | 3 | 0 | 0 | 4 | 12 | 8 | 0 | 20 |
 | Fringe: Places | 28 | 14 | 2 | 0 | 0 | 12 | 11 | 4 | 1 | 16 |
@@ -28,10 +28,10 @@ Quality: **exact** = same word or concept; **good** = right concept in a differe
 | Fringe: School | 22 | 19 | 0 | 0 | 0 | 3 | 10 | 8 | 1 | 19 |
 | Fringe: Home | 30 | 28 | 2 | 0 | 0 | 0 | 23 | 2 | 5 | 30 |
 | Fringe: Body and health | 24 | 20 | 3 | 0 | 0 | 1 | 16 | 6 | 1 | 23 |
-| Fringe: Church | 21 | 10 | 1 | 0 | 0 | 10 | 8 | 3 | 0 | 11 |
+| Fringe: Church | 21 | 9 | 1 | 0 | 1 | 10 | 9 | 2 | 0 | 11 |
 | Fringe: Describe | 38 | 24 | 0 | 0 | 11 | 3 | 32 | 3 | 0 | 35 |
-| Fringe total | 283 | 191 | 43 | 1 | 11 | 37 | 179 | 54 | 13 | 246 |
-| All 348 | 348 | 218 | 47 | 1 | 11 | 71 | 206 | 58 | 13 | 277 |
+| Fringe total | 283 | 190 | 43 | 1 | 12 | 37 | 180 | 53 | 13 | 246 |
+| All 348 | 348 | 217 | 47 | 1 | 34 | 49 | 212 | 74 | 13 | 299 |
 
 ## Core 36 audit (home board, no OpenMoji)
 
@@ -39,63 +39,65 @@ Mulberry is used only for a good or exact match. A plain word in a fixed place w
 
 | Seat (row, col) | Word | Colour | Source | Quality | Note |
 |---|---|---|---|---|---|
-| 1,1 | I | yellow | text | none | Mulberry 'I' is the alphabet letter, so it is not used. No unambiguous picture for the pronoun. |
+| 1,1 | I | yellow | original `original/i.pdf` | good | Original SC Talk pictogram: person with inward arrow to chest (CC BY-SA 4.0) |
 | 1,2 | want | green | mulberry `want_,_to.svg` | exact |  |
-| 1,3 | stop | green | text | none | No stop symbol in Mulberry (OpenMoji stop sign not used on the home board). |
-| 1,4 | not | red | text | none | No negation symbol in Mulberry. |
+| 1,3 | stop | green | original `original/stop.pdf` | exact | Original SC Talk pictogram: upright open palm stop hand (CC BY-SA 4.0) |
+| 1,4 | not | red | original `original/not.pdf` | exact | Original SC Talk pictogram: red prohibition circle with slash (CC BY-SA 4.0) |
 | 1,5 | good | blue | mulberry `good.svg` | exact |  |
 | 1,6 | who | purple | mulberry `who.svg` | exact |  |
-| 2,1 | you | yellow | text | none | No pronoun symbol in Mulberry. Pointing glyphs are ambiguous. |
+| 2,1 | you | yellow | original `original/you.pdf` | good | Original SC Talk pictogram: speaker pointing to listener (CC BY-SA 4.0) |
 | 2,2 | go | green | mulberry `go_,_to.svg` | exact |  |
 | 2,3 | do | green | text | none | No 'do' symbol. |
 | 2,4 | more | blue | mulberry `more.svg` | exact |  |
 | 2,5 | same | blue | mulberry `same.svg` | exact |  |
 | 2,6 | where | purple | mulberry `where.svg` | exact |  |
-| 3,1 | it | yellow | text | none | Mulberry 'IT_*' symbols are computing, not the pronoun. |
-| 3,2 | like | green | text | none | No verb-of-liking symbol. |
+| 3,1 | it | yellow | original `original/it.pdf` | good | Original SC Talk pictogram: arrow pointing to neutral object box (CC BY-SA 4.0) |
+| 3,2 | like | green | original `original/like.pdf` | good | Original SC Talk pictogram: smiling face beside heart (CC BY-SA 4.0) |
 | 3,3 | look | green | mulberry `look_,_to.svg` | exact |  |
-| 3,4 | here | grey | text | none | No 'here' symbol. |
-| 3,5 | different | blue | text | none | No 'different' symbol. |
+| 3,4 | here | grey | original `original/here.pdf` | exact | Original SC Talk pictogram: downward arrow to spot directly below (CC BY-SA 4.0) |
+| 3,5 | different | blue | original `original/different.pdf` | exact | Original SC Talk pictogram: square != triangle, pairs with Mulberry same (CC BY-SA 4.0) |
 | 3,6 | when | purple | mulberry `when.svg` | exact |  |
-| 4,1 | that | yellow | text | none | No demonstrative symbol. |
+| 4,1 | that | yellow | original `original/that.pdf` | good | Original SC Talk pictogram: person pointing to distant highlighted box (CC BY-SA 4.0) |
 | 4,2 | help | green | mulberry `help_,_to.svg` | exact |  |
-| 4,3 | finished | green | text | none | Mulberry 'finish' (arrow into a doorway) is not a clear 'finished'; OpenMoji not used on the home board. |
-| 4,4 | something else | blue | text | none | Text-only on 4x4 home board until a suitable licensed picture is found |
+| 4,3 | finished | green | original `original/finished.pdf` | exact | Original SC Talk pictogram: green checkmark in circle (CC BY-SA 4.0) |
+| 4,4 | something else | blue | original `original/something-else.pdf` | good | Original SC Talk pictogram: crossed box with curved arrow to ? box (CC BY-SA 4.0) |
 | 4,5 | in | grey | mulberry `in.svg` | exact |  |
 | 4,6 | why | purple | mulberry `why.svg` | exact |  |
-| 5,1 | he | yellow | text | none | No pronoun symbol. A man glyph would mean a man, not the pronoun. |
+| 5,1 | he | yellow | original `original/he.pdf` | good | Original SC Talk pictogram: short-haired figure with pointer arrow (CC BY-SA 4.0) |
 | 5,2 | get | green | mulberry `get_,_to.svg` | good | Shows a hand taking an object |
 | 5,3 | put | green | mulberry `put_,_to.svg` | exact |  |
 | 5,4 | some | blue | mulberry `some.svg` | exact |  |
 | 5,5 | on | grey | mulberry `on.svg` | exact |  |
 | 5,6 | can | green | text | none | Mulberry only has can opener / tin can (the noun): misleading, so not used. |
-| 6,1 | she | yellow | text | none | No pronoun symbol. A woman glyph would mean a woman, not the pronoun. |
+| 6,1 | she | yellow | original `original/she.pdf` | good | Original SC Talk pictogram: longer-haired figure with pointer arrow (CC BY-SA 4.0) |
 | 6,2 | make | green | mulberry `make_,_to.svg` | good | Shows making a model |
 | 6,3 | turn | green | mulberry `turn_,_to.svg` | good | Shows turning around |
-| 6,4 | all | blue | text | none | Mulberry 'every' is only a weak match for 'all', so not used on the home board. |
+| 6,4 | all | blue | original `original/all.pdf` | good | Original SC Talk pictogram: encompassing circle around all four squares, pairs with Mulberry some (CC BY-SA 4.0) |
 | 6,5 | up | grey | mulberry `up.svg` | exact |  |
 | 6,6 | what | purple | mulberry `what.svg` | exact |  |
 
 Mulberry (20): want, good, who, go, more, same, where, look, when, help, in, why, get, put, some, on, make, turn, up, what.
 
-Styled text (16): I, stop, not, you, do, it, like, here, different, that, finished, something else, he, can, she, all.
+Original CC BY-SA 4.0 (14): I, stop, not, you, it, like, here, different, that, finished, something else, he, she, all.
+
+Styled text (2): do, can.
 
 ## 8x8 extras (28 words)
 
 | Word | Source | Quality | Note |
 |---|---|---|---|
 | yes | openmoji `2705.svg` | exact | Green check mark button |
-| and | text | none | No unambiguous symbol in Mulberry or OpenMoji |
+| and | original `original/and.pdf` | good | Original SC Talk pictogram: two circles joined by plus sign (CC BY-SA 4.0) |
 | no | openmoji `274C.svg` | exact | Red cross |
 | because | text | none | No unambiguous symbol in Mulberry or OpenMoji |
 | please | text | none | No unambiguous symbol in Mulberry or OpenMoji; folded hands rejected (reads as prayer) |
-| to | text | none | No unambiguous symbol in Mulberry or OpenMoji |
+| to | original `original/to.pdf` | good | Original SC Talk pictogram: start dot with arrow to target square (CC BY-SA 4.0) |
 | thank you | text | none | No unambiguous symbol in Mulberry or OpenMoji; folded hands rejected (reads as prayer) |
 | for | text | none | No unambiguous symbol in Mulberry or OpenMoji |
 | sorry | openmoji `1F647.svg` | exact | Person bowing (apology); not folded hands |
-| with | text | none | No unambiguous symbol in Mulberry or OpenMoji |
+| with | original `original/with.pdf` | good | Original SC Talk pictogram: two people holding hands side-by-side (CC BY-SA 4.0) |
 | hello | mulberry `hello.svg` | exact |  |
-| this | text | none | No unambiguous symbol in Mulberry or OpenMoji |
+| this | original `original/this.pdf` | good | Original SC Talk pictogram: downward arrow pointing to near highlighted box (CC BY-SA 4.0) |
 | me | text | none | No unambiguous symbol in Mulberry or OpenMoji |
 | come | mulberry `come_,_to.svg` | exact |  |
 | need | text | none | No unambiguous symbol in Mulberry or OpenMoji |
@@ -103,15 +105,15 @@ Styled text (16): I, stop, not, you, do, it, like, here, different, that, finish
 | out | mulberry `out.svg` | exact |  |
 | now | mulberry `now.svg` | exact |  |
 | goodbye | openmoji `1F44B.svg` | exact | Waving hand |
-| they | text | none | No unambiguous symbol in Mulberry or OpenMoji |
-| my | text | none | No unambiguous symbol in Mulberry or OpenMoji |
+| they | original `original/they.pdf` | good | Original SC Talk pictogram: arrow pointing to two people on right (CC BY-SA 4.0) |
+| my | original `original/my.pdf` | good | Original SC Talk pictogram: person holding box close to chest (CC BY-SA 4.0) |
 | see | text | none | No unambiguous symbol in Mulberry or OpenMoji |
 | play | mulberry `play_,_to.svg` | exact |  |
-| have | text | none | No unambiguous symbol in Mulberry or OpenMoji |
+| have | original `original/have.pdf` | good | Original SC Talk pictogram: cupped hands holding box (CC BY-SA 4.0) |
 | off | mulberry `off.svg` | exact |  |
 | open | mulberry `open_,_to.svg` | good | Shows opening a jar; other open symbols exist |
 | maybe | text | none | No unambiguous symbol in Mulberry or OpenMoji |
-| we | text | none | No unambiguous symbol in Mulberry or OpenMoji |
+| we | original `original/we.pdf` | good | Original SC Talk pictogram: two people together inside shared circle (CC BY-SA 4.0) |
 
 ## Folder button symbols
 
@@ -215,7 +217,7 @@ Styled text (16): I, stop, not, you, do, it, like, here, different, that, finish
 | praise | Church | text | none | No suitable open symbol found |
 | amen | Church | text | none | Social/liturgical word; text-only |
 | minister | Church | text | none | No suitable open symbol found |
-| Christmas | Church | mulberry | good | Santa and Christmas tree; check whether a church-specific Christmas symbol is preferred later |
+| Christmas | Church | original | exact | Original SC Talk pictogram: Star of Bethlehem over stable and manger (CC BY-SA 4.0; replaces Mulberry Santa/tree) |
 | Easter | Church | text | none | Mulberry Easter_egg.svg shows a decorated egg rather than the Christian festival, so not used |
 | big | Describe | mulberry | good | Mulberry large (arrow on largest of three squares, pairs with little) |
 | small | Describe | mulberry | good | Uses Mulberry little (same concept) |

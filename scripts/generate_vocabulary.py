@@ -303,7 +303,7 @@ def gaps_doc(rows, choices, grid, core_by_word):
     a("- Mulberry Symbols 3.6.1 ([https://mulberrysymbols.org](https://mulberrysymbols.org)), CC BY-SA 4.0. Licence in `Resources/Symbols/LICENSE-Mulberry.txt`.")
     a("- OpenMoji 17.0.0 ([https://openmoji.org](https://openmoji.org)), CC BY-SA 4.0, only for fringe words and the 28 extra 8x8 words, **never for the 36-word home board**. Official attribution (from [https://openmoji.org/faq/](https://openmoji.org/faq/)): “All emojis designed by OpenMoji – the open-source emoji and icon project. License: CC BY-SA 4.0.” Licence in `Resources/Symbols/LICENSE-OpenMoji.txt`.")
     a("- Combined images (`combined/`): derived from Mulberry Symbols 3.6.1 and/or OpenMoji 17.0.0, modified by combining 2–3 symbols into one group image, released under CC BY-SA 4.0.")
-    a("- Original symbols (`original/`): plain colour swatches created for SC Talk by Southern Cross Community Church, released under CC BY-SA 4.0.")
+    a("- Original symbols (`original/`): SC Talk core pictograms, Church Christmas star-and-stable, and Describe colour swatches created by Southern Cross Community Church, released under CC BY-SA 4.0.")
     a("")
     a("The per-word mapping is `Resources/Vocabulary/symbol-map.json`. Symbols are vector PDFs in `Resources/Assets.xcassets/{mulberry,openmoji,combined,original}/`, built by `scripts/build_symbol_assets.py`. Words with source **text** use a large bold label on their Fitzgerald colour in a fixed position with a VoiceOver word.")
     a("")
@@ -340,8 +340,11 @@ def gaps_doc(rows, choices, grid, core_by_word):
                                                    src, ch["quality"], ch["note"]))
     a("")
     mul = [w for w in core36_words if choice_for(core_by_word[w], choices)["source"] == "mulberry"]
+    orig = [w for w in core36_words if choice_for(core_by_word[w], choices)["source"] == "original"]
     txt = [w for w in core36_words if choice_for(core_by_word[w], choices)["source"] == "text"]
     a("Mulberry (%d): %s." % (len(mul), ", ".join(mul)))
+    a("")
+    a("Original CC BY-SA 4.0 (%d): %s." % (len(orig), ", ".join(orig)))
     a("")
     a("Styled text (%d): %s." % (len(txt), ", ".join(txt)))
     a("")

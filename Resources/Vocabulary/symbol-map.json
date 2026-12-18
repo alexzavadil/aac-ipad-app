@@ -36,7 +36,7 @@
       "url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "licence": "CC BY-SA 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "credit": "Original colour swatch graphics created for SC Talk by Southern Cross Community Church. Released under CC BY-SA 4.0."
+      "credit": "Original SC Talk pictograms (core words, Church Christmas star-and-stable, and Describe colour swatches) created for SC Talk by Southern Cross Community Church. Released under CC BY-SA 4.0."
     }
   },
   "qualityLevels": {
@@ -111,56 +111,56 @@
     "i": {
       "label": "I",
       "folder": "core",
-      "source": "text",
-      "file": null,
-      "asset": null,
-      "quality": "none",
-      "note": "Mulberry 'I' is the alphabet letter, so it is not used. No unambiguous picture for the pronoun."
+      "source": "original",
+      "file": "original/i.pdf",
+      "asset": "original/i",
+      "quality": "good",
+      "note": "Original SC Talk pictogram: person with inward arrow to chest (CC BY-SA 4.0)"
     },
     "you": {
       "label": "you",
       "folder": "core",
-      "source": "text",
-      "file": null,
-      "asset": null,
-      "quality": "none",
-      "note": "No pronoun symbol in Mulberry. Pointing glyphs are ambiguous."
+      "source": "original",
+      "file": "original/you.pdf",
+      "asset": "original/you",
+      "quality": "good",
+      "note": "Original SC Talk pictogram: speaker pointing to listener (CC BY-SA 4.0)"
     },
     "he": {
       "label": "he",
       "folder": "core",
-      "source": "text",
-      "file": null,
-      "asset": null,
-      "quality": "none",
-      "note": "No pronoun symbol. A man glyph would mean a man, not the pronoun."
+      "source": "original",
+      "file": "original/he.pdf",
+      "asset": "original/he",
+      "quality": "good",
+      "note": "Original SC Talk pictogram: short-haired figure with pointer arrow (CC BY-SA 4.0)"
     },
     "she": {
       "label": "she",
       "folder": "core",
-      "source": "text",
-      "file": null,
-      "asset": null,
-      "quality": "none",
-      "note": "No pronoun symbol. A woman glyph would mean a woman, not the pronoun."
+      "source": "original",
+      "file": "original/she.pdf",
+      "asset": "original/she",
+      "quality": "good",
+      "note": "Original SC Talk pictogram: longer-haired figure with pointer arrow (CC BY-SA 4.0)"
     },
     "it": {
       "label": "it",
       "folder": "core",
-      "source": "text",
-      "file": null,
-      "asset": null,
-      "quality": "none",
-      "note": "Mulberry 'IT_*' symbols are computing, not the pronoun."
+      "source": "original",
+      "file": "original/it.pdf",
+      "asset": "original/it",
+      "quality": "good",
+      "note": "Original SC Talk pictogram: arrow pointing to neutral object box (CC BY-SA 4.0)"
     },
     "that": {
       "label": "that",
       "folder": "core",
-      "source": "text",
-      "file": null,
-      "asset": null,
-      "quality": "none",
-      "note": "No demonstrative symbol."
+      "source": "original",
+      "file": "original/that.pdf",
+      "asset": "original/that",
+      "quality": "good",
+      "note": "Original SC Talk pictogram: person pointing to distant highlighted box (CC BY-SA 4.0)"
     },
     "want": {
       "label": "want",
@@ -183,11 +183,11 @@
     "like": {
       "label": "like",
       "folder": "core",
-      "source": "text",
-      "file": null,
-      "asset": null,
-      "quality": "none",
-      "note": "No verb-of-liking symbol."
+      "source": "original",
+      "file": "original/like.pdf",
+      "asset": "original/like",
+      "quality": "good",
+      "note": "Original SC Talk pictogram: smiling face beside heart (CC BY-SA 4.0)"
     },
     "help": {
       "label": "help",
@@ -219,11 +219,11 @@
     "stop": {
       "label": "stop",
       "folder": "core",
-      "source": "text",
-      "file": null,
-      "asset": null,
-      "quality": "none",
-      "note": "No stop symbol in Mulberry (OpenMoji stop sign not used on the home board)."
+      "source": "original",
+      "file": "original/stop.pdf",
+      "asset": "original/stop",
+      "quality": "exact",
+      "note": "Original SC Talk pictogram: upright open palm stop hand (CC BY-SA 4.0)"
     },
     "do": {
       "label": "do",
@@ -246,11 +246,11 @@
     "finished": {
       "label": "finished",
       "folder": "core",
-      "source": "text",
-      "file": null,
-      "asset": null,
-      "quality": "none",
-      "note": "Mulberry 'finish' (arrow into a doorway) is not a clear 'finished'; OpenMoji not used on the home board."
+      "source": "original",
+      "file": "original/finished.pdf",
+      "asset": "original/finished",
+      "quality": "exact",
+      "note": "Original SC Talk pictogram: green checkmark in circle (CC BY-SA 4.0)"
     },
     "put": {
       "label": "put",
@@ -291,11 +291,11 @@
     "not": {
       "label": "not",
       "folder": "core",
-      "source": "text",
-      "file": null,
-      "asset": null,
-      "quality": "none",
-      "note": "No negation symbol in Mulberry."
+      "source": "original",
+      "file": "original/not.pdf",
+      "asset": "original/not",
+      "quality": "exact",
+      "note": "Original SC Talk pictogram: red prohibition circle with slash (CC BY-SA 4.0)"
     },
     "more": {
       "label": "more",
@@ -327,11 +327,11 @@
     "different": {
       "label": "different",
       "folder": "core",
-      "source": "text",
-      "file": null,
-      "asset": null,
-      "quality": "none",
-      "note": "No 'different' symbol."
+      "source": "original",
+      "file": "original/different.pdf",
+      "asset": "original/different",
+      "quality": "exact",
+      "note": "Original SC Talk pictogram: square != triangle, pairs with Mulberry same (CC BY-SA 4.0)"
     },
     "some": {
       "label": "some",
@@ -345,20 +345,20 @@
     "all": {
       "label": "all",
       "folder": "core",
-      "source": "text",
-      "file": null,
-      "asset": null,
-      "quality": "none",
-      "note": "Mulberry 'every' is only a weak match for 'all', so not used on the home board."
+      "source": "original",
+      "file": "original/all.pdf",
+      "asset": "original/all",
+      "quality": "good",
+      "note": "Original SC Talk pictogram: encompassing circle around all four squares, pairs with Mulberry some (CC BY-SA 4.0)"
     },
     "here": {
       "label": "here",
       "folder": "core",
-      "source": "text",
-      "file": null,
-      "asset": null,
-      "quality": "none",
-      "note": "No 'here' symbol."
+      "source": "original",
+      "file": "original/here.pdf",
+      "asset": "original/here",
+      "quality": "exact",
+      "note": "Original SC Talk pictogram: downward arrow to spot directly below (CC BY-SA 4.0)"
     },
     "in": {
       "label": "in",
@@ -435,11 +435,11 @@
     "something-else": {
       "label": "something else",
       "folder": "core",
-      "source": "text",
-      "file": null,
-      "asset": null,
-      "quality": "none",
-      "note": "Text-only on 4x4 home board until a suitable licensed picture is found"
+      "source": "original",
+      "file": "original/something-else.pdf",
+      "asset": "original/something-else",
+      "quality": "good",
+      "note": "Original SC Talk pictogram: crossed box with curved arrow to ? box (CC BY-SA 4.0)"
     },
     "me": {
       "label": "me",
@@ -453,29 +453,29 @@
     "my": {
       "label": "my",
       "folder": "core",
-      "source": "text",
-      "file": null,
-      "asset": null,
-      "quality": "none",
-      "note": "No unambiguous symbol in Mulberry or OpenMoji"
+      "source": "original",
+      "file": "original/my.pdf",
+      "asset": "original/my",
+      "quality": "good",
+      "note": "Original SC Talk pictogram: person holding box close to chest (CC BY-SA 4.0)"
     },
     "we": {
       "label": "we",
       "folder": "core",
-      "source": "text",
-      "file": null,
-      "asset": null,
-      "quality": "none",
-      "note": "No unambiguous symbol in Mulberry or OpenMoji"
+      "source": "original",
+      "file": "original/we.pdf",
+      "asset": "original/we",
+      "quality": "good",
+      "note": "Original SC Talk pictogram: two people together inside shared circle (CC BY-SA 4.0)"
     },
     "they": {
       "label": "they",
       "folder": "core",
-      "source": "text",
-      "file": null,
-      "asset": null,
-      "quality": "none",
-      "note": "No unambiguous symbol in Mulberry or OpenMoji"
+      "source": "original",
+      "file": "original/they.pdf",
+      "asset": "original/they",
+      "quality": "good",
+      "note": "Original SC Talk pictogram: arrow pointing to two people on right (CC BY-SA 4.0)"
     },
     "come": {
       "label": "come",
@@ -525,11 +525,11 @@
     "have": {
       "label": "have",
       "folder": "core",
-      "source": "text",
-      "file": null,
-      "asset": null,
-      "quality": "none",
-      "note": "No unambiguous symbol in Mulberry or OpenMoji"
+      "source": "original",
+      "file": "original/have.pdf",
+      "asset": "original/have",
+      "quality": "good",
+      "note": "Original SC Talk pictogram: cupped hands holding box (CC BY-SA 4.0)"
     },
     "yes": {
       "label": "yes",
@@ -606,11 +606,11 @@
     "and": {
       "label": "and",
       "folder": "core",
-      "source": "text",
-      "file": null,
-      "asset": null,
-      "quality": "none",
-      "note": "No unambiguous symbol in Mulberry or OpenMoji"
+      "source": "original",
+      "file": "original/and.pdf",
+      "asset": "original/and",
+      "quality": "good",
+      "note": "Original SC Talk pictogram: two circles joined by plus sign (CC BY-SA 4.0)"
     },
     "because": {
       "label": "because",
@@ -624,11 +624,11 @@
     "to": {
       "label": "to",
       "folder": "core",
-      "source": "text",
-      "file": null,
-      "asset": null,
-      "quality": "none",
-      "note": "No unambiguous symbol in Mulberry or OpenMoji"
+      "source": "original",
+      "file": "original/to.pdf",
+      "asset": "original/to",
+      "quality": "good",
+      "note": "Original SC Talk pictogram: start dot with arrow to target square (CC BY-SA 4.0)"
     },
     "for": {
       "label": "for",
@@ -642,20 +642,20 @@
     "with": {
       "label": "with",
       "folder": "core",
-      "source": "text",
-      "file": null,
-      "asset": null,
-      "quality": "none",
-      "note": "No unambiguous symbol in Mulberry or OpenMoji"
+      "source": "original",
+      "file": "original/with.pdf",
+      "asset": "original/with",
+      "quality": "good",
+      "note": "Original SC Talk pictogram: two people holding hands side-by-side (CC BY-SA 4.0)"
     },
     "this": {
       "label": "this",
       "folder": "core",
-      "source": "text",
-      "file": null,
-      "asset": null,
-      "quality": "none",
-      "note": "No unambiguous symbol in Mulberry or OpenMoji"
+      "source": "original",
+      "file": "original/this.pdf",
+      "asset": "original/this",
+      "quality": "good",
+      "note": "Original SC Talk pictogram: downward arrow pointing to near highlighted box (CC BY-SA 4.0)"
     },
     "now": {
       "label": "now",
@@ -2883,11 +2883,11 @@
     "christmas": {
       "label": "Christmas",
       "folder": "church",
-      "source": "mulberry",
-      "file": "Christmas.svg",
-      "asset": "mulberry/christmas",
-      "quality": "good",
-      "note": "Santa and Christmas tree; check whether a church-specific Christmas symbol is preferred later"
+      "source": "original",
+      "file": "original/christmas.pdf",
+      "asset": "original/christmas",
+      "quality": "exact",
+      "note": "Original SC Talk pictogram: Star of Bethlehem over stable and manger (CC BY-SA 4.0; replaces Mulberry Santa/tree)"
     },
     "easter": {
       "label": "Easter",

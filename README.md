@@ -78,7 +78,7 @@ that does not match the `symbol`, a word out of its seat, or text/background con
   - **Combined images and original colour swatches** (bundled in `Resources/Assets.xcassets/combined/`
     and `Resources/Assets.xcassets/original/`; details in `Resources/Symbols/ATTRIBUTION-Combined-and-Original.txt`):
     CC BY-SA 4.0. Group images combine Mulberry Symbols 3.6.1 and/or OpenMoji 17.0.0 symbols (modified by combining).
-    Plain colour swatches are original graphics created for SC Talk by Southern Cross Community Church.
+    Original SC Talk symbols (22 core pictograms, Church Christmas star-and-stable, and 11 Describe colour swatches) are original graphics created for SC Talk by Southern Cross Community Church.
   - **Project Core Universal Core vocabulary** (the 36 core words): CC BY-SA 4.0. Credit line:
     "(c) 2026 by the Center for Literacy and Disability Studies, Department of Health Sciences,
     School of Medicine, UNC-Chapel Hill is licensed under CC BY-SA 4.0." Source:

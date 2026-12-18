@@ -11,5 +11,8 @@ Modified by combining 2–3 symbols from Mulberry Symbols 3.6.1 (© Steve Lee, h
 - combined/folder-body-and-health: Mulberry body + medicine
 - combined/folder-describe: Mulberry large + Mulberry star + SC Talk original red swatch
 
-Original colour swatches (Resources/Assets.xcassets/original/):
-Created for SC Talk by Southern Cross Community Church (11 plain colour swatches: red, describe-orange, yellow, green, blue, purple, pink, brown, black, white, grey). Released under CC BY-SA 4.0.
+Original SC Talk symbols (Resources/Assets.xcassets/original/):
+Created for SC Talk by Southern Cross Community Church and released under CC BY-SA 4.0:
+- 22 original core-board pictograms: I, you, he, she, it, that, this, stop, not, like, here, different, finished, all, something else, my, we, they, have, and, to, with.
+- 1 original Church folder pictogram: Christmas (Star of Bethlehem over stable and manger).
+- 11 original plain colour swatches for Describe: red, describe-orange, yellow, green, blue, purple, pink, brown, black, white, grey.

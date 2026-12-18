@@ -2030,8 +2030,8 @@
           "id": "christmas",
           "label": "Christmas",
           "spoken": "Christmas",
-          "symbol": "mulberry/christmas",
-          "source": "mulberry",
+          "symbol": "original/christmas",
+          "source": "original",
           "colour": "orange"
         },
         {
