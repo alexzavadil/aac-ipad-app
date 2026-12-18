@@ -30,11 +30,13 @@ final class CustomPhotoStore: ObservableObject {
             .appendingPathComponent("CustomPhotos", isDirectory: true)
     }
 
-    init(directory: URL = CustomPhotoStore.defaultDirectory(),
+    // A nil directory means the default Application Support location (resolved in the body,
+    // since default arguments are evaluated in the caller's context).
+    init(directory: URL? = nil,
          fileManager: FileManager = .default) {
-        self.directory = directory
+        self.directory = directory ?? CustomPhotoStore.defaultDirectory(fileManager: fileManager)
         self.fileManager = fileManager
-        try? fileManager.createDirectory(at: directory, withIntermediateDirectories: true)
+        try? fileManager.createDirectory(at: self.directory, withIntermediateDirectories: true)
         reloadIndex()
     }
 
