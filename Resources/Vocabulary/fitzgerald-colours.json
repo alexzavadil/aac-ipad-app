@@ -3,13 +3,37 @@
   "status": "clinical-advisor-colours-v1",
   "textHex": "#1A1A1A",
   "categories": {
-    "yellow": { "label": "Yellow: people and pronouns", "hex": "#F6E59B" },
-    "green": { "label": "Green: actions (verbs)", "hex": "#C5E6C9" },
-    "orange": { "label": "Orange: things (nouns)", "hex": "#F8D0A8" },
-    "blue": { "label": "Blue: describing words", "hex": "#C5D9F2" },
-    "pink": { "label": "Pink: social words", "hex": "#F5C6D4" },
-    "purple": { "label": "Purple: questions", "hex": "#D9C8EC" },
-    "grey": { "label": "Grey: little words and places", "hex": "#D8D8D8" },
-    "red": { "label": "Red: no and not", "hex": "#F5B7B1" }
+    "yellow": {
+      "label": "Yellow: people and pronouns",
+      "hex": "#F6E59B"
+    },
+    "green": {
+      "label": "Green: actions (verbs)",
+      "hex": "#C5E6C9"
+    },
+    "orange": {
+      "label": "Orange: things (nouns)",
+      "hex": "#F8D0A8"
+    },
+    "blue": {
+      "label": "Blue: describing words",
+      "hex": "#C5D9F2"
+    },
+    "pink": {
+      "label": "Pink: social words",
+      "hex": "#F5C6D4"
+    },
+    "purple": {
+      "label": "Purple: questions",
+      "hex": "#D9C8EC"
+    },
+    "grey": {
+      "label": "Grey: little words and places",
+      "hex": "#D8D8D8"
+    },
+    "red": {
+      "label": "Red: no and not",
+      "hex": "#F1948A"
+    }
   }
 }

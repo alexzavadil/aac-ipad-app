@@ -2,5 +2,7 @@ All emojis designed by OpenMoji – the open-source emoji and icon project. Lice
 
 Source: https://openmoji.org/faq/
 Licence: https://creativecommons.org/licenses/by-sa/4.0/
-Graphics are used unchanged (SVG converted to PDF for the asset catalog, appearance preserved).
 OpenMoji version 17.0.0, from https://github.com/hfg-gmuend/openmoji/releases/tag/17.0.0
+
+Single-word OpenMoji symbols in Resources/Assets.xcassets/openmoji/ are converted from SVG to vector PDF with their appearance preserved.
+Selected OpenMoji symbols are also modified by combining them with other symbols into group images in Resources/Assets.xcassets/combined/ (specifically: combined/toy combines OpenMoji teddy bear 1F9F8 with Mulberry cat and Mulberry ball; combined/folder-feelings combines OpenMoji happy 1F642, sad 1F641 and angry 1F620). Those combined images are released under CC BY-SA 4.0.

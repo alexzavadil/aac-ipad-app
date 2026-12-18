@@ -6,6 +6,8 @@
       "id": "people",
       "label": "People",
       "colour": "orange",
+      "symbol": "mulberry/family",
+      "source": "mulberry",
       "words": [
         {
           "id": "mum",
@@ -205,6 +207,8 @@
       "id": "places",
       "label": "Places",
       "colour": "orange",
+      "symbol": "combined/folder-places",
+      "source": "combined",
       "words": [
         {
           "id": "home",
@@ -436,6 +440,8 @@
       "id": "food-and-drink",
       "label": "Food and drink",
       "colour": "orange",
+      "symbol": "combined/folder-food-and-drink",
+      "source": "combined",
       "words": [
         {
           "id": "eat",
@@ -755,7 +761,34 @@
       "id": "feelings",
       "label": "Feelings",
       "colour": "blue",
+      "symbol": "combined/folder-feelings",
+      "source": "combined",
       "words": [
+        {
+          "id": "i-like",
+          "label": "I like",
+          "spoken": "I like",
+          "symbol": null,
+          "source": "text",
+          "colour": "blue"
+        },
+        {
+          "id": "i-don-t-like",
+          "label": "I don't like",
+          "spoken": "I don't like",
+          "symbol": null,
+          "source": "text",
+          "colour": "blue"
+        },
+        {
+          "id": "favourite",
+          "label": "favourite",
+          "spoken": "favourite",
+          "symbol": "mulberry/favourite",
+          "source": "mulberry",
+          "colour": "blue",
+          "optional": true
+        },
         {
           "id": "happy",
           "label": "happy",
@@ -946,6 +979,8 @@
       "id": "activities",
       "label": "Activities",
       "colour": "orange",
+      "symbol": "combined/folder-activities",
+      "source": "combined",
       "words": [
         {
           "id": "read",
@@ -967,8 +1002,8 @@
           "id": "toy",
           "label": "toy",
           "spoken": "toy",
-          "symbol": "openmoji/toy",
-          "source": "openmoji",
+          "symbol": "combined/toy",
+          "source": "combined",
           "colour": "orange"
         },
         {
@@ -1201,6 +1236,8 @@
       "id": "school",
       "label": "School",
       "colour": "orange",
+      "symbol": "mulberry/school",
+      "source": "mulberry",
       "words": [
         {
           "id": "class",
@@ -1384,6 +1421,8 @@
       "id": "home",
       "label": "Home",
       "colour": "orange",
+      "symbol": "mulberry/house",
+      "source": "mulberry",
       "words": [
         {
           "id": "house",
@@ -1631,6 +1670,8 @@
       "id": "body-and-health",
       "label": "Body and health",
       "colour": "orange",
+      "symbol": "combined/folder-body-and-health",
+      "source": "combined",
       "words": [
         {
           "id": "body",
@@ -1823,6 +1864,510 @@
           "symbol": "mulberry/stand",
           "source": "mulberry",
           "colour": "green"
+        }
+      ]
+    },
+    {
+      "id": "church",
+      "label": "Church",
+      "colour": "orange",
+      "symbol": "mulberry/church",
+      "source": "mulberry",
+      "words": [
+        {
+          "id": "church-folder-church",
+          "label": "church",
+          "spoken": "church",
+          "symbol": "mulberry/church-folder-church",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "god",
+          "label": "God",
+          "spoken": "God",
+          "symbol": null,
+          "source": "text",
+          "colour": "orange"
+        },
+        {
+          "id": "jesus",
+          "label": "Jesus",
+          "spoken": "Jesus",
+          "symbol": "mulberry/jesus",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "pray",
+          "label": "pray",
+          "spoken": "pray",
+          "symbol": "mulberry/pray",
+          "source": "mulberry",
+          "colour": "green"
+        },
+        {
+          "id": "prayer",
+          "label": "prayer",
+          "spoken": "prayer",
+          "symbol": "mulberry/prayer",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "prayer-request",
+          "label": "prayer request",
+          "spoken": "prayer request",
+          "symbol": null,
+          "source": "text",
+          "colour": "orange"
+        },
+        {
+          "id": "bible",
+          "label": "bible",
+          "spoken": "bible",
+          "symbol": null,
+          "source": "text",
+          "colour": "orange"
+        },
+        {
+          "id": "bible-reading",
+          "label": "bible reading",
+          "spoken": "bible reading",
+          "symbol": "mulberry/bible-reading",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "communion",
+          "label": "communion",
+          "spoken": "communion",
+          "symbol": null,
+          "source": "text",
+          "colour": "orange"
+        },
+        {
+          "id": "worship",
+          "label": "worship",
+          "spoken": "worship",
+          "symbol": null,
+          "source": "text",
+          "colour": "green"
+        },
+        {
+          "id": "singing",
+          "label": "singing",
+          "spoken": "singing",
+          "symbol": "mulberry/singing",
+          "source": "mulberry",
+          "colour": "green"
+        },
+        {
+          "id": "song",
+          "label": "song",
+          "spoken": "song",
+          "symbol": "openmoji/song",
+          "source": "openmoji",
+          "colour": "orange"
+        },
+        {
+          "id": "hymn",
+          "label": "hymn",
+          "spoken": "hymn",
+          "symbol": null,
+          "source": "text",
+          "colour": "orange"
+        },
+        {
+          "id": "praise",
+          "label": "praise",
+          "spoken": "praise",
+          "symbol": null,
+          "source": "text",
+          "colour": "green"
+        },
+        {
+          "id": "bless",
+          "label": "bless",
+          "spoken": "bless",
+          "symbol": "mulberry/bless",
+          "source": "mulberry",
+          "colour": "green"
+        },
+        {
+          "id": "amen",
+          "label": "amen",
+          "spoken": "amen",
+          "symbol": null,
+          "source": "text",
+          "colour": "pink"
+        },
+        {
+          "id": "cross",
+          "label": "cross",
+          "spoken": "cross",
+          "symbol": "mulberry/cross",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "candle",
+          "label": "candle",
+          "spoken": "candle",
+          "symbol": "mulberry/candle",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "minister",
+          "label": "minister",
+          "spoken": "minister",
+          "symbol": null,
+          "source": "text",
+          "colour": "orange"
+        },
+        {
+          "id": "christmas",
+          "label": "Christmas",
+          "spoken": "Christmas",
+          "symbol": "mulberry/christmas",
+          "source": "mulberry",
+          "colour": "orange"
+        },
+        {
+          "id": "easter",
+          "label": "Easter",
+          "spoken": "Easter",
+          "symbol": null,
+          "source": "text",
+          "colour": "orange"
+        }
+      ]
+    },
+    {
+      "id": "describe",
+      "label": "Describe",
+      "colour": "blue",
+      "symbol": "combined/folder-describe",
+      "source": "combined",
+      "words": [
+        {
+          "id": "big",
+          "label": "big",
+          "spoken": "big",
+          "symbol": "mulberry/big",
+          "source": "mulberry",
+          "colour": "blue"
+        },
+        {
+          "id": "little",
+          "label": "little",
+          "spoken": "little",
+          "symbol": "mulberry/little",
+          "source": "mulberry",
+          "colour": "blue"
+        },
+        {
+          "id": "small",
+          "label": "small",
+          "spoken": "small",
+          "symbol": "mulberry/small",
+          "source": "mulberry",
+          "colour": "blue"
+        },
+        {
+          "id": "long",
+          "label": "long",
+          "spoken": "long",
+          "symbol": "mulberry/long",
+          "source": "mulberry",
+          "colour": "blue"
+        },
+        {
+          "id": "short",
+          "label": "short",
+          "spoken": "short",
+          "symbol": "mulberry/short",
+          "source": "mulberry",
+          "colour": "blue"
+        },
+        {
+          "id": "tall",
+          "label": "tall",
+          "spoken": "tall",
+          "symbol": "mulberry/tall",
+          "source": "mulberry",
+          "colour": "blue"
+        },
+        {
+          "id": "circle",
+          "label": "circle",
+          "spoken": "circle",
+          "symbol": "mulberry/circle",
+          "source": "mulberry",
+          "colour": "blue"
+        },
+        {
+          "id": "square",
+          "label": "square",
+          "spoken": "square",
+          "symbol": "mulberry/square",
+          "source": "mulberry",
+          "colour": "blue"
+        },
+        {
+          "id": "triangle",
+          "label": "triangle",
+          "spoken": "triangle",
+          "symbol": "mulberry/triangle",
+          "source": "mulberry",
+          "colour": "blue"
+        },
+        {
+          "id": "rectangle",
+          "label": "rectangle",
+          "spoken": "rectangle",
+          "symbol": "mulberry/rectangle",
+          "source": "mulberry",
+          "colour": "blue"
+        },
+        {
+          "id": "star",
+          "label": "star",
+          "spoken": "star",
+          "symbol": "mulberry/star",
+          "source": "mulberry",
+          "colour": "blue"
+        },
+        {
+          "id": "heart",
+          "label": "heart",
+          "spoken": "heart",
+          "symbol": "mulberry/heart",
+          "source": "mulberry",
+          "colour": "blue"
+        },
+        {
+          "id": "describe-oval",
+          "label": "oval",
+          "spoken": "oval",
+          "symbol": "mulberry/describe-oval",
+          "source": "mulberry",
+          "colour": "blue"
+        },
+        {
+          "id": "red",
+          "label": "red",
+          "spoken": "red",
+          "symbol": "original/red",
+          "source": "original",
+          "colour": "blue"
+        },
+        {
+          "id": "describe-orange",
+          "label": "orange",
+          "spoken": "orange",
+          "symbol": "original/describe-orange",
+          "source": "original",
+          "colour": "blue"
+        },
+        {
+          "id": "yellow",
+          "label": "yellow",
+          "spoken": "yellow",
+          "symbol": "original/yellow",
+          "source": "original",
+          "colour": "blue"
+        },
+        {
+          "id": "green",
+          "label": "green",
+          "spoken": "green",
+          "symbol": "original/green",
+          "source": "original",
+          "colour": "blue"
+        },
+        {
+          "id": "blue",
+          "label": "blue",
+          "spoken": "blue",
+          "symbol": "original/blue",
+          "source": "original",
+          "colour": "blue"
+        },
+        {
+          "id": "purple",
+          "label": "purple",
+          "spoken": "purple",
+          "symbol": "original/purple",
+          "source": "original",
+          "colour": "blue"
+        },
+        {
+          "id": "pink",
+          "label": "pink",
+          "spoken": "pink",
+          "symbol": "original/pink",
+          "source": "original",
+          "colour": "blue"
+        },
+        {
+          "id": "brown",
+          "label": "brown",
+          "spoken": "brown",
+          "symbol": "original/brown",
+          "source": "original",
+          "colour": "blue"
+        },
+        {
+          "id": "black",
+          "label": "black",
+          "spoken": "black",
+          "symbol": "original/black",
+          "source": "original",
+          "colour": "blue"
+        },
+        {
+          "id": "white",
+          "label": "white",
+          "spoken": "white",
+          "symbol": "original/white",
+          "source": "original",
+          "colour": "blue"
+        },
+        {
+          "id": "grey",
+          "label": "grey",
+          "spoken": "grey",
+          "symbol": "original/grey",
+          "source": "original",
+          "colour": "blue"
+        },
+        {
+          "id": "heavy",
+          "label": "heavy",
+          "spoken": "heavy",
+          "symbol": "mulberry/heavy",
+          "source": "mulberry",
+          "colour": "blue",
+          "optional": true
+        },
+        {
+          "id": "light",
+          "label": "light",
+          "spoken": "light",
+          "symbol": "mulberry/light",
+          "source": "mulberry",
+          "colour": "blue",
+          "optional": true
+        },
+        {
+          "id": "clean",
+          "label": "clean",
+          "spoken": "clean",
+          "symbol": null,
+          "source": "text",
+          "colour": "blue",
+          "optional": true
+        },
+        {
+          "id": "dirty",
+          "label": "dirty",
+          "spoken": "dirty",
+          "symbol": "mulberry/dirty",
+          "source": "mulberry",
+          "colour": "blue",
+          "optional": true
+        },
+        {
+          "id": "wet",
+          "label": "wet",
+          "spoken": "wet",
+          "symbol": "mulberry/wet",
+          "source": "mulberry",
+          "colour": "blue",
+          "optional": true
+        },
+        {
+          "id": "dry",
+          "label": "dry",
+          "spoken": "dry",
+          "symbol": "mulberry/dry",
+          "source": "mulberry",
+          "colour": "blue",
+          "optional": true
+        },
+        {
+          "id": "loud",
+          "label": "loud",
+          "spoken": "loud",
+          "symbol": "mulberry/loud",
+          "source": "mulberry",
+          "colour": "blue",
+          "optional": true
+        },
+        {
+          "id": "quiet",
+          "label": "quiet",
+          "spoken": "quiet",
+          "symbol": "mulberry/quiet",
+          "source": "mulberry",
+          "colour": "blue",
+          "optional": true
+        },
+        {
+          "id": "fast",
+          "label": "fast",
+          "spoken": "fast",
+          "symbol": "mulberry/fast",
+          "source": "mulberry",
+          "colour": "blue",
+          "optional": true
+        },
+        {
+          "id": "slow",
+          "label": "slow",
+          "spoken": "slow",
+          "symbol": null,
+          "source": "text",
+          "colour": "blue",
+          "optional": true
+        },
+        {
+          "id": "soft",
+          "label": "soft",
+          "spoken": "soft",
+          "symbol": "mulberry/soft",
+          "source": "mulberry",
+          "colour": "blue",
+          "optional": true
+        },
+        {
+          "id": "hard",
+          "label": "hard",
+          "spoken": "hard",
+          "symbol": "mulberry/hard",
+          "source": "mulberry",
+          "colour": "blue",
+          "optional": true
+        },
+        {
+          "id": "new",
+          "label": "new",
+          "spoken": "new",
+          "symbol": null,
+          "source": "text",
+          "colour": "blue",
+          "optional": true
+        },
+        {
+          "id": "old",
+          "label": "old",
+          "spoken": "old",
+          "symbol": "mulberry/old",
+          "source": "mulberry",
+          "colour": "blue",
+          "optional": true
         }
       ]
     }

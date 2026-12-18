@@ -1,1712 +1,2090 @@
 {
- "I": {
-  "source": "text",
-  "file": null,
-  "quality": "none",
-  "note": "Mulberry 'I' is the alphabet letter, so it is not used. No unambiguous picture for the pronoun."
- },
- "you": {
-  "source": "text",
-  "file": null,
-  "quality": "none",
-  "note": "No pronoun symbol in Mulberry. Pointing glyphs are ambiguous."
- },
- "he": {
-  "source": "text",
-  "file": null,
-  "quality": "none",
-  "note": "No pronoun symbol. A man glyph would mean a man, not the pronoun."
- },
- "she": {
-  "source": "text",
-  "file": null,
-  "quality": "none",
-  "note": "No pronoun symbol. A woman glyph would mean a woman, not the pronoun."
- },
- "it": {
-  "source": "text",
-  "file": null,
-  "quality": "none",
-  "note": "Mulberry 'IT_*' symbols are computing, not the pronoun."
- },
- "that": {
-  "source": "text",
-  "file": null,
-  "quality": "none",
-  "note": "No demonstrative symbol."
- },
- "want": {
-  "source": "mulberry",
-  "file": "want_,_to.svg",
-  "quality": "exact",
-  "note": ""
- },
- "go": {
-  "source": "mulberry",
-  "file": "go_,_to.svg",
-  "quality": "exact",
-  "note": ""
- },
- "like": {
-  "source": "text",
-  "file": null,
-  "quality": "none",
-  "note": "No verb-of-liking symbol."
- },
- "help": {
-  "source": "mulberry",
-  "file": "help_,_to.svg",
-  "quality": "exact",
-  "note": ""
- },
- "get": {
-  "source": "mulberry",
-  "file": "get_,_to.svg",
-  "quality": "good",
-  "note": "Shows a hand taking an object"
- },
- "make": {
-  "source": "mulberry",
-  "file": "make_,_to.svg",
-  "quality": "good",
-  "note": "Shows making a model"
- },
- "stop": {
-  "source": "text",
-  "file": null,
-  "quality": "none",
-  "note": "No stop symbol in Mulberry (OpenMoji stop sign not used on the home board)."
- },
- "do": {
-  "source": "text",
-  "file": null,
-  "quality": "none",
-  "note": "No 'do' symbol."
- },
- "look": {
-  "source": "mulberry",
-  "file": "look_,_to.svg",
-  "quality": "exact",
-  "note": ""
- },
- "finished": {
-  "source": "text",
-  "file": null,
-  "quality": "none",
-  "note": "Mulberry 'finish' (arrow into a doorway) is not a clear 'finished'; OpenMoji not used on the home board."
- },
- "put": {
-  "source": "mulberry",
-  "file": "put_,_to.svg",
-  "quality": "exact",
-  "note": ""
- },
- "turn": {
-  "source": "mulberry",
-  "file": "turn_,_to.svg",
-  "quality": "good",
-  "note": "Shows turning around"
- },
- "open": {
-  "source": "mulberry",
-  "file": "open_,_to.svg",
-  "quality": "good",
-  "note": "Shows opening a jar; other open symbols exist"
- },
- "can": {
-  "source": "text",
-  "file": null,
-  "quality": "none",
-  "note": "Mulberry only has can opener / tin can (the noun): misleading, so not used."
- },
- "not": {
-  "source": "text",
-  "file": null,
-  "quality": "none",
-  "note": "No negation symbol in Mulberry."
- },
- "more": {
-  "source": "mulberry",
-  "file": "more.svg",
-  "quality": "exact",
-  "note": ""
- },
- "good": {
-  "source": "mulberry",
-  "file": "good.svg",
-  "quality": "exact",
-  "note": ""
- },
- "same": {
-  "source": "mulberry",
-  "file": "same.svg",
-  "quality": "exact",
-  "note": ""
- },
- "different": {
-  "source": "text",
-  "file": null,
-  "quality": "none",
-  "note": "No 'different' symbol."
- },
- "some": {
-  "source": "mulberry",
-  "file": "some.svg",
-  "quality": "exact",
-  "note": ""
- },
- "all": {
-  "source": "text",
-  "file": null,
-  "quality": "none",
-  "note": "Mulberry 'every' is only a weak match for 'all', so not used on the home board."
- },
- "here": {
-  "source": "text",
-  "file": null,
-  "quality": "none",
-  "note": "No 'here' symbol."
- },
- "in": {
-  "source": "mulberry",
-  "file": "in.svg",
-  "quality": "exact",
-  "note": ""
- },
- "on": {
-  "source": "mulberry",
-  "file": "on.svg",
-  "quality": "exact",
-  "note": ""
- },
- "up": {
-  "source": "mulberry",
-  "file": "up.svg",
-  "quality": "exact",
-  "note": ""
- },
- "what": {
-  "source": "mulberry",
-  "file": "what.svg",
-  "quality": "exact",
-  "note": ""
- },
- "where": {
-  "source": "mulberry",
-  "file": "where.svg",
-  "quality": "exact",
-  "note": ""
- },
- "when": {
-  "source": "mulberry",
-  "file": "when.svg",
-  "quality": "exact",
-  "note": ""
- },
- "who": {
-  "source": "mulberry",
-  "file": "who.svg",
-  "quality": "exact",
-  "note": ""
- },
- "why": {
-  "source": "mulberry",
-  "file": "why.svg",
-  "quality": "exact",
-  "note": ""
- },
- "me": {
-  "source": "text",
-  "file": null,
-  "quality": "none",
-  "note": "No unambiguous symbol in Mulberry or OpenMoji"
- },
- "my": {
-  "source": "text",
-  "file": null,
-  "quality": "none",
-  "note": "No unambiguous symbol in Mulberry or OpenMoji"
- },
- "we": {
-  "source": "text",
-  "file": null,
-  "quality": "none",
-  "note": "No unambiguous symbol in Mulberry or OpenMoji"
- },
- "they": {
-  "source": "text",
-  "file": null,
-  "quality": "none",
-  "note": "No unambiguous symbol in Mulberry or OpenMoji"
- },
- "come": {
-  "source": "mulberry",
-  "file": "come_,_to.svg",
-  "quality": "exact",
-  "note": ""
- },
- "see": {
-  "source": "text",
-  "file": null,
-  "quality": "none",
-  "note": "No unambiguous symbol in Mulberry or OpenMoji"
- },
- "need": {
-  "source": "text",
-  "file": null,
-  "quality": "none",
-  "note": "No unambiguous symbol in Mulberry or OpenMoji"
- },
- "play": {
-  "source": "mulberry",
-  "file": "play_,_to.svg",
-  "quality": "exact",
-  "note": ""
- },
- "is": {
-  "source": "text",
-  "file": null,
-  "quality": "none",
-  "note": "No unambiguous symbol in Mulberry or OpenMoji"
- },
- "have": {
-  "source": "text",
-  "file": null,
-  "quality": "none",
-  "note": "No unambiguous symbol in Mulberry or OpenMoji"
- },
- "yes": {
-  "source": "openmoji",
-  "file": "2705.svg",
-  "quality": "exact",
-  "note": "Green check mark button"
- },
- "no": {
-  "source": "openmoji",
-  "file": "274C.svg",
-  "quality": "exact",
-  "note": "Red cross"
- },
- "please": {
-  "source": "text",
-  "file": null,
-  "quality": "none",
-  "note": "No unambiguous symbol in Mulberry or OpenMoji; folded hands rejected (reads as prayer)"
- },
- "thank you": {
-  "source": "text",
-  "file": null,
-  "quality": "none",
-  "note": "No unambiguous symbol in Mulberry or OpenMoji; folded hands rejected (reads as prayer)"
- },
- "sorry": {
-  "source": "openmoji",
-  "file": "1F647.svg",
-  "quality": "exact",
-  "note": "Person bowing (apology); not folded hands"
- },
- "hello": {
-  "source": "mulberry",
-  "file": "hello.svg",
-  "quality": "exact",
-  "note": ""
- },
- "goodbye": {
-  "source": "openmoji",
-  "file": "1F44B.svg",
-  "quality": "exact",
-  "note": "Waving hand"
- },
- "maybe": {
-  "source": "text",
-  "file": null,
-  "quality": "none",
-  "note": "No unambiguous symbol in Mulberry or OpenMoji"
- },
- "and": {
-  "source": "text",
-  "file": null,
-  "quality": "none",
-  "note": "No unambiguous symbol in Mulberry or OpenMoji"
- },
- "because": {
-  "source": "text",
-  "file": null,
-  "quality": "none",
-  "note": "No unambiguous symbol in Mulberry or OpenMoji"
- },
- "to": {
-  "source": "text",
-  "file": null,
-  "quality": "none",
-  "note": "No unambiguous symbol in Mulberry or OpenMoji"
- },
- "for": {
-  "source": "text",
-  "file": null,
-  "quality": "none",
-  "note": "No unambiguous symbol in Mulberry or OpenMoji"
- },
- "with": {
-  "source": "text",
-  "file": null,
-  "quality": "none",
-  "note": "No unambiguous symbol in Mulberry or OpenMoji"
- },
- "this": {
-  "source": "text",
-  "file": null,
-  "quality": "none",
-  "note": "No unambiguous symbol in Mulberry or OpenMoji"
- },
- "now": {
-  "source": "mulberry",
-  "file": "now.svg",
-  "quality": "exact",
-  "note": ""
- },
- "then": {
-  "source": "text",
-  "file": null,
-  "quality": "none",
-  "note": "No unambiguous symbol in Mulberry or OpenMoji"
- },
- "out": {
-  "source": "mulberry",
-  "file": "out.svg",
-  "quality": "exact",
-  "note": ""
- },
- "off": {
-  "source": "mulberry",
-  "file": "off.svg",
-  "quality": "exact",
-  "note": ""
- },
- "mum": {
-  "source": "mulberry",
-  "file": "mum_parent.svg",
-  "quality": "exact",
-  "note": ""
- },
- "dad": {
-  "source": "mulberry",
-  "file": "dad_parent.svg",
-  "quality": "exact",
-  "note": ""
- },
- "nanna": {
-  "source": "mulberry",
-  "file": "grandmother.svg",
-  "quality": "good",
-  "note": "Grandmother symbol (Aussie name for grandma)"
- },
- "pop": {
-  "source": "mulberry",
-  "file": "grandfather.svg",
-  "quality": "good",
-  "note": "Grandfather symbol (Aussie name for grandpa)"
- },
- "grandma": {
-  "source": "mulberry",
-  "file": "grandmother.svg",
-  "quality": "exact",
-  "note": ""
- },
- "grandpa": {
-  "source": "mulberry",
-  "file": "grandfather.svg",
-  "quality": "exact",
-  "note": ""
- },
- "aunty": {
-  "source": "mulberry",
-  "file": "aunt_maternal.svg",
-  "quality": "good",
-  "note": "Maternal aunt variant; 'aunt_paternal' also exists"
- },
- "uncle": {
-  "source": "mulberry",
-  "file": "uncle_paternal.svg",
-  "quality": "good",
-  "note": "Paternal uncle variant; 'uncle_maternal' also exists"
- },
- "brother": {
-  "source": "mulberry",
-  "file": "brother.svg",
-  "quality": "exact",
-  "note": ""
- },
- "sister": {
-  "source": "mulberry",
-  "file": "sister.svg",
-  "quality": "exact",
-  "note": ""
- },
- "cousin": {
-  "source": "text",
-  "file": null,
-  "quality": "none",
-  "note": "No clearly matching Mulberry or OpenMoji symbol"
- },
- "baby": {
-  "source": "mulberry",
-  "file": "baby.svg",
-  "quality": "exact",
-  "note": ""
- },
- "friend": {
-  "source": "openmoji",
-  "file": "1FAC2.svg",
-  "quality": "good",
-  "note": "People hugging (friendship); a little broader than 'friend'"
- },
- "family": {
-  "source": "mulberry",
-  "file": "family.svg",
-  "quality": "exact",
-  "note": ""
- },
- "teacher": {
-  "source": "mulberry",
-  "file": "teacher_1a.svg",
-  "quality": "good",
-  "note": "Person variants 1a/1b/2a/2b exist"
- },
- "doctor": {
-  "source": "mulberry",
-  "file": "doctor_1a.svg",
-  "quality": "good",
-  "note": "Person variants exist"
- },
- "nurse": {
-  "source": "mulberry",
-  "file": "nurse_1a.svg",
-  "quality": "good",
-  "note": "Person variants exist"
- },
- "carer": {
-  "source": "text",
-  "file": null,
-  "quality": "none",
-  "note": "No clearly matching Mulberry or OpenMoji symbol"
- },
- "boy": {
-  "source": "openmoji",
-  "file": "1F466.svg",
-  "quality": "exact",
-  "note": ""
- },
- "girl": {
-  "source": "openmoji",
-  "file": "1F467.svg",
-  "quality": "exact",
-  "note": ""
- },
- "people": {
-  "source": "text",
-  "file": null,
-  "quality": "none",
-  "note": "No clearly matching Mulberry or OpenMoji symbol"
- },
- "pet": {
-  "source": "text",
-  "file": null,
-  "quality": "none",
-  "note": "No clearly matching Mulberry or OpenMoji symbol"
- },
- "dog": {
-  "source": "mulberry",
-  "file": "dog.svg",
-  "quality": "exact",
-  "note": ""
- },
- "cat": {
-  "source": "mulberry",
-  "file": "cat.svg",
-  "quality": "exact",
-  "note": ""
- },
- "home": {
-  "source": "mulberry",
-  "file": "house.svg",
-  "quality": "good",
-  "note": "House symbol used for 'home'"
- },
- "school": {
-  "source": "mulberry",
-  "file": "school.svg",
-  "quality": "exact",
-  "note": ""
- },
- "kindy": {
-  "source": "text",
-  "file": null,
-  "quality": "none",
-  "note": "No clearly matching Mulberry or OpenMoji symbol"
- },
- "park": {
-  "source": "text",
-  "file": null,
-  "quality": "none",
-  "note": "Mulberry 'park_,_to' is the verb 'to park' (a car), so not used"
- },
- "shops": {
-  "source": "mulberry",
-  "file": "shop.svg",
-  "quality": "good",
-  "note": "Singular shop symbol"
- },
- "playground": {
-  "source": "text",
-  "file": null,
-  "quality": "none",
-  "note": "No clearly matching Mulberry or OpenMoji symbol"
- },
- "beach": {
-  "source": "mulberry",
-  "file": "beach.svg",
-  "quality": "exact",
-  "note": ""
- },
- "pool": {
-  "source": "text",
-  "file": null,
-  "quality": "none",
-  "note": "No clearly matching Mulberry or OpenMoji symbol"
- },
- "library": {
-  "source": "text",
-  "file": null,
-  "quality": "none",
-  "note": "No clearly matching Mulberry or OpenMoji symbol"
- },
- "church": {
-  "source": "mulberry",
-  "file": "church.svg",
-  "quality": "exact",
-  "note": "Building symbol"
- },
- "hospital": {
-  "source": "openmoji",
-  "file": "1F3E5.svg",
-  "quality": "exact",
-  "note": ""
- },
- "chemist": {
-  "source": "text",
-  "file": null,
-  "quality": "none",
-  "note": "No clearly matching Mulberry or OpenMoji symbol"
- },
- "toilet": {
-  "source": "mulberry",
-  "file": "toilet.svg",
-  "quality": "exact",
-  "note": ""
- },
- "bathroom": {
-  "source": "text",
-  "file": null,
-  "quality": "none",
-  "note": "No clearly matching Mulberry or OpenMoji symbol"
- },
- "kitchen": {
-  "source": "text",
-  "file": null,
-  "quality": "none",
-  "note": "No clearly matching Mulberry or OpenMoji symbol"
- },
- "bedroom": {
-  "source": "text",
-  "file": null,
-  "quality": "none",
-  "note": "No clearly matching Mulberry or OpenMoji symbol"
- },
- "backyard": {
-  "source": "mulberry",
-  "file": "back_garden.svg",
-  "quality": "good",
-  "note": "Back garden"
- },
- "car": {
-  "source": "mulberry",
-  "file": "car.svg",
-  "quality": "exact",
-  "note": ""
- },
- "bus": {
-  "source": "mulberry",
-  "file": "bus.svg",
-  "quality": "exact",
-  "note": ""
- },
- "train": {
-  "source": "mulberry",
-  "file": "train.svg",
-  "quality": "exact",
-  "note": ""
- },
- "tram": {
-  "source": "openmoji",
-  "file": "1F68A.svg",
-  "quality": "exact",
-  "note": ""
- },
- "oval": {
-  "source": "text",
-  "file": null,
-  "quality": "none",
-  "note": "Mulberry 'oval' is the shape, not a sports oval, so not used"
- },
- "cafe": {
-  "source": "mulberry",
-  "file": "cafe.svg",
-  "quality": "exact",
-  "note": ""
- },
- "zoo": {
-  "source": "text",
-  "file": null,
-  "quality": "none",
-  "note": "No clearly matching Mulberry or OpenMoji symbol"
- },
- "farm": {
-  "source": "text",
-  "file": null,
-  "quality": "none",
-  "note": "No clearly matching Mulberry or OpenMoji symbol"
- },
- "work": {
-  "source": "mulberry",
-  "file": "work_,_to.svg",
-  "quality": "weak",
-  "note": "Verb 'to work'; the word is for a workplace"
- },
- "outside": {
-  "source": "mulberry",
-  "file": "outside.svg",
-  "quality": "exact",
-  "note": ""
- },
- "inside": {
-  "source": "mulberry",
-  "file": "inside_room.svg",
-  "quality": "good",
-  "note": "Inside a room"
- },
- "eat": {
-  "source": "mulberry",
-  "file": "eat_,_to.svg",
-  "quality": "exact",
-  "note": ""
- },
- "drink": {
-  "source": "mulberry",
-  "file": "drink_,_to.svg",
-  "quality": "exact",
-  "note": ""
- },
- "breakfast": {
-  "source": "mulberry",
-  "file": "breakfast_1.svg",
-  "quality": "good",
-  "note": "Variants 1-3 exist"
- },
- "lunch": {
-  "source": "mulberry",
-  "file": "lunch_1.svg",
-  "quality": "good",
-  "note": "Variants 1-2 exist"
- },
- "dinner": {
-  "source": "mulberry",
-  "file": "dinner.svg",
-  "quality": "exact",
-  "note": ""
- },
- "snack": {
-  "source": "text",
-  "file": null,
-  "quality": "none",
-  "note": "No clearly matching Mulberry or OpenMoji symbol"
- },
- "water": {
-  "source": "mulberry",
-  "file": "water.svg",
-  "quality": "exact",
-  "note": ""
- },
- "milk": {
-  "source": "mulberry",
-  "file": "milk.svg",
-  "quality": "exact",
-  "note": ""
- },
- "juice": {
-  "source": "mulberry",
-  "file": "orange_juice.svg",
-  "quality": "weak",
-  "note": "Specific juice (orange); no generic juice symbol"
- },
- "tea": {
-  "source": "mulberry",
-  "file": "tea.svg",
-  "quality": "exact",
-  "note": ""
- },
- "cordial": {
-  "source": "text",
-  "file": null,
-  "quality": "none",
-  "note": "No clearly matching Mulberry or OpenMoji symbol"
- },
- "biscuit": {
-  "source": "mulberry",
-  "file": "biscuits.svg",
-  "quality": "good",
-  "note": "Plural symbol"
- },
- "cake": {
-  "source": "mulberry",
-  "file": "cake.svg",
-  "quality": "exact",
-  "note": ""
- },
- "sandwich": {
-  "source": "mulberry",
-  "file": "sandwich.svg",
-  "quality": "exact",
-  "note": ""
- },
- "toast": {
-  "source": "mulberry",
-  "file": "toast.svg",
-  "quality": "exact",
-  "note": ""
- },
- "fruit": {
-  "source": "mulberry",
-  "file": "fruit.svg",
-  "quality": "exact",
-  "note": ""
- },
- "apple": {
-  "source": "mulberry",
-  "file": "apple.svg",
-  "quality": "exact",
-  "note": ""
- },
- "banana": {
-  "source": "mulberry",
-  "file": "banana.svg",
-  "quality": "exact",
-  "note": ""
- },
- "orange": {
-  "source": "mulberry",
-  "file": "orange.svg",
-  "quality": "exact",
-  "note": ""
- },
- "yoghurt": {
-  "source": "mulberry",
-  "file": "yogurt.svg",
-  "quality": "exact",
-  "note": ""
- },
- "cheese": {
-  "source": "mulberry",
-  "file": "cheese.svg",
-  "quality": "exact",
-  "note": ""
- },
- "bread": {
-  "source": "mulberry",
-  "file": "bread.svg",
-  "quality": "exact",
-  "note": ""
- },
- "vegemite": {
-  "source": "mulberry",
-  "file": "marmite.svg",
-  "quality": "weak",
-  "note": "Marmite jar; similar spread but not Vegemite"
- },
- "cereal": {
-  "source": "mulberry",
-  "file": "cereal.svg",
-  "quality": "exact",
-  "note": ""
- },
- "spaghetti": {
-  "source": "mulberry",
-  "file": "spaghetti.svg",
-  "quality": "exact",
-  "note": ""
- },
- "rice": {
-  "source": "mulberry",
-  "file": "rice.svg",
-  "quality": "exact",
-  "note": ""
- },
- "chicken": {
-  "source": "mulberry",
-  "file": "chicken.svg",
-  "quality": "exact",
-  "note": ""
- },
- "sausage": {
-  "source": "mulberry",
-  "file": "sausages.svg",
-  "quality": "good",
-  "note": "Plural symbol"
- },
- "meat pie": {
-  "source": "mulberry",
-  "file": "pie_meat.svg",
-  "quality": "good",
-  "note": "Meat pie"
- },
- "sausage roll": {
-  "source": "mulberry",
-  "file": "sausage_roll.svg",
-  "quality": "exact",
-  "note": ""
- },
- "chips": {
-  "source": "mulberry",
-  "file": "chips.svg",
-  "quality": "exact",
-  "note": ""
- },
- "potato": {
-  "source": "mulberry",
-  "file": "potato.svg",
-  "quality": "exact",
-  "note": ""
- },
- "carrot": {
-  "source": "mulberry",
-  "file": "carrot.svg",
-  "quality": "exact",
-  "note": ""
- },
- "tomato": {
-  "source": "mulberry",
-  "file": "tomato.svg",
-  "quality": "exact",
-  "note": ""
- },
- "lolly": {
-  "source": "mulberry",
-  "file": "sweet.svg",
-  "quality": "good",
-  "note": "Sweet/candy ('lolly' in Australian English)"
- },
- "ice cream": {
-  "source": "mulberry",
-  "file": "ice_cream.svg",
-  "quality": "exact",
-  "note": ""
- },
- "ice-block": {
-  "source": "mulberry",
-  "file": "ice_lolly.svg",
-  "quality": "good",
-  "note": "Ice lolly (ice-block in Australian English)"
- },
- "hungry": {
-  "source": "mulberry",
-  "file": "hungry.svg",
-  "quality": "exact",
-  "note": ""
- },
- "thirsty": {
-  "source": "mulberry",
-  "file": "thirsty.svg",
-  "quality": "exact",
-  "note": ""
- },
- "happy": {
-  "source": "openmoji",
-  "file": "1F600.svg",
-  "quality": "exact",
-  "note": "Grinning face; replaces gendered Mulberry happy_lady/man"
- },
- "sad": {
-  "source": "openmoji",
-  "file": "1F622.svg",
-  "quality": "exact",
-  "note": "Crying face; replaces gendered Mulberry face"
- },
- "angry": {
-  "source": "openmoji",
-  "file": "1F620.svg",
-  "quality": "exact",
-  "note": "Angry face; replaces gendered Mulberry face"
- },
- "scared": {
-  "source": "openmoji",
-  "file": "1F628.svg",
-  "quality": "exact",
-  "note": "Fearful face"
- },
- "tired": {
-  "source": "openmoji",
-  "file": "1F62B.svg",
-  "quality": "exact",
-  "note": "Tired face"
- },
- "sick": {
-  "source": "openmoji",
-  "file": "1F912.svg",
-  "quality": "exact",
-  "note": "Face with thermometer"
- },
- "hurt": {
-  "source": "openmoji",
-  "file": "1F915.svg",
-  "quality": "exact",
-  "note": "Face with head-bandage"
- },
- "love": {
-  "source": "openmoji",
-  "file": "2764.svg",
-  "quality": "exact",
-  "note": "Red heart"
- },
- "excited": {
-  "source": "openmoji",
-  "file": "1F929.svg",
-  "quality": "exact",
-  "note": "Star-struck face"
- },
- "silly": {
-  "source": "openmoji",
-  "file": "1F92A.svg",
-  "quality": "good",
-  "note": "Zany face"
- },
- "bored": {
-  "source": "openmoji",
-  "file": "1F611.svg",
-  "quality": "good",
-  "note": "Expressionless face"
- },
- "calm": {
-  "source": "openmoji",
-  "file": "1F60C.svg",
-  "quality": "good",
-  "note": "Relieved face"
- },
- "worried": {
-  "source": "openmoji",
-  "file": "1F61F.svg",
-  "quality": "exact",
-  "note": "Worried face"
- },
- "proud": {
-  "source": "openmoji",
-  "file": "1F60A.svg",
-  "quality": "weak",
-  "note": "Smiling face; no clear 'proud' emoji"
- },
- "grumpy": {
-  "source": "openmoji",
-  "file": "1F612.svg",
-  "quality": "good",
-  "note": "Unamused face"
- },
- "surprised": {
-  "source": "openmoji",
-  "file": "1F62E.svg",
-  "quality": "exact",
-  "note": "Face with open mouth"
- },
- "hot": {
-  "source": "openmoji",
-  "file": "1F975.svg",
-  "quality": "exact",
-  "note": "Hot face"
- },
- "cold": {
-  "source": "openmoji",
-  "file": "1F976.svg",
-  "quality": "exact",
-  "note": "Cold face"
- },
- "yuck": {
-  "source": "openmoji",
-  "file": "1F92E.svg",
-  "quality": "good",
-  "note": "Face vomiting"
- },
- "yum": {
-  "source": "openmoji",
-  "file": "1F60B.svg",
-  "quality": "exact",
-  "note": "Face savoring food"
- },
- "hurts": {
-  "source": "openmoji",
-  "file": "1F915.svg",
-  "quality": "exact",
-  "note": "Face with head-bandage"
- },
- "wait": {
-  "source": "mulberry",
-  "file": "wait_,_to.svg",
-  "quality": "exact",
-  "note": ""
- },
- "funny": {
-  "source": "openmoji",
-  "file": "1F602.svg",
-  "quality": "good",
-  "note": "Face with tears of joy"
- },
- "read": {
-  "source": "mulberry",
-  "file": "read_,_to.svg",
-  "quality": "exact",
-  "note": ""
- },
- "book": {
-  "source": "openmoji",
-  "file": "1F4D6.svg",
-  "quality": "exact",
-  "note": ""
- },
- "toy": {
-  "source": "openmoji",
-  "file": "1F9F8.svg",
-  "quality": "good",
-  "note": "Teddy bear as a generic toy"
- },
- "ball": {
-  "source": "mulberry",
-  "file": "ball.svg",
-  "quality": "exact",
-  "note": ""
- },
- "bike": {
-  "source": "openmoji",
-  "file": "1F6B2.svg",
-  "quality": "exact",
-  "note": ""
- },
- "swim": {
-  "source": "mulberry",
-  "file": "swim_,_to.svg",
-  "quality": "exact",
-  "note": ""
- },
- "run": {
-  "source": "mulberry",
-  "file": "run_,_to.svg",
-  "quality": "exact",
-  "note": ""
- },
- "walk": {
-  "source": "mulberry",
-  "file": "walk_,_to.svg",
-  "quality": "exact",
-  "note": ""
- },
- "jump": {
-  "source": "mulberry",
-  "file": "jump_,_to.svg",
-  "quality": "exact",
-  "note": ""
- },
- "dance": {
-  "source": "mulberry",
-  "file": "dance_,_to.svg",
-  "quality": "exact",
-  "note": ""
- },
- "sing": {
-  "source": "mulberry",
-  "file": "sing_,_to.svg",
-  "quality": "exact",
-  "note": ""
- },
- "music": {
-  "source": "mulberry",
-  "file": "music.svg",
-  "quality": "exact",
-  "note": ""
- },
- "TV": {
-  "source": "mulberry",
-  "file": "flatscreen_tv.svg",
-  "quality": "good",
-  "note": "Flatscreen TV"
- },
- "iPad": {
-  "source": "openmoji",
-  "file": "E1CC.svg",
-  "quality": "exact",
-  "note": "Tablet"
- },
- "game": {
-  "source": "openmoji",
-  "file": "1F3AE.svg",
-  "quality": "good",
-  "note": "Video game controller"
- },
- "draw": {
-  "source": "mulberry",
-  "file": "draw_,_to.svg",
-  "quality": "exact",
-  "note": ""
- },
- "colour": {
-  "source": "mulberry",
-  "file": "colour.svg",
-  "quality": "exact",
-  "note": ""
- },
- "paint": {
-  "source": "mulberry",
-  "file": "paint_,_to.svg",
-  "quality": "exact",
-  "note": ""
- },
- "cut": {
-  "source": "mulberry",
-  "file": "cut_with_scissors_,_to.svg",
-  "quality": "good",
-  "note": "Cutting with scissors"
- },
- "build": {
-  "source": "mulberry",
-  "file": "build_,_to.svg",
-  "quality": "exact",
-  "note": ""
- },
- "footy": {
-  "source": "openmoji",
-  "file": "1F3C9.svg",
-  "quality": "good",
-  "note": "Rugby football; closest to Australian rules"
- },
- "soccer": {
-  "source": "openmoji",
-  "file": "26BD.svg",
-  "quality": "exact",
-  "note": ""
- },
- "cricket": {
-  "source": "mulberry",
-  "file": "cricket.svg",
-  "quality": "exact",
-  "note": ""
- },
- "swing": {
-  "source": "mulberry",
-  "file": "swing.svg",
-  "quality": "exact",
-  "note": ""
- },
- "slide": {
-  "source": "mulberry",
-  "file": "slide.svg",
-  "quality": "exact",
-  "note": ""
- },
- "trampoline": {
-  "source": "mulberry",
-  "file": "trampoline.svg",
-  "quality": "exact",
-  "note": ""
- },
- "puzzle": {
-  "source": "openmoji",
-  "file": "1F9E9.svg",
-  "quality": "exact",
-  "note": ""
- },
- "blocks": {
-  "source": "openmoji",
-  "file": "1F9F1.svg",
-  "quality": "weak",
-  "note": "Brick; closest to building blocks"
- },
- "listen": {
-  "source": "openmoji",
-  "file": "1F442.svg",
-  "quality": "good",
-  "note": "Ear"
- },
- "watch": {
-  "source": "mulberry",
-  "file": "watch_,_to.svg",
-  "quality": "good",
-  "note": "Verb form (not the wristwatch)"
- },
- "sport": {
-  "source": "openmoji",
-  "file": "1F3C5.svg",
-  "quality": "weak",
-  "note": "Sports medal"
- },
- "class": {
-  "source": "mulberry",
-  "file": "class_room.svg",
-  "quality": "good",
-  "note": "Classroom symbol"
- },
- "bag": {
-  "source": "mulberry",
-  "file": "school_bag.svg",
-  "quality": "good",
-  "note": "School bag"
- },
- "pencil": {
-  "source": "mulberry",
-  "file": "pencil.svg",
-  "quality": "exact",
-  "note": ""
- },
- "crayon": {
-  "source": "mulberry",
-  "file": "crayon.svg",
-  "quality": "exact",
-  "note": ""
- },
- "scissors": {
-  "source": "mulberry",
-  "file": "scissors.svg",
-  "quality": "exact",
-  "note": ""
- },
- "paper": {
-  "source": "mulberry",
-  "file": "paper.svg",
-  "quality": "exact",
-  "note": ""
- },
- "computer": {
-  "source": "mulberry",
-  "file": "computer_1.svg",
-  "quality": "good",
-  "note": "Variants exist"
- },
- "desk": {
-  "source": "mulberry",
-  "file": "desk.svg",
-  "quality": "exact",
-  "note": ""
- },
- "chair": {
-  "source": "mulberry",
-  "file": "chair.svg",
-  "quality": "exact",
-  "note": ""
- },
- "mat": {
-  "source": "text",
-  "file": null,
-  "quality": "none",
-  "note": "No clearly matching Mulberry or OpenMoji symbol"
- },
- "maths": {
-  "source": "mulberry",
-  "file": "maths.svg",
-  "quality": "exact",
-  "note": ""
- },
- "art": {
-  "source": "mulberry",
-  "file": "art.svg",
-  "quality": "exact",
-  "note": ""
- },
- "recess": {
-  "source": "mulberry",
-  "file": "break_time_1.svg",
-  "quality": "good",
-  "note": "Break time"
- },
- "homework": {
-  "source": "text",
-  "file": null,
-  "quality": "none",
-  "note": "No clearly matching Mulberry or OpenMoji symbol"
- },
- "sticker": {
-  "source": "mulberry",
-  "file": "stickers.svg",
-  "quality": "good",
-  "note": "Plural symbol"
- },
- "line up": {
-  "source": "mulberry",
-  "file": "queue_,_to.svg",
-  "quality": "good",
-  "note": "Queue"
- },
- "pack away": {
-  "source": "mulberry",
-  "file": "tidy_up_,_to.svg",
-  "quality": "good",
-  "note": "Tidy up"
- },
- "classroom": {
-  "source": "mulberry",
-  "file": "class_room.svg",
-  "quality": "exact",
-  "note": ""
- },
- "principal": {
-  "source": "mulberry",
-  "file": "head_teacher_1a.svg",
-  "quality": "good",
-  "note": "Head teacher; person variants exist"
- },
- "hat": {
-  "source": "mulberry",
-  "file": "hat_-_mans.svg",
-  "quality": "weak",
-  "note": "Man's hat; no generic hat"
- },
- "lunchbox": {
-  "source": "mulberry",
-  "file": "lunch_box.svg",
-  "quality": "exact",
-  "note": ""
- },
- "drink bottle": {
-  "source": "text",
-  "file": null,
-  "quality": "none",
-  "note": "No clearly matching Mulberry or OpenMoji symbol"
- },
- "house": {
-  "source": "mulberry",
-  "file": "house.svg",
-  "quality": "exact",
-  "note": ""
- },
- "door": {
-  "source": "mulberry",
-  "file": "door.svg",
-  "quality": "exact",
-  "note": ""
- },
- "window": {
-  "source": "mulberry",
-  "file": "window.svg",
-  "quality": "exact",
-  "note": ""
- },
- "table": {
-  "source": "mulberry",
-  "file": "table.svg",
-  "quality": "exact",
-  "note": ""
- },
- "bed": {
-  "source": "openmoji",
-  "file": "1F6CF.svg",
-  "quality": "exact",
-  "note": ""
- },
- "sofa": {
-  "source": "mulberry",
-  "file": "settee_1.svg",
-  "quality": "good",
-  "note": "Settee"
- },
- "fridge": {
-  "source": "mulberry",
-  "file": "fridge.svg",
-  "quality": "exact",
-  "note": ""
- },
- "stove": {
-  "source": "mulberry",
-  "file": "cooker.svg",
-  "quality": "good",
-  "note": "Cooker"
- },
- "plate": {
-  "source": "mulberry",
-  "file": "plate.svg",
-  "quality": "exact",
-  "note": ""
- },
- "bowl": {
-  "source": "mulberry",
-  "file": "bowl.svg",
-  "quality": "exact",
-  "note": ""
- },
- "cup": {
-  "source": "mulberry",
-  "file": "cup_non_spill.svg",
-  "quality": "weak",
-  "note": "Non-spill cup; no plain cup symbol"
- },
- "spoon": {
-  "source": "mulberry",
-  "file": "spoon.svg",
-  "quality": "exact",
-  "note": ""
- },
- "fork": {
-  "source": "mulberry",
-  "file": "fork.svg",
-  "quality": "exact",
-  "note": ""
- },
- "knife": {
-  "source": "mulberry",
-  "file": "knife.svg",
-  "quality": "exact",
-  "note": ""
- },
- "bath": {
-  "source": "mulberry",
-  "file": "bath.svg",
-  "quality": "exact",
-  "note": ""
- },
- "shower": {
-  "source": "mulberry",
-  "file": "shower.svg",
-  "quality": "exact",
-  "note": ""
- },
- "toothbrush": {
-  "source": "mulberry",
-  "file": "toothbrush.svg",
-  "quality": "exact",
-  "note": ""
- },
- "soap": {
-  "source": "mulberry",
-  "file": "soap.svg",
-  "quality": "exact",
-  "note": ""
- },
- "towel": {
-  "source": "mulberry",
-  "file": "towel.svg",
-  "quality": "exact",
-  "note": ""
- },
- "clothes": {
-  "source": "mulberry",
-  "file": "clothes_generic.svg",
-  "quality": "exact",
-  "note": ""
- },
- "shirt": {
-  "source": "mulberry",
-  "file": "shirt.svg",
-  "quality": "exact",
-  "note": ""
- },
- "pants": {
-  "source": "mulberry",
-  "file": "pants.svg",
-  "quality": "weak",
-  "note": "Mulberry 'pants' shows underpants (briefs); may not suit trousers. Review."
- },
- "dress": {
-  "source": "mulberry",
-  "file": "dress.svg",
-  "quality": "exact",
-  "note": ""
- },
- "shoes": {
-  "source": "mulberry",
-  "file": "shoe_-_mans.svg",
-  "quality": "weak",
-  "note": "Single man's shoe; no plain pair"
- },
- "socks": {
-  "source": "mulberry",
-  "file": "socks.svg",
-  "quality": "exact",
-  "note": ""
- },
- "jumper": {
-  "source": "mulberry",
-  "file": "jumper.svg",
-  "quality": "exact",
-  "note": ""
- },
- "jacket": {
-  "source": "mulberry",
-  "file": "jacket.svg",
-  "quality": "exact",
-  "note": ""
- },
- "bin": {
-  "source": "mulberry",
-  "file": "bin_bag.svg",
-  "quality": "weak",
-  "note": "Bin bag"
- },
- "key": {
-  "source": "openmoji",
-  "file": "1F511.svg",
-  "quality": "exact",
-  "note": ""
- },
- "phone": {
-  "source": "mulberry",
-  "file": "phone_picture_video.svg",
-  "quality": "weak",
-  "note": "Phone with picture/video: shows a woman holding a phone. Review."
- },
- "body": {
-  "source": "mulberry",
-  "file": "body_outline.svg",
-  "quality": "good",
-  "note": "Body outline"
- },
- "head": {
-  "source": "mulberry",
-  "file": "head.svg",
-  "quality": "exact",
-  "note": ""
- },
- "hair": {
-  "source": "mulberry",
-  "file": "hair_bunches.svg",
-  "quality": "weak",
-  "note": "Bunches hairstyle"
- },
- "eye": {
-  "source": "mulberry",
-  "file": "eye.svg",
-  "quality": "exact",
-  "note": ""
- },
- "ear": {
-  "source": "mulberry",
-  "file": "ear.svg",
-  "quality": "exact",
-  "note": ""
- },
- "nose": {
-  "source": "openmoji",
-  "file": "1F443.svg",
-  "quality": "exact",
-  "note": ""
- },
- "mouth": {
-  "source": "mulberry",
-  "file": "mouth.svg",
-  "quality": "exact",
-  "note": ""
- },
- "tooth": {
-  "source": "mulberry",
-  "file": "tooth.svg",
-  "quality": "exact",
-  "note": ""
- },
- "tongue": {
-  "source": "mulberry",
-  "file": "tongue.svg",
-  "quality": "exact",
-  "note": ""
- },
- "neck": {
-  "source": "mulberry",
-  "file": "neck.svg",
-  "quality": "exact",
-  "note": ""
- },
- "arm": {
-  "source": "mulberry",
-  "file": "arm.svg",
-  "quality": "exact",
-  "note": ""
- },
- "hand": {
-  "source": "openmoji",
-  "file": "270B.svg",
-  "quality": "good",
-  "note": "Raised hand (OpenMoji); shows a hand, but also reads as 'stop'. Review."
- },
- "finger": {
-  "source": "mulberry",
-  "file": "finger.svg",
-  "quality": "exact",
-  "note": ""
- },
- "tummy": {
-  "source": "mulberry",
-  "file": "stomach.svg",
-  "quality": "good",
-  "note": "Body-part symbol; 'stomach_ache' is separate"
- },
- "back": {
-  "source": "mulberry",
-  "file": "back.svg",
-  "quality": "exact",
-  "note": ""
- },
- "leg": {
-  "source": "mulberry",
-  "file": "leg.svg",
-  "quality": "exact",
-  "note": ""
- },
- "foot": {
-  "source": "mulberry",
-  "file": "foot.svg",
-  "quality": "exact",
-  "note": ""
- },
- "toes": {
-  "source": "text",
-  "file": null,
-  "quality": "none",
-  "note": "No clearly matching Mulberry or OpenMoji symbol"
- },
- "medicine": {
-  "source": "mulberry",
-  "file": "medicine.svg",
-  "quality": "exact",
-  "note": ""
- },
- "plaster": {
-  "source": "openmoji",
-  "file": "E306.svg",
-  "quality": "good",
-  "note": "OpenMoji plaster"
- },
- "wash": {
-  "source": "mulberry",
-  "file": "wash_hands_,_to.svg",
-  "quality": "good",
-  "note": "Washing hands"
- },
- "sleep": {
-  "source": "mulberry",
-  "file": "sleep_female_,_to.svg",
-  "quality": "good",
-  "note": "Gendered; 'sleep_male_,_to' also exists"
- },
- "sit": {
-  "source": "mulberry",
-  "file": "sit_,_to.svg",
-  "quality": "exact",
-  "note": ""
- },
- "stand": {
-  "source": "mulberry",
-  "file": "stand_,_to.svg",
-  "quality": "exact",
-  "note": ""
- }
+  "I": {
+    "source": "text",
+    "file": null,
+    "quality": "none",
+    "note": "Mulberry 'I' is the alphabet letter, so it is not used. No unambiguous picture for the pronoun."
+  },
+  "you": {
+    "source": "text",
+    "file": null,
+    "quality": "none",
+    "note": "No pronoun symbol in Mulberry. Pointing glyphs are ambiguous."
+  },
+  "he": {
+    "source": "text",
+    "file": null,
+    "quality": "none",
+    "note": "No pronoun symbol. A man glyph would mean a man, not the pronoun."
+  },
+  "she": {
+    "source": "text",
+    "file": null,
+    "quality": "none",
+    "note": "No pronoun symbol. A woman glyph would mean a woman, not the pronoun."
+  },
+  "it": {
+    "source": "text",
+    "file": null,
+    "quality": "none",
+    "note": "Mulberry 'IT_*' symbols are computing, not the pronoun."
+  },
+  "that": {
+    "source": "text",
+    "file": null,
+    "quality": "none",
+    "note": "No demonstrative symbol."
+  },
+  "want": {
+    "source": "mulberry",
+    "file": "want_,_to.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "go": {
+    "source": "mulberry",
+    "file": "go_,_to.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "like": {
+    "source": "text",
+    "file": null,
+    "quality": "none",
+    "note": "No verb-of-liking symbol."
+  },
+  "help": {
+    "source": "mulberry",
+    "file": "help_,_to.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "get": {
+    "source": "mulberry",
+    "file": "get_,_to.svg",
+    "quality": "good",
+    "note": "Shows a hand taking an object"
+  },
+  "make": {
+    "source": "mulberry",
+    "file": "make_,_to.svg",
+    "quality": "good",
+    "note": "Shows making a model"
+  },
+  "stop": {
+    "source": "text",
+    "file": null,
+    "quality": "none",
+    "note": "No stop symbol in Mulberry (OpenMoji stop sign not used on the home board)."
+  },
+  "do": {
+    "source": "text",
+    "file": null,
+    "quality": "none",
+    "note": "No 'do' symbol."
+  },
+  "look": {
+    "source": "mulberry",
+    "file": "look_,_to.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "finished": {
+    "source": "text",
+    "file": null,
+    "quality": "none",
+    "note": "Mulberry 'finish' (arrow into a doorway) is not a clear 'finished'; OpenMoji not used on the home board."
+  },
+  "put": {
+    "source": "mulberry",
+    "file": "put_,_to.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "turn": {
+    "source": "mulberry",
+    "file": "turn_,_to.svg",
+    "quality": "good",
+    "note": "Shows turning around"
+  },
+  "open": {
+    "source": "mulberry",
+    "file": "open_,_to.svg",
+    "quality": "good",
+    "note": "Shows opening a jar; other open symbols exist"
+  },
+  "can": {
+    "source": "text",
+    "file": null,
+    "quality": "none",
+    "note": "Mulberry only has can opener / tin can (the noun): misleading, so not used."
+  },
+  "not": {
+    "source": "text",
+    "file": null,
+    "quality": "none",
+    "note": "No negation symbol in Mulberry."
+  },
+  "more": {
+    "source": "mulberry",
+    "file": "more.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "good": {
+    "source": "mulberry",
+    "file": "good.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "same": {
+    "source": "mulberry",
+    "file": "same.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "different": {
+    "source": "text",
+    "file": null,
+    "quality": "none",
+    "note": "No 'different' symbol."
+  },
+  "some": {
+    "source": "mulberry",
+    "file": "some.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "all": {
+    "source": "text",
+    "file": null,
+    "quality": "none",
+    "note": "Mulberry 'every' is only a weak match for 'all', so not used on the home board."
+  },
+  "here": {
+    "source": "text",
+    "file": null,
+    "quality": "none",
+    "note": "No 'here' symbol."
+  },
+  "in": {
+    "source": "mulberry",
+    "file": "in.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "on": {
+    "source": "mulberry",
+    "file": "on.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "up": {
+    "source": "mulberry",
+    "file": "up.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "what": {
+    "source": "mulberry",
+    "file": "what.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "where": {
+    "source": "mulberry",
+    "file": "where.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "when": {
+    "source": "mulberry",
+    "file": "when.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "who": {
+    "source": "mulberry",
+    "file": "who.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "why": {
+    "source": "mulberry",
+    "file": "why.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "me": {
+    "source": "text",
+    "file": null,
+    "quality": "none",
+    "note": "No unambiguous symbol in Mulberry or OpenMoji"
+  },
+  "my": {
+    "source": "text",
+    "file": null,
+    "quality": "none",
+    "note": "No unambiguous symbol in Mulberry or OpenMoji"
+  },
+  "we": {
+    "source": "text",
+    "file": null,
+    "quality": "none",
+    "note": "No unambiguous symbol in Mulberry or OpenMoji"
+  },
+  "they": {
+    "source": "text",
+    "file": null,
+    "quality": "none",
+    "note": "No unambiguous symbol in Mulberry or OpenMoji"
+  },
+  "come": {
+    "source": "mulberry",
+    "file": "come_,_to.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "see": {
+    "source": "text",
+    "file": null,
+    "quality": "none",
+    "note": "No unambiguous symbol in Mulberry or OpenMoji"
+  },
+  "need": {
+    "source": "text",
+    "file": null,
+    "quality": "none",
+    "note": "No unambiguous symbol in Mulberry or OpenMoji"
+  },
+  "play": {
+    "source": "mulberry",
+    "file": "play_,_to.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "is": {
+    "source": "text",
+    "file": null,
+    "quality": "none",
+    "note": "No unambiguous symbol in Mulberry or OpenMoji"
+  },
+  "have": {
+    "source": "text",
+    "file": null,
+    "quality": "none",
+    "note": "No unambiguous symbol in Mulberry or OpenMoji"
+  },
+  "yes": {
+    "source": "openmoji",
+    "file": "2705.svg",
+    "quality": "exact",
+    "note": "Green check mark button"
+  },
+  "no": {
+    "source": "openmoji",
+    "file": "274C.svg",
+    "quality": "exact",
+    "note": "Red cross"
+  },
+  "please": {
+    "source": "text",
+    "file": null,
+    "quality": "none",
+    "note": "No unambiguous symbol in Mulberry or OpenMoji; folded hands rejected (reads as prayer)"
+  },
+  "thank you": {
+    "source": "text",
+    "file": null,
+    "quality": "none",
+    "note": "No unambiguous symbol in Mulberry or OpenMoji; folded hands rejected (reads as prayer)"
+  },
+  "sorry": {
+    "source": "openmoji",
+    "file": "1F647.svg",
+    "quality": "exact",
+    "note": "Person bowing (apology); not folded hands"
+  },
+  "hello": {
+    "source": "mulberry",
+    "file": "hello.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "goodbye": {
+    "source": "openmoji",
+    "file": "1F44B.svg",
+    "quality": "exact",
+    "note": "Waving hand"
+  },
+  "maybe": {
+    "source": "text",
+    "file": null,
+    "quality": "none",
+    "note": "No unambiguous symbol in Mulberry or OpenMoji"
+  },
+  "and": {
+    "source": "text",
+    "file": null,
+    "quality": "none",
+    "note": "No unambiguous symbol in Mulberry or OpenMoji"
+  },
+  "because": {
+    "source": "text",
+    "file": null,
+    "quality": "none",
+    "note": "No unambiguous symbol in Mulberry or OpenMoji"
+  },
+  "to": {
+    "source": "text",
+    "file": null,
+    "quality": "none",
+    "note": "No unambiguous symbol in Mulberry or OpenMoji"
+  },
+  "for": {
+    "source": "text",
+    "file": null,
+    "quality": "none",
+    "note": "No unambiguous symbol in Mulberry or OpenMoji"
+  },
+  "with": {
+    "source": "text",
+    "file": null,
+    "quality": "none",
+    "note": "No unambiguous symbol in Mulberry or OpenMoji"
+  },
+  "this": {
+    "source": "text",
+    "file": null,
+    "quality": "none",
+    "note": "No unambiguous symbol in Mulberry or OpenMoji"
+  },
+  "now": {
+    "source": "mulberry",
+    "file": "now.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "then": {
+    "source": "text",
+    "file": null,
+    "quality": "none",
+    "note": "No unambiguous symbol in Mulberry or OpenMoji"
+  },
+  "out": {
+    "source": "mulberry",
+    "file": "out.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "off": {
+    "source": "mulberry",
+    "file": "off.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "mum": {
+    "source": "mulberry",
+    "file": "mum_parent.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "dad": {
+    "source": "mulberry",
+    "file": "dad_parent.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "nanna": {
+    "source": "mulberry",
+    "file": "grandmother.svg",
+    "quality": "good",
+    "note": "Grandmother symbol (Aussie name for grandma)"
+  },
+  "pop": {
+    "source": "mulberry",
+    "file": "grandfather.svg",
+    "quality": "good",
+    "note": "Grandfather symbol (Aussie name for grandpa)"
+  },
+  "grandma": {
+    "source": "mulberry",
+    "file": "grandmother.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "grandpa": {
+    "source": "mulberry",
+    "file": "grandfather.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "aunty": {
+    "source": "mulberry",
+    "file": "aunt_maternal.svg",
+    "quality": "good",
+    "note": "Maternal aunt variant; 'aunt_paternal' also exists"
+  },
+  "uncle": {
+    "source": "mulberry",
+    "file": "uncle_paternal.svg",
+    "quality": "good",
+    "note": "Paternal uncle variant; 'uncle_maternal' also exists"
+  },
+  "brother": {
+    "source": "mulberry",
+    "file": "brother.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "sister": {
+    "source": "mulberry",
+    "file": "sister.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "cousin": {
+    "source": "text",
+    "file": null,
+    "quality": "none",
+    "note": "No clearly matching Mulberry or OpenMoji symbol"
+  },
+  "baby": {
+    "source": "mulberry",
+    "file": "baby.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "friend": {
+    "source": "openmoji",
+    "file": "1FAC2.svg",
+    "quality": "good",
+    "note": "People hugging (friendship); a little broader than 'friend'"
+  },
+  "family": {
+    "source": "mulberry",
+    "file": "family.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "teacher": {
+    "source": "mulberry",
+    "file": "teacher_1a.svg",
+    "quality": "good",
+    "note": "Person variants 1a/1b/2a/2b exist"
+  },
+  "doctor": {
+    "source": "mulberry",
+    "file": "doctor_1a.svg",
+    "quality": "good",
+    "note": "Person variants exist"
+  },
+  "nurse": {
+    "source": "mulberry",
+    "file": "nurse_1a.svg",
+    "quality": "good",
+    "note": "Person variants exist"
+  },
+  "carer": {
+    "source": "text",
+    "file": null,
+    "quality": "none",
+    "note": "No clearly matching Mulberry or OpenMoji symbol"
+  },
+  "boy": {
+    "source": "openmoji",
+    "file": "1F466.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "girl": {
+    "source": "openmoji",
+    "file": "1F467.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "people": {
+    "source": "text",
+    "file": null,
+    "quality": "none",
+    "note": "No clearly matching Mulberry or OpenMoji symbol"
+  },
+  "pet": {
+    "source": "text",
+    "file": null,
+    "quality": "none",
+    "note": "No clearly matching Mulberry or OpenMoji symbol"
+  },
+  "dog": {
+    "source": "mulberry",
+    "file": "dog.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "cat": {
+    "source": "mulberry",
+    "file": "cat.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "home": {
+    "source": "mulberry",
+    "file": "house.svg",
+    "quality": "good",
+    "note": "House symbol used for 'home'"
+  },
+  "school": {
+    "source": "mulberry",
+    "file": "school.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "kindy": {
+    "source": "text",
+    "file": null,
+    "quality": "none",
+    "note": "No clearly matching Mulberry or OpenMoji symbol"
+  },
+  "park": {
+    "source": "text",
+    "file": null,
+    "quality": "none",
+    "note": "Mulberry 'park_,_to' is the verb 'to park' (a car), so not used"
+  },
+  "shops": {
+    "source": "mulberry",
+    "file": "shop.svg",
+    "quality": "good",
+    "note": "Singular shop symbol"
+  },
+  "playground": {
+    "source": "text",
+    "file": null,
+    "quality": "none",
+    "note": "No clearly matching Mulberry or OpenMoji symbol"
+  },
+  "beach": {
+    "source": "mulberry",
+    "file": "beach.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "pool": {
+    "source": "text",
+    "file": null,
+    "quality": "none",
+    "note": "No clearly matching Mulberry or OpenMoji symbol"
+  },
+  "library": {
+    "source": "text",
+    "file": null,
+    "quality": "none",
+    "note": "No clearly matching Mulberry or OpenMoji symbol"
+  },
+  "church": {
+    "source": "mulberry",
+    "file": "church.svg",
+    "quality": "exact",
+    "note": "Building symbol"
+  },
+  "hospital": {
+    "source": "openmoji",
+    "file": "1F3E5.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "chemist": {
+    "source": "text",
+    "file": null,
+    "quality": "none",
+    "note": "No clearly matching Mulberry or OpenMoji symbol"
+  },
+  "toilet": {
+    "source": "mulberry",
+    "file": "toilet.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "bathroom": {
+    "source": "text",
+    "file": null,
+    "quality": "none",
+    "note": "No clearly matching Mulberry or OpenMoji symbol"
+  },
+  "kitchen": {
+    "source": "text",
+    "file": null,
+    "quality": "none",
+    "note": "No clearly matching Mulberry or OpenMoji symbol"
+  },
+  "bedroom": {
+    "source": "text",
+    "file": null,
+    "quality": "none",
+    "note": "No clearly matching Mulberry or OpenMoji symbol"
+  },
+  "backyard": {
+    "source": "mulberry",
+    "file": "back_garden.svg",
+    "quality": "good",
+    "note": "Back garden"
+  },
+  "car": {
+    "source": "mulberry",
+    "file": "car.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "bus": {
+    "source": "mulberry",
+    "file": "bus.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "train": {
+    "source": "mulberry",
+    "file": "train.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "tram": {
+    "source": "openmoji",
+    "file": "1F68A.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "oval": {
+    "source": "text",
+    "file": null,
+    "quality": "none",
+    "note": "Mulberry 'oval' is the shape, not a sports oval, so not used"
+  },
+  "cafe": {
+    "source": "mulberry",
+    "file": "cafe.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "zoo": {
+    "source": "text",
+    "file": null,
+    "quality": "none",
+    "note": "No clearly matching Mulberry or OpenMoji symbol"
+  },
+  "farm": {
+    "source": "text",
+    "file": null,
+    "quality": "none",
+    "note": "No clearly matching Mulberry or OpenMoji symbol"
+  },
+  "work": {
+    "source": "mulberry",
+    "file": "work_,_to.svg",
+    "quality": "weak",
+    "note": "Verb 'to work'; the word is for a workplace"
+  },
+  "outside": {
+    "source": "mulberry",
+    "file": "outside.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "inside": {
+    "source": "mulberry",
+    "file": "inside_room.svg",
+    "quality": "good",
+    "note": "Inside a room"
+  },
+  "eat": {
+    "source": "mulberry",
+    "file": "eat_,_to.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "drink": {
+    "source": "mulberry",
+    "file": "drink_,_to.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "breakfast": {
+    "source": "mulberry",
+    "file": "breakfast_1.svg",
+    "quality": "good",
+    "note": "Variants 1-3 exist"
+  },
+  "lunch": {
+    "source": "mulberry",
+    "file": "lunch_1.svg",
+    "quality": "good",
+    "note": "Variants 1-2 exist"
+  },
+  "dinner": {
+    "source": "mulberry",
+    "file": "dinner.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "snack": {
+    "source": "text",
+    "file": null,
+    "quality": "none",
+    "note": "No clearly matching Mulberry or OpenMoji symbol"
+  },
+  "water": {
+    "source": "mulberry",
+    "file": "water.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "milk": {
+    "source": "mulberry",
+    "file": "milk.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "juice": {
+    "source": "mulberry",
+    "file": "orange_juice.svg",
+    "quality": "weak",
+    "note": "Specific juice (orange); no generic juice symbol"
+  },
+  "tea": {
+    "source": "mulberry",
+    "file": "tea.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "cordial": {
+    "source": "text",
+    "file": null,
+    "quality": "none",
+    "note": "No clearly matching Mulberry or OpenMoji symbol"
+  },
+  "biscuit": {
+    "source": "mulberry",
+    "file": "biscuits.svg",
+    "quality": "good",
+    "note": "Plural symbol"
+  },
+  "cake": {
+    "source": "mulberry",
+    "file": "cake.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "sandwich": {
+    "source": "mulberry",
+    "file": "sandwich.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "toast": {
+    "source": "mulberry",
+    "file": "toast.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "fruit": {
+    "source": "mulberry",
+    "file": "fruit.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "apple": {
+    "source": "mulberry",
+    "file": "apple.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "banana": {
+    "source": "mulberry",
+    "file": "banana.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "orange": {
+    "source": "mulberry",
+    "file": "orange.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "yoghurt": {
+    "source": "mulberry",
+    "file": "yogurt.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "cheese": {
+    "source": "mulberry",
+    "file": "cheese.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "bread": {
+    "source": "mulberry",
+    "file": "bread.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "vegemite": {
+    "source": "mulberry",
+    "file": "marmite.svg",
+    "quality": "weak",
+    "note": "Marmite jar; similar spread but not Vegemite"
+  },
+  "cereal": {
+    "source": "mulberry",
+    "file": "cereal.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "spaghetti": {
+    "source": "mulberry",
+    "file": "spaghetti.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "rice": {
+    "source": "mulberry",
+    "file": "rice.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "chicken": {
+    "source": "mulberry",
+    "file": "chicken.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "sausage": {
+    "source": "mulberry",
+    "file": "sausages.svg",
+    "quality": "good",
+    "note": "Plural symbol"
+  },
+  "meat pie": {
+    "source": "mulberry",
+    "file": "pie_meat.svg",
+    "quality": "good",
+    "note": "Meat pie"
+  },
+  "sausage roll": {
+    "source": "mulberry",
+    "file": "sausage_roll.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "chips": {
+    "source": "mulberry",
+    "file": "chips.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "potato": {
+    "source": "mulberry",
+    "file": "potato.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "carrot": {
+    "source": "mulberry",
+    "file": "carrot.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "tomato": {
+    "source": "mulberry",
+    "file": "tomato.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "lolly": {
+    "source": "mulberry",
+    "file": "sweet.svg",
+    "quality": "good",
+    "note": "Sweet/candy ('lolly' in Australian English)"
+  },
+  "ice cream": {
+    "source": "mulberry",
+    "file": "ice_cream.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "ice-block": {
+    "source": "mulberry",
+    "file": "ice_lolly.svg",
+    "quality": "good",
+    "note": "Ice lolly (ice-block in Australian English)"
+  },
+  "hungry": {
+    "source": "mulberry",
+    "file": "hungry.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "thirsty": {
+    "source": "mulberry",
+    "file": "thirsty.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "happy": {
+    "source": "openmoji",
+    "file": "1F600.svg",
+    "quality": "exact",
+    "note": "Grinning face; replaces gendered Mulberry happy_lady/man"
+  },
+  "sad": {
+    "source": "openmoji",
+    "file": "1F622.svg",
+    "quality": "exact",
+    "note": "Crying face; replaces gendered Mulberry face"
+  },
+  "angry": {
+    "source": "openmoji",
+    "file": "1F620.svg",
+    "quality": "exact",
+    "note": "Angry face; replaces gendered Mulberry face"
+  },
+  "scared": {
+    "source": "openmoji",
+    "file": "1F628.svg",
+    "quality": "exact",
+    "note": "Fearful face"
+  },
+  "tired": {
+    "source": "openmoji",
+    "file": "1F62B.svg",
+    "quality": "exact",
+    "note": "Tired face"
+  },
+  "sick": {
+    "source": "openmoji",
+    "file": "1F912.svg",
+    "quality": "exact",
+    "note": "Face with thermometer"
+  },
+  "hurt": {
+    "source": "openmoji",
+    "file": "1F915.svg",
+    "quality": "exact",
+    "note": "Face with head-bandage"
+  },
+  "love": {
+    "source": "openmoji",
+    "file": "2764.svg",
+    "quality": "exact",
+    "note": "Red heart"
+  },
+  "excited": {
+    "source": "openmoji",
+    "file": "1F929.svg",
+    "quality": "exact",
+    "note": "Star-struck face"
+  },
+  "silly": {
+    "source": "openmoji",
+    "file": "1F92A.svg",
+    "quality": "good",
+    "note": "Zany face"
+  },
+  "bored": {
+    "source": "openmoji",
+    "file": "1F611.svg",
+    "quality": "good",
+    "note": "Expressionless face"
+  },
+  "calm": {
+    "source": "openmoji",
+    "file": "1F60C.svg",
+    "quality": "good",
+    "note": "Relieved face"
+  },
+  "worried": {
+    "source": "openmoji",
+    "file": "1F61F.svg",
+    "quality": "exact",
+    "note": "Worried face"
+  },
+  "proud": {
+    "source": "openmoji",
+    "file": "1F60A.svg",
+    "quality": "weak",
+    "note": "Smiling face; no clear 'proud' emoji"
+  },
+  "grumpy": {
+    "source": "openmoji",
+    "file": "1F612.svg",
+    "quality": "good",
+    "note": "Unamused face"
+  },
+  "surprised": {
+    "source": "openmoji",
+    "file": "1F62E.svg",
+    "quality": "exact",
+    "note": "Face with open mouth"
+  },
+  "hot": {
+    "source": "openmoji",
+    "file": "1F975.svg",
+    "quality": "exact",
+    "note": "Hot face"
+  },
+  "cold": {
+    "source": "openmoji",
+    "file": "1F976.svg",
+    "quality": "exact",
+    "note": "Cold face"
+  },
+  "yuck": {
+    "source": "openmoji",
+    "file": "1F92E.svg",
+    "quality": "good",
+    "note": "Face vomiting"
+  },
+  "yum": {
+    "source": "openmoji",
+    "file": "1F60B.svg",
+    "quality": "exact",
+    "note": "Face savoring food"
+  },
+  "hurts": {
+    "source": "openmoji",
+    "file": "1F915.svg",
+    "quality": "exact",
+    "note": "Face with head-bandage"
+  },
+  "wait": {
+    "source": "mulberry",
+    "file": "wait_,_to.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "funny": {
+    "source": "openmoji",
+    "file": "1F602.svg",
+    "quality": "good",
+    "note": "Face with tears of joy"
+  },
+  "read": {
+    "source": "mulberry",
+    "file": "read_,_to.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "book": {
+    "source": "openmoji",
+    "file": "1F4D6.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "toy": {
+    "source": "combined",
+    "file": "combined/toy.pdf",
+    "quality": "good",
+    "note": "Combined from OpenMoji teddy bear (1F9F8.svg) + Mulberry cat (cat.svg) + Mulberry ball (ball.svg); modified by combining, CC BY-SA 4.0"
+  },
+  "ball": {
+    "source": "mulberry",
+    "file": "ball.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "bike": {
+    "source": "openmoji",
+    "file": "1F6B2.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "swim": {
+    "source": "mulberry",
+    "file": "swim_,_to.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "run": {
+    "source": "mulberry",
+    "file": "run_,_to.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "walk": {
+    "source": "mulberry",
+    "file": "walk_,_to.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "jump": {
+    "source": "mulberry",
+    "file": "jump_,_to.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "dance": {
+    "source": "mulberry",
+    "file": "dance_,_to.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "sing": {
+    "source": "mulberry",
+    "file": "sing_,_to.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "music": {
+    "source": "mulberry",
+    "file": "music.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "TV": {
+    "source": "mulberry",
+    "file": "flatscreen_tv.svg",
+    "quality": "good",
+    "note": "Flatscreen TV"
+  },
+  "iPad": {
+    "source": "openmoji",
+    "file": "E1CC.svg",
+    "quality": "exact",
+    "note": "Tablet"
+  },
+  "game": {
+    "source": "openmoji",
+    "file": "1F3AE.svg",
+    "quality": "good",
+    "note": "Video game controller"
+  },
+  "draw": {
+    "source": "mulberry",
+    "file": "draw_,_to.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "colour": {
+    "source": "mulberry",
+    "file": "colour.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "paint": {
+    "source": "mulberry",
+    "file": "paint_,_to.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "cut": {
+    "source": "mulberry",
+    "file": "cut_with_scissors_,_to.svg",
+    "quality": "good",
+    "note": "Cutting with scissors"
+  },
+  "build": {
+    "source": "mulberry",
+    "file": "build_,_to.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "footy": {
+    "source": "openmoji",
+    "file": "1F3C9.svg",
+    "quality": "good",
+    "note": "Rugby football; closest to Australian rules"
+  },
+  "soccer": {
+    "source": "openmoji",
+    "file": "26BD.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "cricket": {
+    "source": "mulberry",
+    "file": "cricket.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "swing": {
+    "source": "mulberry",
+    "file": "swing.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "slide": {
+    "source": "mulberry",
+    "file": "slide.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "trampoline": {
+    "source": "mulberry",
+    "file": "trampoline.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "puzzle": {
+    "source": "openmoji",
+    "file": "1F9E9.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "blocks": {
+    "source": "openmoji",
+    "file": "1F9F1.svg",
+    "quality": "weak",
+    "note": "Brick; closest to building blocks"
+  },
+  "listen": {
+    "source": "openmoji",
+    "file": "1F442.svg",
+    "quality": "good",
+    "note": "Ear"
+  },
+  "watch": {
+    "source": "mulberry",
+    "file": "watch_,_to.svg",
+    "quality": "good",
+    "note": "Verb form (not the wristwatch)"
+  },
+  "sport": {
+    "source": "openmoji",
+    "file": "1F3C5.svg",
+    "quality": "weak",
+    "note": "Sports medal"
+  },
+  "class": {
+    "source": "mulberry",
+    "file": "class_room.svg",
+    "quality": "good",
+    "note": "Classroom symbol"
+  },
+  "bag": {
+    "source": "mulberry",
+    "file": "school_bag.svg",
+    "quality": "good",
+    "note": "School bag"
+  },
+  "pencil": {
+    "source": "mulberry",
+    "file": "pencil.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "crayon": {
+    "source": "mulberry",
+    "file": "crayon.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "scissors": {
+    "source": "mulberry",
+    "file": "scissors.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "paper": {
+    "source": "mulberry",
+    "file": "paper.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "computer": {
+    "source": "mulberry",
+    "file": "computer_1.svg",
+    "quality": "good",
+    "note": "Variants exist"
+  },
+  "desk": {
+    "source": "mulberry",
+    "file": "desk.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "chair": {
+    "source": "mulberry",
+    "file": "chair.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "mat": {
+    "source": "text",
+    "file": null,
+    "quality": "none",
+    "note": "No clearly matching Mulberry or OpenMoji symbol"
+  },
+  "maths": {
+    "source": "mulberry",
+    "file": "maths.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "art": {
+    "source": "mulberry",
+    "file": "art.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "recess": {
+    "source": "mulberry",
+    "file": "break_time_1.svg",
+    "quality": "good",
+    "note": "Break time"
+  },
+  "homework": {
+    "source": "text",
+    "file": null,
+    "quality": "none",
+    "note": "No clearly matching Mulberry or OpenMoji symbol"
+  },
+  "sticker": {
+    "source": "mulberry",
+    "file": "stickers.svg",
+    "quality": "good",
+    "note": "Plural symbol"
+  },
+  "line up": {
+    "source": "mulberry",
+    "file": "queue_,_to.svg",
+    "quality": "good",
+    "note": "Queue"
+  },
+  "pack away": {
+    "source": "mulberry",
+    "file": "tidy_up_,_to.svg",
+    "quality": "good",
+    "note": "Tidy up"
+  },
+  "classroom": {
+    "source": "mulberry",
+    "file": "class_room.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "principal": {
+    "source": "mulberry",
+    "file": "head_teacher_1a.svg",
+    "quality": "good",
+    "note": "Head teacher; person variants exist"
+  },
+  "hat": {
+    "source": "mulberry",
+    "file": "hat_-_mans.svg",
+    "quality": "weak",
+    "note": "Man's hat; no generic hat"
+  },
+  "lunchbox": {
+    "source": "mulberry",
+    "file": "lunch_box.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "drink bottle": {
+    "source": "text",
+    "file": null,
+    "quality": "none",
+    "note": "No clearly matching Mulberry or OpenMoji symbol"
+  },
+  "house": {
+    "source": "mulberry",
+    "file": "house.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "door": {
+    "source": "mulberry",
+    "file": "door.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "window": {
+    "source": "mulberry",
+    "file": "window.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "table": {
+    "source": "mulberry",
+    "file": "table.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "bed": {
+    "source": "openmoji",
+    "file": "1F6CF.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "sofa": {
+    "source": "mulberry",
+    "file": "settee_1.svg",
+    "quality": "good",
+    "note": "Settee"
+  },
+  "fridge": {
+    "source": "mulberry",
+    "file": "fridge.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "stove": {
+    "source": "mulberry",
+    "file": "cooker.svg",
+    "quality": "good",
+    "note": "Cooker"
+  },
+  "plate": {
+    "source": "mulberry",
+    "file": "plate.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "bowl": {
+    "source": "mulberry",
+    "file": "bowl.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "cup": {
+    "source": "mulberry",
+    "file": "cup_non_spill.svg",
+    "quality": "weak",
+    "note": "Non-spill cup; no plain cup symbol"
+  },
+  "spoon": {
+    "source": "mulberry",
+    "file": "spoon.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "fork": {
+    "source": "mulberry",
+    "file": "fork.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "knife": {
+    "source": "mulberry",
+    "file": "knife.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "bath": {
+    "source": "mulberry",
+    "file": "bath.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "shower": {
+    "source": "mulberry",
+    "file": "shower.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "toothbrush": {
+    "source": "mulberry",
+    "file": "toothbrush.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "soap": {
+    "source": "mulberry",
+    "file": "soap.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "towel": {
+    "source": "mulberry",
+    "file": "towel.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "clothes": {
+    "source": "mulberry",
+    "file": "clothes_generic.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "shirt": {
+    "source": "mulberry",
+    "file": "shirt.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "pants": {
+    "source": "mulberry",
+    "file": "pants.svg",
+    "quality": "weak",
+    "note": "Mulberry 'pants' shows underpants (briefs); may not suit trousers. Review."
+  },
+  "dress": {
+    "source": "mulberry",
+    "file": "dress.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "shoes": {
+    "source": "mulberry",
+    "file": "shoe_-_mans.svg",
+    "quality": "weak",
+    "note": "Single man's shoe; no plain pair"
+  },
+  "socks": {
+    "source": "mulberry",
+    "file": "socks.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "jumper": {
+    "source": "mulberry",
+    "file": "jumper.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "jacket": {
+    "source": "mulberry",
+    "file": "jacket.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "bin": {
+    "source": "mulberry",
+    "file": "bin_bag.svg",
+    "quality": "weak",
+    "note": "Bin bag"
+  },
+  "key": {
+    "source": "openmoji",
+    "file": "1F511.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "phone": {
+    "source": "mulberry",
+    "file": "phone_picture_video.svg",
+    "quality": "weak",
+    "note": "Phone with picture/video: shows a woman holding a phone. Review."
+  },
+  "body": {
+    "source": "mulberry",
+    "file": "body_outline.svg",
+    "quality": "good",
+    "note": "Body outline"
+  },
+  "head": {
+    "source": "mulberry",
+    "file": "head.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "hair": {
+    "source": "mulberry",
+    "file": "hair_bunches.svg",
+    "quality": "weak",
+    "note": "Bunches hairstyle"
+  },
+  "eye": {
+    "source": "mulberry",
+    "file": "eye.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "ear": {
+    "source": "mulberry",
+    "file": "ear.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "nose": {
+    "source": "openmoji",
+    "file": "1F443.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "mouth": {
+    "source": "mulberry",
+    "file": "mouth.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "tooth": {
+    "source": "mulberry",
+    "file": "tooth.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "tongue": {
+    "source": "mulberry",
+    "file": "tongue.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "neck": {
+    "source": "mulberry",
+    "file": "neck.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "arm": {
+    "source": "mulberry",
+    "file": "arm.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "hand": {
+    "source": "openmoji",
+    "file": "270B.svg",
+    "quality": "good",
+    "note": "Raised hand (OpenMoji); shows a hand, but also reads as 'stop'. Review."
+  },
+  "finger": {
+    "source": "mulberry",
+    "file": "finger.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "tummy": {
+    "source": "mulberry",
+    "file": "stomach.svg",
+    "quality": "good",
+    "note": "Body-part symbol; 'stomach_ache' is separate"
+  },
+  "back": {
+    "source": "mulberry",
+    "file": "back.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "leg": {
+    "source": "mulberry",
+    "file": "leg.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "foot": {
+    "source": "mulberry",
+    "file": "foot.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "toes": {
+    "source": "text",
+    "file": null,
+    "quality": "none",
+    "note": "No clearly matching Mulberry or OpenMoji symbol"
+  },
+  "medicine": {
+    "source": "mulberry",
+    "file": "medicine.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "plaster": {
+    "source": "openmoji",
+    "file": "E306.svg",
+    "quality": "good",
+    "note": "OpenMoji plaster"
+  },
+  "wash": {
+    "source": "mulberry",
+    "file": "wash_hands_,_to.svg",
+    "quality": "good",
+    "note": "Washing hands"
+  },
+  "sleep": {
+    "source": "mulberry",
+    "file": "sleep_female_,_to.svg",
+    "quality": "good",
+    "note": "Gendered; 'sleep_male_,_to' also exists"
+  },
+  "sit": {
+    "source": "mulberry",
+    "file": "sit_,_to.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "stand": {
+    "source": "mulberry",
+    "file": "stand_,_to.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "something else": {
+    "source": "text",
+    "file": null,
+    "quality": "none",
+    "note": "Text-only on 4x4 home board until a suitable licensed picture is found"
+  },
+  "I like": {
+    "source": "text",
+    "file": null,
+    "quality": "none",
+    "note": "Whole-phrase preference button; kept text-only to avoid reusing thumbs-up (yes)"
+  },
+  "I don't like": {
+    "source": "text",
+    "file": null,
+    "quality": "none",
+    "note": "Whole-phrase preference button; kept text-only to avoid reusing thumbs-down (no)"
+  },
+  "favourite": {
+    "source": "mulberry",
+    "file": "favourite.svg",
+    "quality": "exact",
+    "note": "Optional preference word"
+  },
+  "church-folder-church": {
+    "source": "mulberry",
+    "file": "church.svg",
+    "quality": "exact",
+    "note": "Building symbol (separate id from church in Places)"
+  },
+  "God": {
+    "source": "text",
+    "file": null,
+    "quality": "none",
+    "note": "No suitable open symbol found"
+  },
+  "Jesus": {
+    "source": "mulberry",
+    "file": "Jesus.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "pray": {
+    "source": "mulberry",
+    "file": "pray_,_to.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "prayer": {
+    "source": "mulberry",
+    "file": "prayer.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "prayer request": {
+    "source": "text",
+    "file": null,
+    "quality": "none",
+    "note": "No suitable open symbol found"
+  },
+  "bible": {
+    "source": "text",
+    "file": null,
+    "quality": "none",
+    "note": "No Mulberry bible; OpenMoji open book (1F4D6) is already used for book"
+  },
+  "bible reading": {
+    "source": "mulberry",
+    "file": "read_book_,_to.svg",
+    "quality": "good",
+    "note": "Person reading a book; check clarity for bible reading"
+  },
+  "communion": {
+    "source": "text",
+    "file": null,
+    "quality": "none",
+    "note": "No suitable open symbol found"
+  },
+  "worship": {
+    "source": "text",
+    "file": null,
+    "quality": "none",
+    "note": "No suitable open symbol found"
+  },
+  "singing": {
+    "source": "mulberry",
+    "file": "sing_,_to.svg",
+    "quality": "exact",
+    "note": "Separate id from sing in Activities"
+  },
+  "song": {
+    "source": "openmoji",
+    "file": "1F3B6.svg",
+    "quality": "good",
+    "note": "OpenMoji musical notes"
+  },
+  "hymn": {
+    "source": "text",
+    "file": null,
+    "quality": "none",
+    "note": "No suitable open symbol found"
+  },
+  "praise": {
+    "source": "text",
+    "file": null,
+    "quality": "none",
+    "note": "No suitable open symbol found"
+  },
+  "bless": {
+    "source": "mulberry",
+    "file": "bless_,_to.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "amen": {
+    "source": "text",
+    "file": null,
+    "quality": "none",
+    "note": "Social/liturgical word; text-only"
+  },
+  "cross": {
+    "source": "mulberry",
+    "file": "cross.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "candle": {
+    "source": "mulberry",
+    "file": "candle_2.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "minister": {
+    "source": "text",
+    "file": null,
+    "quality": "none",
+    "note": "No suitable open symbol found"
+  },
+  "Christmas": {
+    "source": "mulberry",
+    "file": "Christmas.svg",
+    "quality": "good",
+    "note": "Santa and Christmas tree; check whether a church-specific Christmas symbol is preferred later"
+  },
+  "Easter": {
+    "source": "text",
+    "file": null,
+    "quality": "none",
+    "note": "Mulberry Easter_egg.svg shows a decorated egg rather than the Christian festival, so not used"
+  },
+  "big": {
+    "source": "mulberry",
+    "file": "large.svg",
+    "quality": "good",
+    "note": "Mulberry large (arrow on largest of three squares, pairs with little)"
+  },
+  "little": {
+    "source": "mulberry",
+    "file": "little.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "small": {
+    "source": "mulberry",
+    "file": "little.svg",
+    "quality": "good",
+    "note": "Uses Mulberry little (same concept)"
+  },
+  "long": {
+    "source": "mulberry",
+    "file": "long.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "short": {
+    "source": "mulberry",
+    "file": "short.svg",
+    "quality": "exact",
+    "note": "Person height, pairs with tall"
+  },
+  "tall": {
+    "source": "mulberry",
+    "file": "tall.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "circle": {
+    "source": "mulberry",
+    "file": "circle.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "square": {
+    "source": "mulberry",
+    "file": "square.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "triangle": {
+    "source": "mulberry",
+    "file": "triangle_equilateral.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "rectangle": {
+    "source": "mulberry",
+    "file": "rectangle.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "star": {
+    "source": "mulberry",
+    "file": "star.svg",
+    "quality": "exact",
+    "note": ""
+  },
+  "heart": {
+    "source": "mulberry",
+    "file": "heart_shape.svg",
+    "quality": "exact",
+    "note": "Uses heart_shape.svg (not anatomical heart.svg)"
+  },
+  "describe-oval": {
+    "source": "mulberry",
+    "file": "oval.svg",
+    "quality": "exact",
+    "note": "Shape oval (separate id from sports oval in Places)"
+  },
+  "red": {
+    "source": "original",
+    "file": "original/red.pdf",
+    "quality": "exact",
+    "note": "Original plain red colour swatch created for SC Talk (CC BY-SA 4.0)"
+  },
+  "describe-orange": {
+    "source": "original",
+    "file": "original/describe-orange.pdf",
+    "quality": "exact",
+    "note": "Original plain orange colour swatch created for SC Talk (CC BY-SA 4.0)"
+  },
+  "yellow": {
+    "source": "original",
+    "file": "original/yellow.pdf",
+    "quality": "exact",
+    "note": "Original plain yellow colour swatch created for SC Talk (CC BY-SA 4.0)"
+  },
+  "green": {
+    "source": "original",
+    "file": "original/green.pdf",
+    "quality": "exact",
+    "note": "Original plain green colour swatch created for SC Talk (CC BY-SA 4.0)"
+  },
+  "blue": {
+    "source": "original",
+    "file": "original/blue.pdf",
+    "quality": "exact",
+    "note": "Original plain blue colour swatch created for SC Talk (CC BY-SA 4.0)"
+  },
+  "purple": {
+    "source": "original",
+    "file": "original/purple.pdf",
+    "quality": "exact",
+    "note": "Original plain purple colour swatch created for SC Talk (CC BY-SA 4.0)"
+  },
+  "pink": {
+    "source": "original",
+    "file": "original/pink.pdf",
+    "quality": "exact",
+    "note": "Original plain pink colour swatch created for SC Talk (CC BY-SA 4.0)"
+  },
+  "brown": {
+    "source": "original",
+    "file": "original/brown.pdf",
+    "quality": "exact",
+    "note": "Original plain brown colour swatch created for SC Talk (CC BY-SA 4.0)"
+  },
+  "black": {
+    "source": "original",
+    "file": "original/black.pdf",
+    "quality": "exact",
+    "note": "Original plain black colour swatch created for SC Talk (CC BY-SA 4.0)"
+  },
+  "white": {
+    "source": "original",
+    "file": "original/white.pdf",
+    "quality": "exact",
+    "note": "Original plain white colour swatch created for SC Talk (CC BY-SA 4.0)"
+  },
+  "grey": {
+    "source": "original",
+    "file": "original/grey.pdf",
+    "quality": "exact",
+    "note": "Original plain grey colour swatch created for SC Talk (CC BY-SA 4.0)"
+  },
+  "heavy": {
+    "source": "mulberry",
+    "file": "heavy.svg",
+    "quality": "exact",
+    "note": "Optional descriptor"
+  },
+  "light": {
+    "source": "mulberry",
+    "file": "light.svg",
+    "quality": "exact",
+    "note": "Optional descriptor (balance scale, pairs with heavy)"
+  },
+  "clean": {
+    "source": "text",
+    "file": null,
+    "quality": "none",
+    "note": "Optional descriptor; Mulberry only has task-specific symbols (clean_hands, clean_dishes)"
+  },
+  "dirty": {
+    "source": "mulberry",
+    "file": "dirty.svg",
+    "quality": "exact",
+    "note": "Optional descriptor"
+  },
+  "wet": {
+    "source": "mulberry",
+    "file": "wet.svg",
+    "quality": "exact",
+    "note": "Optional descriptor"
+  },
+  "dry": {
+    "source": "mulberry",
+    "file": "dry.svg",
+    "quality": "exact",
+    "note": "Optional descriptor"
+  },
+  "loud": {
+    "source": "mulberry",
+    "file": "loud.svg",
+    "quality": "exact",
+    "note": "Optional descriptor"
+  },
+  "quiet": {
+    "source": "mulberry",
+    "file": "quiet.svg",
+    "quality": "exact",
+    "note": "Optional descriptor"
+  },
+  "fast": {
+    "source": "mulberry",
+    "file": "fast_2.svg",
+    "quality": "exact",
+    "note": "Optional descriptor"
+  },
+  "slow": {
+    "source": "text",
+    "file": null,
+    "quality": "none",
+    "note": "Optional descriptor; no Mulberry symbol found"
+  },
+  "soft": {
+    "source": "mulberry",
+    "file": "soft.svg",
+    "quality": "exact",
+    "note": "Optional descriptor"
+  },
+  "hard": {
+    "source": "mulberry",
+    "file": "hard.svg",
+    "quality": "exact",
+    "note": "Optional descriptor"
+  },
+  "new": {
+    "source": "text",
+    "file": null,
+    "quality": "none",
+    "note": "Optional descriptor; Mulberry only has new_document"
+  },
+  "old": {
+    "source": "mulberry",
+    "file": "old_object.svg",
+    "quality": "good",
+    "note": "Optional descriptor (Mulberry old_object)"
+  }
 }

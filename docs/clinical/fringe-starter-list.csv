@@ -1,286 +1,349 @@
-word,folder,part_of_speech,fitzgerald_colour,mulberry_likely
-I,core,pronoun,yellow,no
-you,core,pronoun,yellow,no
-he,core,pronoun,yellow,no
-she,core,pronoun,yellow,no
-it,core,pronoun,yellow,no
-that,core,pronoun,yellow,no
-want,core,verb,green,yes
-go,core,verb,green,yes
-like,core,verb,green,no
-help,core,verb,green,yes
-get,core,verb,green,yes
-make,core,verb,green,yes
-stop,core,verb,green,no
-do,core,verb,green,no
-look,core,verb,green,yes
-finished,core,verb,green,unknown
-put,core,verb,green,yes
-turn,core,verb,green,yes
-open,core,verb,green,yes
-can,core,verb,green,no
-not,core,negation,red,no
-more,core,descriptor,blue,yes
-good,core,descriptor,blue,yes
-same,core,descriptor,blue,yes
-different,core,descriptor,blue,no
-some,core,descriptor,blue,yes
-all,core,descriptor,blue,unknown
-here,core,locative,grey,no
-in,core,preposition,grey,yes
-on,core,preposition,grey,yes
-up,core,preposition,grey,yes
-what,core,question,purple,yes
-where,core,question,purple,yes
-when,core,question,purple,yes
-who,core,question,purple,yes
-why,core,question,purple,yes
-me,core-growth,pronoun,yellow,unknown
-my,core-growth,pronoun,yellow,unknown
-we,core-growth,pronoun,yellow,unknown
-they,core-growth,pronoun,yellow,unknown
-come,core-growth,verb,green,yes
-see,core-growth,verb,green,unknown
-need,core-growth,verb,green,unknown
-play,core-growth,verb,green,yes
-is,core-growth,verb,green,unknown
-have,core-growth,verb,green,unknown
-yes,core-growth,social,pink,no
-no,core-growth,negation,red,no
-please,core-growth,social,pink,no
-thank you,core-growth,social,pink,no
-sorry,core-growth,social,pink,no
-hello,core-growth,social,pink,yes
-goodbye,core-growth,social,pink,no
-maybe,core-growth,social,pink,unknown
-and,core-growth,conjunction,grey,unknown
-because,core-growth,conjunction,grey,unknown
-to,core-growth,preposition,grey,unknown
-for,core-growth,preposition,grey,unknown
-with,core-growth,preposition,grey,unknown
-this,core-growth,determiner,grey,unknown
-now,core-growth,adverb,blue,yes
-then,core-growth,adverb,blue,unknown
-out,core-growth,preposition,grey,yes
-off,core-growth,preposition,grey,yes
-mum,people,noun,orange,yes
-dad,people,noun,orange,yes
-nanna,people,noun,orange,unknown
-pop,people,noun,orange,unknown
-grandma,people,noun,orange,unknown
-grandpa,people,noun,orange,unknown
-aunty,people,noun,orange,unknown
-uncle,people,noun,orange,unknown
-brother,people,noun,orange,yes
-sister,people,noun,orange,yes
-cousin,people,noun,orange,unknown
-baby,people,noun,orange,yes
-friend,people,noun,orange,no
-family,people,noun,orange,yes
-teacher,people,noun,orange,yes
-doctor,people,noun,orange,unknown
-nurse,people,noun,orange,unknown
-carer,people,noun,orange,unknown
-boy,people,noun,orange,unknown
-girl,people,noun,orange,unknown
-people,people,noun,orange,unknown
-pet,people,noun,orange,unknown
-dog,people,noun,orange,yes
-cat,people,noun,orange,yes
-home,places,noun,orange,yes
-school,places,noun,orange,yes
-kindy,places,noun,orange,unknown
-park,places,noun,orange,yes
-shops,places,noun,orange,yes
-playground,places,noun,orange,unknown
-beach,places,noun,orange,yes
-pool,places,noun,orange,unknown
-library,places,noun,orange,unknown
-church,places,noun,orange,yes
-hospital,places,noun,orange,unknown
-chemist,places,noun,orange,unknown
-toilet,places,noun,orange,yes
-bathroom,places,noun,orange,unknown
-kitchen,places,noun,orange,unknown
-bedroom,places,noun,orange,unknown
-backyard,places,noun,orange,unknown
-car,places,noun,orange,yes
-bus,places,noun,orange,yes
-train,places,noun,orange,yes
-tram,places,noun,orange,unknown
-oval,places,noun,orange,yes
-cafe,places,noun,orange,yes
-zoo,places,noun,orange,unknown
-farm,places,noun,orange,unknown
-work,places,noun,orange,yes
-outside,places,preposition,grey,yes
-inside,places,preposition,grey,unknown
-eat,food and drink,verb,green,yes
-drink,food and drink,verb,green,yes
-breakfast,food and drink,noun,orange,unknown
-lunch,food and drink,noun,orange,unknown
-dinner,food and drink,noun,orange,yes
-snack,food and drink,noun,orange,unknown
-water,food and drink,noun,orange,yes
-milk,food and drink,noun,orange,yes
-juice,food and drink,noun,orange,unknown
-tea,food and drink,noun,orange,yes
-cordial,food and drink,noun,orange,unknown
-biscuit,food and drink,noun,orange,unknown
-cake,food and drink,noun,orange,yes
-sandwich,food and drink,noun,orange,yes
-toast,food and drink,noun,orange,yes
-fruit,food and drink,noun,orange,yes
-apple,food and drink,noun,orange,yes
-banana,food and drink,noun,orange,yes
-orange,food and drink,noun,orange,yes
-yoghurt,food and drink,noun,orange,unknown
-cheese,food and drink,noun,orange,yes
-bread,food and drink,noun,orange,yes
-vegemite,food and drink,noun,orange,unknown
-cereal,food and drink,noun,orange,yes
-spaghetti,food and drink,noun,orange,yes
-rice,food and drink,noun,orange,yes
-chicken,food and drink,noun,orange,yes
-sausage,food and drink,noun,orange,unknown
-meat pie,food and drink,noun,orange,unknown
-sausage roll,food and drink,noun,orange,yes
-chips,food and drink,noun,orange,yes
-potato,food and drink,noun,orange,yes
-carrot,food and drink,noun,orange,yes
-tomato,food and drink,noun,orange,yes
-lolly,food and drink,noun,orange,unknown
-ice cream,food and drink,noun,orange,yes
-ice-block,food and drink,noun,orange,unknown
-hungry,food and drink,descriptor,blue,yes
-thirsty,food and drink,descriptor,blue,yes
-happy,feelings,descriptor,blue,yes
-sad,feelings,descriptor,blue,yes
-angry,feelings,descriptor,blue,yes
-scared,feelings,descriptor,blue,yes
-tired,feelings,descriptor,blue,unknown
-sick,feelings,descriptor,blue,unknown
-hurt,feelings,descriptor,blue,unknown
-love,feelings,verb,green,unknown
-excited,feelings,descriptor,blue,unknown
-silly,feelings,descriptor,blue,unknown
-bored,feelings,descriptor,blue,unknown
-calm,feelings,descriptor,blue,unknown
-worried,feelings,descriptor,blue,unknown
-proud,feelings,descriptor,blue,unknown
-grumpy,feelings,descriptor,blue,unknown
-surprised,feelings,descriptor,blue,unknown
-hot,feelings,descriptor,blue,yes
-cold,feelings,descriptor,blue,unknown
-yuck,feelings,social,pink,unknown
-yum,feelings,social,pink,unknown
-hurts,feelings,verb,green,no
-wait,feelings,verb,green,yes
-funny,feelings,descriptor,blue,unknown
-read,activities,verb,green,yes
-book,activities,noun,orange,unknown
-toy,activities,noun,orange,unknown
-ball,activities,noun,orange,yes
-bike,activities,noun,orange,unknown
-swim,activities,verb,green,yes
-run,activities,verb,green,yes
-walk,activities,verb,green,yes
-jump,activities,verb,green,yes
-dance,activities,verb,green,yes
-sing,activities,verb,green,yes
-music,activities,noun,orange,yes
-TV,activities,noun,orange,unknown
-iPad,activities,noun,orange,no
-game,activities,noun,orange,unknown
-draw,activities,verb,green,yes
-colour,activities,verb,green,yes
-paint,activities,verb,green,yes
-cut,activities,verb,green,yes
-build,activities,verb,green,yes
-footy,activities,noun,orange,unknown
-soccer,activities,noun,orange,unknown
-cricket,activities,noun,orange,yes
-swing,activities,noun,orange,yes
-slide,activities,noun,orange,yes
-trampoline,activities,noun,orange,yes
-puzzle,activities,noun,orange,unknown
-blocks,activities,noun,orange,unknown
-listen,activities,verb,green,unknown
-watch,activities,verb,green,yes
-sport,activities,noun,orange,unknown
-class,school,noun,orange,unknown
-bag,school,noun,orange,unknown
-pencil,school,noun,orange,yes
-crayon,school,noun,orange,yes
-scissors,school,noun,orange,yes
-paper,school,noun,orange,yes
-computer,school,noun,orange,unknown
-desk,school,noun,orange,yes
-chair,school,noun,orange,yes
-mat,school,noun,orange,unknown
-maths,school,noun,orange,yes
-art,school,noun,orange,yes
-recess,school,noun,orange,unknown
-homework,school,noun,orange,unknown
-sticker,school,noun,orange,unknown
-line up,school,verb,green,unknown
-pack away,school,verb,green,unknown
-classroom,school,noun,orange,unknown
-principal,school,noun,orange,unknown
-hat,school,noun,orange,unknown
-lunchbox,school,noun,orange,unknown
-drink bottle,school,noun,orange,unknown
-house,home,noun,orange,yes
-door,home,noun,orange,yes
-window,home,noun,orange,yes
-table,home,noun,orange,yes
-bed,home,noun,orange,unknown
-sofa,home,noun,orange,unknown
-fridge,home,noun,orange,yes
-stove,home,noun,orange,unknown
-plate,home,noun,orange,yes
-bowl,home,noun,orange,yes
-cup,home,noun,orange,unknown
-spoon,home,noun,orange,yes
-fork,home,noun,orange,yes
-knife,home,noun,orange,yes
-bath,home,noun,orange,yes
-shower,home,noun,orange,yes
-toothbrush,home,noun,orange,yes
-soap,home,noun,orange,yes
-towel,home,noun,orange,yes
-clothes,home,noun,orange,unknown
-shirt,home,noun,orange,yes
-pants,home,noun,orange,yes
-dress,home,noun,orange,yes
-shoes,home,noun,orange,unknown
-socks,home,noun,orange,yes
-jumper,home,noun,orange,yes
-jacket,home,noun,orange,yes
-bin,home,noun,orange,unknown
-key,home,noun,orange,unknown
-phone,home,noun,orange,unknown
-body,body and health,noun,orange,unknown
-head,body and health,noun,orange,yes
-hair,body and health,noun,orange,unknown
-eye,body and health,noun,orange,yes
-ear,body and health,noun,orange,yes
-nose,body and health,noun,orange,unknown
-mouth,body and health,noun,orange,yes
-tooth,body and health,noun,orange,yes
-tongue,body and health,noun,orange,yes
-neck,body and health,noun,orange,yes
-arm,body and health,noun,orange,yes
-hand,body and health,noun,orange,unknown
-finger,body and health,noun,orange,yes
-tummy,body and health,noun,orange,yes
-back,body and health,noun,orange,yes
-leg,body and health,noun,orange,yes
-foot,body and health,noun,orange,yes
-toes,body and health,noun,orange,unknown
-medicine,body and health,noun,orange,yes
-plaster,body and health,noun,orange,yes
-wash,body and health,verb,green,unknown
-sleep,body and health,verb,green,yes
-sit,body and health,verb,green,yes
-stand,body and health,verb,green,yes
+word,folder,part_of_speech,fitzgerald_colour,mulberry_likely,id,optional
+I,core,pronoun,yellow,no,,
+you,core,pronoun,yellow,no,,
+he,core,pronoun,yellow,no,,
+she,core,pronoun,yellow,no,,
+it,core,pronoun,yellow,no,,
+that,core,pronoun,yellow,no,,
+want,core,verb,green,yes,,
+go,core,verb,green,yes,,
+like,core,verb,green,no,,
+help,core,verb,green,yes,,
+get,core,verb,green,yes,,
+make,core,verb,green,yes,,
+stop,core,verb,green,no,,
+do,core,verb,green,no,,
+look,core,verb,green,yes,,
+finished,core,verb,green,unknown,,
+put,core,verb,green,yes,,
+turn,core,verb,green,yes,,
+open,core-growth,verb,green,yes,,
+can,core,verb,green,no,,
+not,core,negation,red,no,,
+more,core,descriptor,blue,yes,,
+good,core,descriptor,blue,yes,,
+same,core,descriptor,blue,yes,,
+different,core,descriptor,blue,no,,
+some,core,descriptor,blue,yes,,
+all,core,descriptor,blue,unknown,,
+here,core,locative,grey,no,,
+in,core,preposition,grey,yes,,
+on,core,preposition,grey,yes,,
+up,core,preposition,grey,yes,,
+what,core,question,purple,yes,,
+where,core,question,purple,yes,,
+when,core,question,purple,yes,,
+who,core,question,purple,yes,,
+why,core,question,purple,yes,,
+something else,core,descriptor,blue,no,,
+me,core-growth,pronoun,yellow,unknown,,
+my,core-growth,pronoun,yellow,unknown,,
+we,core-growth,pronoun,yellow,unknown,,
+they,core-growth,pronoun,yellow,unknown,,
+come,core-growth,verb,green,yes,,
+see,core-growth,verb,green,unknown,,
+need,core-growth,verb,green,unknown,,
+play,core-growth,verb,green,yes,,
+is,core-growth,verb,green,unknown,,
+have,core-growth,verb,green,unknown,,
+yes,core-growth,social,pink,no,,
+no,core-growth,negation,red,no,,
+please,core-growth,social,pink,no,,
+thank you,core-growth,social,pink,no,,
+sorry,core-growth,social,pink,no,,
+hello,core-growth,social,pink,yes,,
+goodbye,core-growth,social,pink,no,,
+maybe,core-growth,social,pink,unknown,,
+and,core-growth,conjunction,grey,unknown,,
+because,core-growth,conjunction,grey,unknown,,
+to,core-growth,preposition,grey,unknown,,
+for,core-growth,preposition,grey,unknown,,
+with,core-growth,preposition,grey,unknown,,
+this,core-growth,determiner,grey,unknown,,
+now,core-growth,adverb,blue,yes,,
+then,core-optional,adverb,blue,unknown,,true
+out,core-growth,preposition,grey,yes,,
+off,core-growth,preposition,grey,yes,,
+mum,people,noun,orange,yes,,
+dad,people,noun,orange,yes,,
+nanna,people,noun,orange,unknown,,
+pop,people,noun,orange,unknown,,
+grandma,people,noun,orange,unknown,,
+grandpa,people,noun,orange,unknown,,
+aunty,people,noun,orange,unknown,,
+uncle,people,noun,orange,unknown,,
+brother,people,noun,orange,yes,,
+sister,people,noun,orange,yes,,
+cousin,people,noun,orange,unknown,,
+baby,people,noun,orange,yes,,
+friend,people,noun,orange,no,,
+family,people,noun,orange,yes,,
+teacher,people,noun,orange,yes,,
+doctor,people,noun,orange,unknown,,
+nurse,people,noun,orange,unknown,,
+carer,people,noun,orange,unknown,,
+boy,people,noun,orange,unknown,,
+girl,people,noun,orange,unknown,,
+people,people,noun,orange,unknown,,
+pet,people,noun,orange,unknown,,
+dog,people,noun,orange,yes,,
+cat,people,noun,orange,yes,,
+home,places,noun,orange,yes,,
+school,places,noun,orange,yes,,
+kindy,places,noun,orange,unknown,,
+park,places,noun,orange,yes,,
+shops,places,noun,orange,yes,,
+playground,places,noun,orange,unknown,,
+beach,places,noun,orange,yes,,
+pool,places,noun,orange,unknown,,
+library,places,noun,orange,unknown,,
+church,places,noun,orange,yes,,
+hospital,places,noun,orange,unknown,,
+chemist,places,noun,orange,unknown,,
+toilet,places,noun,orange,yes,,
+bathroom,places,noun,orange,unknown,,
+kitchen,places,noun,orange,unknown,,
+bedroom,places,noun,orange,unknown,,
+backyard,places,noun,orange,unknown,,
+car,places,noun,orange,yes,,
+bus,places,noun,orange,yes,,
+train,places,noun,orange,yes,,
+tram,places,noun,orange,unknown,,
+oval,places,noun,orange,yes,,
+cafe,places,noun,orange,yes,,
+zoo,places,noun,orange,unknown,,
+farm,places,noun,orange,unknown,,
+work,places,noun,orange,yes,,
+outside,places,preposition,grey,yes,,
+inside,places,preposition,grey,unknown,,
+eat,food and drink,verb,green,yes,,
+drink,food and drink,verb,green,yes,,
+breakfast,food and drink,noun,orange,unknown,,
+lunch,food and drink,noun,orange,unknown,,
+dinner,food and drink,noun,orange,yes,,
+snack,food and drink,noun,orange,unknown,,
+water,food and drink,noun,orange,yes,,
+milk,food and drink,noun,orange,yes,,
+juice,food and drink,noun,orange,unknown,,
+tea,food and drink,noun,orange,yes,,
+cordial,food and drink,noun,orange,unknown,,
+biscuit,food and drink,noun,orange,unknown,,
+cake,food and drink,noun,orange,yes,,
+sandwich,food and drink,noun,orange,yes,,
+toast,food and drink,noun,orange,yes,,
+fruit,food and drink,noun,orange,yes,,
+apple,food and drink,noun,orange,yes,,
+banana,food and drink,noun,orange,yes,,
+orange,food and drink,noun,orange,yes,,
+yoghurt,food and drink,noun,orange,unknown,,
+cheese,food and drink,noun,orange,yes,,
+bread,food and drink,noun,orange,yes,,
+vegemite,food and drink,noun,orange,unknown,,
+cereal,food and drink,noun,orange,yes,,
+spaghetti,food and drink,noun,orange,yes,,
+rice,food and drink,noun,orange,yes,,
+chicken,food and drink,noun,orange,yes,,
+sausage,food and drink,noun,orange,unknown,,
+meat pie,food and drink,noun,orange,unknown,,
+sausage roll,food and drink,noun,orange,yes,,
+chips,food and drink,noun,orange,yes,,
+potato,food and drink,noun,orange,yes,,
+carrot,food and drink,noun,orange,yes,,
+tomato,food and drink,noun,orange,yes,,
+lolly,food and drink,noun,orange,unknown,,
+ice cream,food and drink,noun,orange,yes,,
+ice-block,food and drink,noun,orange,unknown,,
+hungry,food and drink,descriptor,blue,yes,,
+thirsty,food and drink,descriptor,blue,yes,,
+I like,feelings,phrase,blue,no,,
+I don't like,feelings,phrase,blue,no,,
+favourite,feelings,descriptor,blue,yes,,true
+happy,feelings,descriptor,blue,yes,,
+sad,feelings,descriptor,blue,yes,,
+angry,feelings,descriptor,blue,yes,,
+scared,feelings,descriptor,blue,yes,,
+tired,feelings,descriptor,blue,unknown,,
+sick,feelings,descriptor,blue,unknown,,
+hurt,feelings,descriptor,blue,unknown,,
+love,feelings,verb,green,unknown,,
+excited,feelings,descriptor,blue,unknown,,
+silly,feelings,descriptor,blue,unknown,,
+bored,feelings,descriptor,blue,unknown,,
+calm,feelings,descriptor,blue,unknown,,
+worried,feelings,descriptor,blue,unknown,,
+proud,feelings,descriptor,blue,unknown,,
+grumpy,feelings,descriptor,blue,unknown,,
+surprised,feelings,descriptor,blue,unknown,,
+hot,feelings,descriptor,blue,yes,,
+cold,feelings,descriptor,blue,unknown,,
+yuck,feelings,social,pink,unknown,,
+yum,feelings,social,pink,unknown,,
+hurts,feelings,verb,green,no,,
+wait,feelings,verb,green,yes,,
+funny,feelings,descriptor,blue,unknown,,
+read,activities,verb,green,yes,,
+book,activities,noun,orange,unknown,,
+toy,activities,noun,orange,unknown,,
+ball,activities,noun,orange,yes,,
+bike,activities,noun,orange,unknown,,
+swim,activities,verb,green,yes,,
+run,activities,verb,green,yes,,
+walk,activities,verb,green,yes,,
+jump,activities,verb,green,yes,,
+dance,activities,verb,green,yes,,
+sing,activities,verb,green,yes,,
+music,activities,noun,orange,yes,,
+TV,activities,noun,orange,unknown,,
+iPad,activities,noun,orange,no,,
+game,activities,noun,orange,unknown,,
+draw,activities,verb,green,yes,,
+colour,activities,verb,green,yes,,
+paint,activities,verb,green,yes,,
+cut,activities,verb,green,yes,,
+build,activities,verb,green,yes,,
+footy,activities,noun,orange,unknown,,
+soccer,activities,noun,orange,unknown,,
+cricket,activities,noun,orange,yes,,
+swing,activities,noun,orange,yes,,
+slide,activities,noun,orange,yes,,
+trampoline,activities,noun,orange,yes,,
+puzzle,activities,noun,orange,unknown,,
+blocks,activities,noun,orange,unknown,,
+listen,activities,verb,green,unknown,,
+watch,activities,verb,green,yes,,
+sport,activities,noun,orange,unknown,,
+class,school,noun,orange,unknown,,
+bag,school,noun,orange,unknown,,
+pencil,school,noun,orange,yes,,
+crayon,school,noun,orange,yes,,
+scissors,school,noun,orange,yes,,
+paper,school,noun,orange,yes,,
+computer,school,noun,orange,unknown,,
+desk,school,noun,orange,yes,,
+chair,school,noun,orange,yes,,
+mat,school,noun,orange,unknown,,
+maths,school,noun,orange,yes,,
+art,school,noun,orange,yes,,
+recess,school,noun,orange,unknown,,
+homework,school,noun,orange,unknown,,
+sticker,school,noun,orange,unknown,,
+line up,school,verb,green,unknown,,
+pack away,school,verb,green,unknown,,
+classroom,school,noun,orange,unknown,,
+principal,school,noun,orange,unknown,,
+hat,school,noun,orange,unknown,,
+lunchbox,school,noun,orange,unknown,,
+drink bottle,school,noun,orange,unknown,,
+house,home,noun,orange,yes,,
+door,home,noun,orange,yes,,
+window,home,noun,orange,yes,,
+table,home,noun,orange,yes,,
+bed,home,noun,orange,unknown,,
+sofa,home,noun,orange,unknown,,
+fridge,home,noun,orange,yes,,
+stove,home,noun,orange,unknown,,
+plate,home,noun,orange,yes,,
+bowl,home,noun,orange,yes,,
+cup,home,noun,orange,unknown,,
+spoon,home,noun,orange,yes,,
+fork,home,noun,orange,yes,,
+knife,home,noun,orange,yes,,
+bath,home,noun,orange,yes,,
+shower,home,noun,orange,yes,,
+toothbrush,home,noun,orange,yes,,
+soap,home,noun,orange,yes,,
+towel,home,noun,orange,yes,,
+clothes,home,noun,orange,unknown,,
+shirt,home,noun,orange,yes,,
+pants,home,noun,orange,yes,,
+dress,home,noun,orange,yes,,
+shoes,home,noun,orange,unknown,,
+socks,home,noun,orange,yes,,
+jumper,home,noun,orange,yes,,
+jacket,home,noun,orange,yes,,
+bin,home,noun,orange,unknown,,
+key,home,noun,orange,unknown,,
+phone,home,noun,orange,unknown,,
+body,body and health,noun,orange,unknown,,
+head,body and health,noun,orange,yes,,
+hair,body and health,noun,orange,unknown,,
+eye,body and health,noun,orange,yes,,
+ear,body and health,noun,orange,yes,,
+nose,body and health,noun,orange,unknown,,
+mouth,body and health,noun,orange,yes,,
+tooth,body and health,noun,orange,yes,,
+tongue,body and health,noun,orange,yes,,
+neck,body and health,noun,orange,yes,,
+arm,body and health,noun,orange,yes,,
+hand,body and health,noun,orange,unknown,,
+finger,body and health,noun,orange,yes,,
+tummy,body and health,noun,orange,yes,,
+back,body and health,noun,orange,yes,,
+leg,body and health,noun,orange,yes,,
+foot,body and health,noun,orange,yes,,
+toes,body and health,noun,orange,unknown,,
+medicine,body and health,noun,orange,yes,,
+plaster,body and health,noun,orange,yes,,
+wash,body and health,verb,green,unknown,,
+sleep,body and health,verb,green,yes,,
+sit,body and health,verb,green,yes,,
+stand,body and health,verb,green,yes,,
+church,church,noun,orange,yes,church-folder-church,
+God,church,noun,orange,no,,
+Jesus,church,noun,orange,yes,,
+pray,church,verb,green,yes,,
+prayer,church,noun,orange,yes,,
+prayer request,church,noun,orange,no,,
+bible,church,noun,orange,no,,
+bible reading,church,noun,orange,yes,,
+communion,church,noun,orange,no,,
+worship,church,verb,green,no,,
+singing,church,verb,green,yes,,
+song,church,noun,orange,no,,
+hymn,church,noun,orange,no,,
+praise,church,verb,green,no,,
+bless,church,verb,green,yes,,
+amen,church,social,pink,no,,
+cross,church,noun,orange,yes,,
+candle,church,noun,orange,yes,,
+minister,church,noun,orange,no,,
+Christmas,church,noun,orange,yes,,
+Easter,church,noun,orange,no,,
+big,describe,descriptor,blue,yes,,
+little,describe,descriptor,blue,yes,,
+small,describe,descriptor,blue,yes,,
+long,describe,descriptor,blue,yes,,
+short,describe,descriptor,blue,yes,,
+tall,describe,descriptor,blue,yes,,
+circle,describe,descriptor,blue,yes,,
+square,describe,descriptor,blue,yes,,
+triangle,describe,descriptor,blue,yes,,
+rectangle,describe,descriptor,blue,yes,,
+star,describe,descriptor,blue,yes,,
+heart,describe,descriptor,blue,yes,,
+oval,describe,descriptor,blue,yes,describe-oval,
+red,describe,descriptor,blue,no,,
+orange,describe,descriptor,blue,no,describe-orange,
+yellow,describe,descriptor,blue,no,,
+green,describe,descriptor,blue,no,,
+blue,describe,descriptor,blue,no,,
+purple,describe,descriptor,blue,no,,
+pink,describe,descriptor,blue,no,,
+brown,describe,descriptor,blue,no,,
+black,describe,descriptor,blue,no,,
+white,describe,descriptor,blue,no,,
+grey,describe,descriptor,blue,no,,
+heavy,describe,descriptor,blue,yes,,true
+light,describe,descriptor,blue,yes,,true
+clean,describe,descriptor,blue,no,,true
+dirty,describe,descriptor,blue,yes,,true
+wet,describe,descriptor,blue,yes,,true
+dry,describe,descriptor,blue,yes,,true
+loud,describe,descriptor,blue,yes,,true
+quiet,describe,descriptor,blue,yes,,true
+fast,describe,descriptor,blue,yes,,true
+slow,describe,descriptor,blue,no,,true
+soft,describe,descriptor,blue,yes,,true
+hard,describe,descriptor,blue,yes,,true
+new,describe,descriptor,blue,no,,true
+old,describe,descriptor,blue,yes,,true

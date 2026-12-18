@@ -329,12 +329,12 @@
       "folder": "home"
     },
     {
-      "id": "what",
-      "label": "what",
-      "spoken": "what",
-      "symbol": "mulberry/what",
-      "source": "mulberry",
-      "colour": "purple",
+      "id": "something-else",
+      "label": "something else",
+      "spoken": "something else",
+      "symbol": null,
+      "source": "text",
+      "colour": "blue",
       "row": 3,
       "column": 3,
       "visibleFrom": "4x4",
@@ -545,12 +545,12 @@
       "folder": "home"
     },
     {
-      "id": "open",
-      "label": "open",
-      "spoken": "open",
-      "symbol": "mulberry/open",
+      "id": "what",
+      "label": "what",
+      "spoken": "what",
+      "symbol": "mulberry/what",
       "source": "mulberry",
-      "colour": "green",
+      "colour": "purple",
       "row": 5,
       "column": 5,
       "visibleFrom": "6x6",
@@ -737,12 +737,12 @@
       "folder": "home"
     },
     {
-      "id": "then",
-      "label": "then",
-      "spoken": "then",
-      "symbol": null,
-      "source": "text",
-      "colour": "blue",
+      "id": "open",
+      "label": "open",
+      "spoken": "open",
+      "symbol": "mulberry/open",
+      "source": "mulberry",
+      "colour": "green",
       "row": 7,
       "column": 5,
       "visibleFrom": "8x8",
@@ -771,6 +771,17 @@
       "column": 7,
       "visibleFrom": "8x8",
       "folder": "home"
+    }
+  ],
+  "optionalWords": [
+    {
+      "id": "then",
+      "label": "then",
+      "spoken": "then",
+      "symbol": null,
+      "source": "text",
+      "colour": "blue",
+      "optional": true
     }
   ]
 }

@@ -17,7 +17,24 @@
       "licence": "CC BY-SA 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "credit": "All emojis designed by OpenMoji – the open-source emoji and icon project. License: CC BY-SA 4.0",
-      "attributionUrl": "https://openmoji.org/faq/"
+      "attributionUrl": "https://openmoji.org/faq/",
+      "note": "Most OpenMoji graphics are used unchanged (SVG converted to PDF, appearance preserved). Selected OpenMoji graphics are combined with other symbols in combined/ images, which are marked as modified and released under CC BY-SA 4.0."
+    },
+    "combined": {
+      "name": "SC Talk Combined Symbols",
+      "version": "1.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "credit": "Combined group images created for SC Talk by combining Mulberry Symbols 3.6.1 (by Steve Lee, CC BY-SA 4.0) and/or OpenMoji 17.0.0 (All emojis designed by OpenMoji – the open-source emoji and icon project, CC BY-SA 4.0). Modified by combining multiple symbols into one image; released under CC BY-SA 4.0."
+    },
+    "original": {
+      "name": "SC Talk Original Symbols",
+      "version": "1.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "credit": "Original colour swatch graphics created for SC Talk by Southern Cross Community Church. Released under CC BY-SA 4.0."
     }
   },
   "qualityLevels": {

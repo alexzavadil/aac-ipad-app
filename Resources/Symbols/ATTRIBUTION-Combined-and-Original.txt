@@ -1,0 +1,15 @@
+SC Talk Combined and Original Symbols — License: CC BY-SA 4.0
+Licence: https://creativecommons.org/licenses/by-sa/4.0/
+
+Combined group images (Resources/Assets.xcassets/combined/):
+Modified by combining 2–3 symbols from Mulberry Symbols 3.6.1 (© Steve Lee, https://mulberrysymbols.org, CC BY-SA 4.0) and/or OpenMoji 17.0.0 (All emojis designed by OpenMoji – the open-source emoji and icon project, https://openmoji.org, CC BY-SA 4.0) and/or SC Talk original colour swatches into a single vector PDF:
+- combined/toy: OpenMoji teddy bear (1F9F8) + Mulberry cat + Mulberry ball
+- combined/folder-places: Mulberry home + school + shops
+- combined/folder-food-and-drink: Mulberry apple + sandwich + water
+- combined/folder-feelings: OpenMoji happy (1F642) + sad (1F641) + angry (1F620)
+- combined/folder-activities: Mulberry ball + draw + swim
+- combined/folder-body-and-health: Mulberry body + medicine
+- combined/folder-describe: Mulberry large + Mulberry star + SC Talk original red swatch
+
+Original colour swatches (Resources/Assets.xcassets/original/):
+Created for SC Talk by Southern Cross Community Church (11 plain colour swatches: red, describe-orange, yellow, green, blue, purple, pink, brown, black, white, grey). Released under CC BY-SA 4.0.

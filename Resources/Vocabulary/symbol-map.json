@@ -19,7 +19,24 @@
       "licence": "CC BY-SA 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "credit": "All emojis designed by OpenMoji – the open-source emoji and icon project. License: CC BY-SA 4.0",
-      "attributionUrl": "https://openmoji.org/faq/"
+      "attributionUrl": "https://openmoji.org/faq/",
+      "note": "Most OpenMoji graphics are used unchanged (SVG converted to PDF, appearance preserved). Selected OpenMoji graphics are combined with other symbols in combined/ images, which are marked as modified and released under CC BY-SA 4.0."
+    },
+    "combined": {
+      "name": "SC Talk Combined Symbols",
+      "version": "1.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "credit": "Combined group images created for SC Talk by combining Mulberry Symbols 3.6.1 (by Steve Lee, CC BY-SA 4.0) and/or OpenMoji 17.0.0 (All emojis designed by OpenMoji – the open-source emoji and icon project, CC BY-SA 4.0). Modified by combining multiple symbols into one image; released under CC BY-SA 4.0."
+    },
+    "original": {
+      "name": "SC Talk Original Symbols",
+      "version": "1.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "credit": "Original colour swatch graphics created for SC Talk by Southern Cross Community Church. Released under CC BY-SA 4.0."
     }
   },
   "qualityLevels": {
@@ -27,6 +44,68 @@
     "good": "Right concept in a different form (gendered, verb form, singular/plural)",
     "weak": "Approximation that may need review",
     "none": "No suitable symbol in Mulberry or OpenMoji (or deliberately not used); styled text-only button"
+  },
+  "folders": {
+    "people": {
+      "label": "People",
+      "source": "mulberry",
+      "asset": "mulberry/family",
+      "note": "Single Mulberry family symbol (family.svg)"
+    },
+    "places": {
+      "label": "Places",
+      "source": "combined",
+      "asset": "combined/folder-places",
+      "note": "Combined from Mulberry home (home.svg) + school (school.svg) + shops (shops.svg); modified by combining, CC BY-SA 4.0"
+    },
+    "food-and-drink": {
+      "label": "Food and drink",
+      "source": "combined",
+      "asset": "combined/folder-food-and-drink",
+      "note": "Combined from Mulberry apple (apple.svg) + sandwich (sandwich.svg) + water (water.svg); modified by combining, CC BY-SA 4.0"
+    },
+    "feelings": {
+      "label": "Feelings",
+      "source": "combined",
+      "asset": "combined/folder-feelings",
+      "note": "Combined from OpenMoji happy (1F642.svg) + sad (1F641.svg) + angry (1F620.svg); modified by combining, CC BY-SA 4.0"
+    },
+    "activities": {
+      "label": "Activities",
+      "source": "combined",
+      "asset": "combined/folder-activities",
+      "note": "Combined from Mulberry ball (ball.svg) + draw (draw_,_to.svg) + swim (swim_,_to.svg); modified by combining, CC BY-SA 4.0"
+    },
+    "school": {
+      "label": "School",
+      "source": "mulberry",
+      "asset": "mulberry/school",
+      "note": "Single Mulberry school symbol (school.svg)"
+    },
+    "home": {
+      "label": "Home",
+      "source": "mulberry",
+      "asset": "mulberry/house",
+      "note": "Single Mulberry house symbol (house.svg)"
+    },
+    "body-and-health": {
+      "label": "Body and health",
+      "source": "combined",
+      "asset": "combined/folder-body-and-health",
+      "note": "Combined from Mulberry body (body.svg) + medicine (medicine.svg); modified by combining, CC BY-SA 4.0"
+    },
+    "church": {
+      "label": "Church",
+      "source": "mulberry",
+      "asset": "mulberry/church",
+      "note": "Single Mulberry church symbol (church.svg)"
+    },
+    "describe": {
+      "label": "Describe",
+      "source": "combined",
+      "asset": "combined/folder-describe",
+      "note": "Combined from Mulberry large (large.svg) + Mulberry star (star.svg) + original red swatch (original/red.pdf); modified by combining, CC BY-SA 4.0"
+    }
   },
   "mappings": {
     "i": {
@@ -353,6 +432,15 @@
       "quality": "exact",
       "note": ""
     },
+    "something-else": {
+      "label": "something else",
+      "folder": "core",
+      "source": "text",
+      "file": null,
+      "asset": null,
+      "quality": "none",
+      "note": "Text-only on 4x4 home board until a suitable licensed picture is found"
+    },
     "me": {
       "label": "me",
       "folder": "core",
@@ -580,7 +668,7 @@
     },
     "then": {
       "label": "then",
-      "folder": "core",
+      "folder": "core-optional",
       "source": "text",
       "file": null,
       "asset": null,
@@ -1424,6 +1512,33 @@
       "quality": "exact",
       "note": ""
     },
+    "i-like": {
+      "label": "I like",
+      "folder": "feelings",
+      "source": "text",
+      "file": null,
+      "asset": null,
+      "quality": "none",
+      "note": "Whole-phrase preference button; kept text-only to avoid reusing thumbs-up (yes)"
+    },
+    "i-don-t-like": {
+      "label": "I don't like",
+      "folder": "feelings",
+      "source": "text",
+      "file": null,
+      "asset": null,
+      "quality": "none",
+      "note": "Whole-phrase preference button; kept text-only to avoid reusing thumbs-down (no)"
+    },
+    "favourite": {
+      "label": "favourite",
+      "folder": "feelings",
+      "source": "mulberry",
+      "file": "favourite.svg",
+      "asset": "mulberry/favourite",
+      "quality": "exact",
+      "note": "Optional preference word"
+    },
     "happy": {
       "label": "happy",
       "folder": "feelings",
@@ -1652,11 +1767,11 @@
     "toy": {
       "label": "toy",
       "folder": "activities",
-      "source": "openmoji",
-      "file": "1F9F8.svg",
-      "asset": "openmoji/toy",
+      "source": "combined",
+      "file": "combined/toy.pdf",
+      "asset": "combined/toy",
       "quality": "good",
-      "note": "Teddy bear as a generic toy"
+      "note": "Combined from OpenMoji teddy bear (1F9F8.svg) + Mulberry cat (cat.svg) + Mulberry ball (ball.svg); modified by combining, CC BY-SA 4.0"
     },
     "ball": {
       "label": "ball",
@@ -2593,6 +2708,537 @@
       "asset": "mulberry/stand",
       "quality": "exact",
       "note": ""
+    },
+    "church-folder-church": {
+      "label": "church",
+      "folder": "church",
+      "source": "mulberry",
+      "file": "church.svg",
+      "asset": "mulberry/church-folder-church",
+      "quality": "exact",
+      "note": "Building symbol (separate id from church in Places)"
+    },
+    "god": {
+      "label": "God",
+      "folder": "church",
+      "source": "text",
+      "file": null,
+      "asset": null,
+      "quality": "none",
+      "note": "No suitable open symbol found"
+    },
+    "jesus": {
+      "label": "Jesus",
+      "folder": "church",
+      "source": "mulberry",
+      "file": "Jesus.svg",
+      "asset": "mulberry/jesus",
+      "quality": "exact",
+      "note": ""
+    },
+    "pray": {
+      "label": "pray",
+      "folder": "church",
+      "source": "mulberry",
+      "file": "pray_,_to.svg",
+      "asset": "mulberry/pray",
+      "quality": "exact",
+      "note": ""
+    },
+    "prayer": {
+      "label": "prayer",
+      "folder": "church",
+      "source": "mulberry",
+      "file": "prayer.svg",
+      "asset": "mulberry/prayer",
+      "quality": "exact",
+      "note": ""
+    },
+    "prayer-request": {
+      "label": "prayer request",
+      "folder": "church",
+      "source": "text",
+      "file": null,
+      "asset": null,
+      "quality": "none",
+      "note": "No suitable open symbol found"
+    },
+    "bible": {
+      "label": "bible",
+      "folder": "church",
+      "source": "text",
+      "file": null,
+      "asset": null,
+      "quality": "none",
+      "note": "No Mulberry bible; OpenMoji open book (1F4D6) is already used for book"
+    },
+    "bible-reading": {
+      "label": "bible reading",
+      "folder": "church",
+      "source": "mulberry",
+      "file": "read_book_,_to.svg",
+      "asset": "mulberry/bible-reading",
+      "quality": "good",
+      "note": "Person reading a book; check clarity for bible reading"
+    },
+    "communion": {
+      "label": "communion",
+      "folder": "church",
+      "source": "text",
+      "file": null,
+      "asset": null,
+      "quality": "none",
+      "note": "No suitable open symbol found"
+    },
+    "worship": {
+      "label": "worship",
+      "folder": "church",
+      "source": "text",
+      "file": null,
+      "asset": null,
+      "quality": "none",
+      "note": "No suitable open symbol found"
+    },
+    "singing": {
+      "label": "singing",
+      "folder": "church",
+      "source": "mulberry",
+      "file": "sing_,_to.svg",
+      "asset": "mulberry/singing",
+      "quality": "exact",
+      "note": "Separate id from sing in Activities"
+    },
+    "song": {
+      "label": "song",
+      "folder": "church",
+      "source": "openmoji",
+      "file": "1F3B6.svg",
+      "asset": "openmoji/song",
+      "quality": "good",
+      "note": "OpenMoji musical notes"
+    },
+    "hymn": {
+      "label": "hymn",
+      "folder": "church",
+      "source": "text",
+      "file": null,
+      "asset": null,
+      "quality": "none",
+      "note": "No suitable open symbol found"
+    },
+    "praise": {
+      "label": "praise",
+      "folder": "church",
+      "source": "text",
+      "file": null,
+      "asset": null,
+      "quality": "none",
+      "note": "No suitable open symbol found"
+    },
+    "bless": {
+      "label": "bless",
+      "folder": "church",
+      "source": "mulberry",
+      "file": "bless_,_to.svg",
+      "asset": "mulberry/bless",
+      "quality": "exact",
+      "note": ""
+    },
+    "amen": {
+      "label": "amen",
+      "folder": "church",
+      "source": "text",
+      "file": null,
+      "asset": null,
+      "quality": "none",
+      "note": "Social/liturgical word; text-only"
+    },
+    "cross": {
+      "label": "cross",
+      "folder": "church",
+      "source": "mulberry",
+      "file": "cross.svg",
+      "asset": "mulberry/cross",
+      "quality": "exact",
+      "note": ""
+    },
+    "candle": {
+      "label": "candle",
+      "folder": "church",
+      "source": "mulberry",
+      "file": "candle_2.svg",
+      "asset": "mulberry/candle",
+      "quality": "exact",
+      "note": ""
+    },
+    "minister": {
+      "label": "minister",
+      "folder": "church",
+      "source": "text",
+      "file": null,
+      "asset": null,
+      "quality": "none",
+      "note": "No suitable open symbol found"
+    },
+    "christmas": {
+      "label": "Christmas",
+      "folder": "church",
+      "source": "mulberry",
+      "file": "Christmas.svg",
+      "asset": "mulberry/christmas",
+      "quality": "good",
+      "note": "Santa and Christmas tree; check whether a church-specific Christmas symbol is preferred later"
+    },
+    "easter": {
+      "label": "Easter",
+      "folder": "church",
+      "source": "text",
+      "file": null,
+      "asset": null,
+      "quality": "none",
+      "note": "Mulberry Easter_egg.svg shows a decorated egg rather than the Christian festival, so not used"
+    },
+    "big": {
+      "label": "big",
+      "folder": "describe",
+      "source": "mulberry",
+      "file": "large.svg",
+      "asset": "mulberry/big",
+      "quality": "good",
+      "note": "Mulberry large (arrow on largest of three squares, pairs with little)"
+    },
+    "little": {
+      "label": "little",
+      "folder": "describe",
+      "source": "mulberry",
+      "file": "little.svg",
+      "asset": "mulberry/little",
+      "quality": "exact",
+      "note": ""
+    },
+    "small": {
+      "label": "small",
+      "folder": "describe",
+      "source": "mulberry",
+      "file": "little.svg",
+      "asset": "mulberry/small",
+      "quality": "good",
+      "note": "Uses Mulberry little (same concept)"
+    },
+    "long": {
+      "label": "long",
+      "folder": "describe",
+      "source": "mulberry",
+      "file": "long.svg",
+      "asset": "mulberry/long",
+      "quality": "exact",
+      "note": ""
+    },
+    "short": {
+      "label": "short",
+      "folder": "describe",
+      "source": "mulberry",
+      "file": "short.svg",
+      "asset": "mulberry/short",
+      "quality": "exact",
+      "note": "Person height, pairs with tall"
+    },
+    "tall": {
+      "label": "tall",
+      "folder": "describe",
+      "source": "mulberry",
+      "file": "tall.svg",
+      "asset": "mulberry/tall",
+      "quality": "exact",
+      "note": ""
+    },
+    "circle": {
+      "label": "circle",
+      "folder": "describe",
+      "source": "mulberry",
+      "file": "circle.svg",
+      "asset": "mulberry/circle",
+      "quality": "exact",
+      "note": ""
+    },
+    "square": {
+      "label": "square",
+      "folder": "describe",
+      "source": "mulberry",
+      "file": "square.svg",
+      "asset": "mulberry/square",
+      "quality": "exact",
+      "note": ""
+    },
+    "triangle": {
+      "label": "triangle",
+      "folder": "describe",
+      "source": "mulberry",
+      "file": "triangle_equilateral.svg",
+      "asset": "mulberry/triangle",
+      "quality": "exact",
+      "note": ""
+    },
+    "rectangle": {
+      "label": "rectangle",
+      "folder": "describe",
+      "source": "mulberry",
+      "file": "rectangle.svg",
+      "asset": "mulberry/rectangle",
+      "quality": "exact",
+      "note": ""
+    },
+    "star": {
+      "label": "star",
+      "folder": "describe",
+      "source": "mulberry",
+      "file": "star.svg",
+      "asset": "mulberry/star",
+      "quality": "exact",
+      "note": ""
+    },
+    "heart": {
+      "label": "heart",
+      "folder": "describe",
+      "source": "mulberry",
+      "file": "heart_shape.svg",
+      "asset": "mulberry/heart",
+      "quality": "exact",
+      "note": "Uses heart_shape.svg (not anatomical heart.svg)"
+    },
+    "describe-oval": {
+      "label": "oval",
+      "folder": "describe",
+      "source": "mulberry",
+      "file": "oval.svg",
+      "asset": "mulberry/describe-oval",
+      "quality": "exact",
+      "note": "Shape oval (separate id from sports oval in Places)"
+    },
+    "red": {
+      "label": "red",
+      "folder": "describe",
+      "source": "original",
+      "file": "original/red.pdf",
+      "asset": "original/red",
+      "quality": "exact",
+      "note": "Original plain red colour swatch created for SC Talk (CC BY-SA 4.0)"
+    },
+    "describe-orange": {
+      "label": "orange",
+      "folder": "describe",
+      "source": "original",
+      "file": "original/describe-orange.pdf",
+      "asset": "original/describe-orange",
+      "quality": "exact",
+      "note": "Original plain orange colour swatch created for SC Talk (CC BY-SA 4.0)"
+    },
+    "yellow": {
+      "label": "yellow",
+      "folder": "describe",
+      "source": "original",
+      "file": "original/yellow.pdf",
+      "asset": "original/yellow",
+      "quality": "exact",
+      "note": "Original plain yellow colour swatch created for SC Talk (CC BY-SA 4.0)"
+    },
+    "green": {
+      "label": "green",
+      "folder": "describe",
+      "source": "original",
+      "file": "original/green.pdf",
+      "asset": "original/green",
+      "quality": "exact",
+      "note": "Original plain green colour swatch created for SC Talk (CC BY-SA 4.0)"
+    },
+    "blue": {
+      "label": "blue",
+      "folder": "describe",
+      "source": "original",
+      "file": "original/blue.pdf",
+      "asset": "original/blue",
+      "quality": "exact",
+      "note": "Original plain blue colour swatch created for SC Talk (CC BY-SA 4.0)"
+    },
+    "purple": {
+      "label": "purple",
+      "folder": "describe",
+      "source": "original",
+      "file": "original/purple.pdf",
+      "asset": "original/purple",
+      "quality": "exact",
+      "note": "Original plain purple colour swatch created for SC Talk (CC BY-SA 4.0)"
+    },
+    "pink": {
+      "label": "pink",
+      "folder": "describe",
+      "source": "original",
+      "file": "original/pink.pdf",
+      "asset": "original/pink",
+      "quality": "exact",
+      "note": "Original plain pink colour swatch created for SC Talk (CC BY-SA 4.0)"
+    },
+    "brown": {
+      "label": "brown",
+      "folder": "describe",
+      "source": "original",
+      "file": "original/brown.pdf",
+      "asset": "original/brown",
+      "quality": "exact",
+      "note": "Original plain brown colour swatch created for SC Talk (CC BY-SA 4.0)"
+    },
+    "black": {
+      "label": "black",
+      "folder": "describe",
+      "source": "original",
+      "file": "original/black.pdf",
+      "asset": "original/black",
+      "quality": "exact",
+      "note": "Original plain black colour swatch created for SC Talk (CC BY-SA 4.0)"
+    },
+    "white": {
+      "label": "white",
+      "folder": "describe",
+      "source": "original",
+      "file": "original/white.pdf",
+      "asset": "original/white",
+      "quality": "exact",
+      "note": "Original plain white colour swatch created for SC Talk (CC BY-SA 4.0)"
+    },
+    "grey": {
+      "label": "grey",
+      "folder": "describe",
+      "source": "original",
+      "file": "original/grey.pdf",
+      "asset": "original/grey",
+      "quality": "exact",
+      "note": "Original plain grey colour swatch created for SC Talk (CC BY-SA 4.0)"
+    },
+    "heavy": {
+      "label": "heavy",
+      "folder": "describe",
+      "source": "mulberry",
+      "file": "heavy.svg",
+      "asset": "mulberry/heavy",
+      "quality": "exact",
+      "note": "Optional descriptor"
+    },
+    "light": {
+      "label": "light",
+      "folder": "describe",
+      "source": "mulberry",
+      "file": "light.svg",
+      "asset": "mulberry/light",
+      "quality": "exact",
+      "note": "Optional descriptor (balance scale, pairs with heavy)"
+    },
+    "clean": {
+      "label": "clean",
+      "folder": "describe",
+      "source": "text",
+      "file": null,
+      "asset": null,
+      "quality": "none",
+      "note": "Optional descriptor; Mulberry only has task-specific symbols (clean_hands, clean_dishes)"
+    },
+    "dirty": {
+      "label": "dirty",
+      "folder": "describe",
+      "source": "mulberry",
+      "file": "dirty.svg",
+      "asset": "mulberry/dirty",
+      "quality": "exact",
+      "note": "Optional descriptor"
+    },
+    "wet": {
+      "label": "wet",
+      "folder": "describe",
+      "source": "mulberry",
+      "file": "wet.svg",
+      "asset": "mulberry/wet",
+      "quality": "exact",
+      "note": "Optional descriptor"
+    },
+    "dry": {
+      "label": "dry",
+      "folder": "describe",
+      "source": "mulberry",
+      "file": "dry.svg",
+      "asset": "mulberry/dry",
+      "quality": "exact",
+      "note": "Optional descriptor"
+    },
+    "loud": {
+      "label": "loud",
+      "folder": "describe",
+      "source": "mulberry",
+      "file": "loud.svg",
+      "asset": "mulberry/loud",
+      "quality": "exact",
+      "note": "Optional descriptor"
+    },
+    "quiet": {
+      "label": "quiet",
+      "folder": "describe",
+      "source": "mulberry",
+      "file": "quiet.svg",
+      "asset": "mulberry/quiet",
+      "quality": "exact",
+      "note": "Optional descriptor"
+    },
+    "fast": {
+      "label": "fast",
+      "folder": "describe",
+      "source": "mulberry",
+      "file": "fast_2.svg",
+      "asset": "mulberry/fast",
+      "quality": "exact",
+      "note": "Optional descriptor"
+    },
+    "slow": {
+      "label": "slow",
+      "folder": "describe",
+      "source": "text",
+      "file": null,
+      "asset": null,
+      "quality": "none",
+      "note": "Optional descriptor; no Mulberry symbol found"
+    },
+    "soft": {
+      "label": "soft",
+      "folder": "describe",
+      "source": "mulberry",
+      "file": "soft.svg",
+      "asset": "mulberry/soft",
+      "quality": "exact",
+      "note": "Optional descriptor"
+    },
+    "hard": {
+      "label": "hard",
+      "folder": "describe",
+      "source": "mulberry",
+      "file": "hard.svg",
+      "asset": "mulberry/hard",
+      "quality": "exact",
+      "note": "Optional descriptor"
+    },
+    "new": {
+      "label": "new",
+      "folder": "describe",
+      "source": "text",
+      "file": null,
+      "asset": null,
+      "quality": "none",
+      "note": "Optional descriptor; Mulberry only has new_document"
+    },
+    "old": {
+      "label": "old",
+      "folder": "describe",
+      "source": "mulberry",
+      "file": "old_object.svg",
+      "asset": "mulberry/old",
+      "quality": "good",
+      "note": "Optional descriptor (Mulberry old_object)"
     }
   }
 }

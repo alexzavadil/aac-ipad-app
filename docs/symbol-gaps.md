@@ -6,27 +6,32 @@ For the Clinical Advisor to review.
 **Sets used**
 - Mulberry Symbols 3.6.1 ([https://mulberrysymbols.org](https://mulberrysymbols.org)), CC BY-SA 4.0. Licence in `Resources/Symbols/LICENSE-Mulberry.txt`.
 - OpenMoji 17.0.0 ([https://openmoji.org](https://openmoji.org)), CC BY-SA 4.0, only for fringe words and the 28 extra 8x8 words, **never for the 36-word home board**. Official attribution (from [https://openmoji.org/faq/](https://openmoji.org/faq/)): “All emojis designed by OpenMoji – the open-source emoji and icon project. License: CC BY-SA 4.0.” Licence in `Resources/Symbols/LICENSE-OpenMoji.txt`.
+- Combined images (`combined/`): derived from Mulberry Symbols 3.6.1 and/or OpenMoji 17.0.0, modified by combining 2–3 symbols into one group image, released under CC BY-SA 4.0.
+- Original symbols (`original/`): plain colour swatches created for SC Talk by Southern Cross Community Church, released under CC BY-SA 4.0.
 
-The per-word mapping is `Resources/Vocabulary/symbol-map.json`. Symbols are vector PDFs in `Resources/Assets.xcassets/mulberry/` and `.../openmoji/`, built by `scripts/build_symbol_assets.py`. Words with source **text** use a large bold label on their Fitzgerald colour in a fixed position with a VoiceOver word; that is deliberate and clinically accepted for core words, not missing art.
+The per-word mapping is `Resources/Vocabulary/symbol-map.json`. Symbols are vector PDFs in `Resources/Assets.xcassets/{mulberry,openmoji,combined,original}/`, built by `scripts/build_symbol_assets.py`. Words with source **text** use a large bold label on their Fitzgerald colour in a fixed position with a VoiceOver word.
 
 ## Coverage
 
 Quality: **exact** = same word or concept; **good** = right concept in a different form; **weak** = approximation, please review.
 
-| Set | Words | Mulberry | OpenMoji | Text only | Exact | Good | Weak | Has a symbol |
-|---|---|---|---|---|---|---|---|---|
-| Home board (core 36) | 36 | 21 | 0 | 15 | 17 | 4 | 0 | 21 |
-| 8x8 extras (28) | 28 | 6 | 4 | 18 | 10 | 0 | 0 | 10 |
-| Fringe: People | 24 | 17 | 3 | 4 | 12 | 8 | 0 | 20 |
-| Fringe: Places | 28 | 14 | 2 | 12 | 11 | 4 | 1 | 16 |
-| Fringe: Food and drink | 39 | 37 | 0 | 2 | 28 | 7 | 2 | 37 |
-| Fringe: Feelings | 23 | 1 | 22 | 0 | 16 | 6 | 1 | 23 |
-| Fringe: Activities | 31 | 20 | 11 | 0 | 22 | 7 | 2 | 31 |
-| Fringe: School | 22 | 19 | 0 | 3 | 10 | 8 | 1 | 19 |
-| Fringe: Home | 30 | 28 | 2 | 0 | 23 | 2 | 5 | 30 |
-| Fringe: Body and health | 24 | 20 | 3 | 1 | 16 | 6 | 1 | 23 |
-| Fringe total | 221 | 156 | 43 | 22 | 138 | 48 | 13 | 199 |
-| All 285 | 285 | 183 | 47 | 55 | 165 | 52 | 13 | 230 |
+| Set | Words | Mulberry | OpenMoji | Combined | Original | Text only | Exact | Good | Weak | Has a symbol |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Home board (core 36) | 36 | 20 | 0 | 0 | 0 | 16 | 17 | 3 | 0 | 20 |
+| 8x8 extras (28) | 28 | 7 | 4 | 0 | 0 | 17 | 10 | 1 | 0 | 11 |
+| Optional core words | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| Fringe: People | 24 | 17 | 3 | 0 | 0 | 4 | 12 | 8 | 0 | 20 |
+| Fringe: Places | 28 | 14 | 2 | 0 | 0 | 12 | 11 | 4 | 1 | 16 |
+| Fringe: Food and drink | 39 | 37 | 0 | 0 | 0 | 2 | 28 | 7 | 2 | 37 |
+| Fringe: Feelings | 26 | 2 | 22 | 0 | 0 | 2 | 17 | 6 | 1 | 24 |
+| Fringe: Activities | 31 | 20 | 10 | 1 | 0 | 0 | 22 | 7 | 2 | 31 |
+| Fringe: School | 22 | 19 | 0 | 0 | 0 | 3 | 10 | 8 | 1 | 19 |
+| Fringe: Home | 30 | 28 | 2 | 0 | 0 | 0 | 23 | 2 | 5 | 30 |
+| Fringe: Body and health | 24 | 20 | 3 | 0 | 0 | 1 | 16 | 6 | 1 | 23 |
+| Fringe: Church | 21 | 10 | 1 | 0 | 0 | 10 | 8 | 3 | 0 | 11 |
+| Fringe: Describe | 38 | 24 | 0 | 0 | 11 | 3 | 32 | 3 | 0 | 35 |
+| Fringe total | 283 | 191 | 43 | 1 | 11 | 37 | 179 | 54 | 13 | 246 |
+| All 348 | 348 | 218 | 47 | 1 | 11 | 71 | 206 | 58 | 13 | 277 |
 
 ## Core 36 audit (home board, no OpenMoji)
 
@@ -55,7 +60,7 @@ Mulberry is used only for a good or exact match. A plain word in a fixed place w
 | 4,1 | that | yellow | text | none | No demonstrative symbol. |
 | 4,2 | help | green | mulberry `help_,_to.svg` | exact |  |
 | 4,3 | finished | green | text | none | Mulberry 'finish' (arrow into a doorway) is not a clear 'finished'; OpenMoji not used on the home board. |
-| 4,4 | what | purple | mulberry `what.svg` | exact |  |
+| 4,4 | something else | blue | text | none | Text-only on 4x4 home board until a suitable licensed picture is found |
 | 4,5 | in | grey | mulberry `in.svg` | exact |  |
 | 4,6 | why | purple | mulberry `why.svg` | exact |  |
 | 5,1 | he | yellow | text | none | No pronoun symbol. A man glyph would mean a man, not the pronoun. |
@@ -69,11 +74,11 @@ Mulberry is used only for a good or exact match. A plain word in a fixed place w
 | 6,3 | turn | green | mulberry `turn_,_to.svg` | good | Shows turning around |
 | 6,4 | all | blue | text | none | Mulberry 'every' is only a weak match for 'all', so not used on the home board. |
 | 6,5 | up | grey | mulberry `up.svg` | exact |  |
-| 6,6 | open | green | mulberry `open_,_to.svg` | good | Shows opening a jar; other open symbols exist |
+| 6,6 | what | purple | mulberry `what.svg` | exact |  |
 
-Mulberry (21): want, good, who, go, more, same, where, look, when, help, what, in, why, get, put, some, on, make, turn, up, open.
+Mulberry (20): want, good, who, go, more, same, where, look, when, help, in, why, get, put, some, on, make, turn, up, what.
 
-Styled text (15): I, stop, not, you, do, it, like, here, different, that, finished, he, can, she, all.
+Styled text (16): I, stop, not, you, do, it, like, here, different, that, finished, something else, he, can, she, all.
 
 ## 8x8 extras (28 words)
 
@@ -104,11 +109,26 @@ Styled text (15): I, stop, not, you, do, it, like, here, different, that, finish
 | play | mulberry `play_,_to.svg` | exact |  |
 | have | text | none | No unambiguous symbol in Mulberry or OpenMoji |
 | off | mulberry `off.svg` | exact |  |
-| then | text | none | No unambiguous symbol in Mulberry or OpenMoji |
+| open | mulberry `open_,_to.svg` | good | Shows opening a jar; other open symbols exist |
 | maybe | text | none | No unambiguous symbol in Mulberry or OpenMoji |
 | we | text | none | No unambiguous symbol in Mulberry or OpenMoji |
 
-## Fringe: weak matches and words left as text
+## Folder button symbols
+
+| Folder | Source | Asset | Note |
+|---|---|---|---|
+| People | mulberry | `mulberry/family` | Single Mulberry family symbol (family.svg) |
+| Places | combined | `combined/folder-places` | Combined from Mulberry home (home.svg) + school (school.svg) + shops (shops.svg); modified by combining, CC BY-SA 4.0 |
+| Food and drink | combined | `combined/folder-food-and-drink` | Combined from Mulberry apple (apple.svg) + sandwich (sandwich.svg) + water (water.svg); modified by combining, CC BY-SA 4.0 |
+| Feelings | combined | `combined/folder-feelings` | Combined from OpenMoji happy (1F642.svg) + sad (1F641.svg) + angry (1F620.svg); modified by combining, CC BY-SA 4.0 |
+| Activities | combined | `combined/folder-activities` | Combined from Mulberry ball (ball.svg) + draw (draw_,_to.svg) + swim (swim_,_to.svg); modified by combining, CC BY-SA 4.0 |
+| School | mulberry | `mulberry/school` | Single Mulberry school symbol (school.svg) |
+| Home | mulberry | `mulberry/house` | Single Mulberry house symbol (house.svg) |
+| Body and health | combined | `combined/folder-body-and-health` | Combined from Mulberry body (body.svg) + medicine (medicine.svg); modified by combining, CC BY-SA 4.0 |
+| Church | mulberry | `mulberry/church` | Single Mulberry church symbol (church.svg) |
+| Describe | combined | `combined/folder-describe` | Combined from Mulberry large (large.svg) + Mulberry star (star.svg) + original red swatch (original/red.pdf); modified by combining, CC BY-SA 4.0 |
+
+## Fringe: weak matches, combined/original art, and words left as text
 
 | Word | Folder | Source | Quality | Note |
 |---|---|---|---|---|
@@ -151,7 +171,10 @@ Styled text (15): I, stop, not, you, do, it, like, here, different, that, finish
 | meat pie | Food and drink | mulberry | good | Meat pie |
 | lolly | Food and drink | mulberry | good | Sweet/candy ('lolly' in Australian English) |
 | ice-block | Food and drink | mulberry | good | Ice lolly (ice-block in Australian English) |
+| I like | Feelings | text | none | Whole-phrase preference button; kept text-only to avoid reusing thumbs-up (yes) |
+| I don't like | Feelings | text | none | Whole-phrase preference button; kept text-only to avoid reusing thumbs-down (no) |
 | proud | Feelings | openmoji | weak | Smiling face; no clear 'proud' emoji |
+| toy | Activities | combined | good | Combined from OpenMoji teddy bear (1F9F8.svg) + Mulberry cat (cat.svg) + Mulberry ball (ball.svg); modified by combining, CC BY-SA 4.0 |
 | TV | Activities | mulberry | good | Flatscreen TV |
 | cut | Activities | mulberry | good | Cutting with scissors |
 | blocks | Activities | openmoji | weak | Brick; closest to building blocks |
@@ -182,12 +205,42 @@ Styled text (15): I, stop, not, you, do, it, like, here, different, that, finish
 | toes | Body and health | text | none | No clearly matching Mulberry or OpenMoji symbol |
 | wash | Body and health | mulberry | good | Washing hands |
 | sleep | Body and health | mulberry | good | Gendered; 'sleep_male_,_to' also exists |
+| God | Church | text | none | No suitable open symbol found |
+| prayer request | Church | text | none | No suitable open symbol found |
+| bible | Church | text | none | No Mulberry bible; OpenMoji open book (1F4D6) is already used for book |
+| bible reading | Church | mulberry | good | Person reading a book; check clarity for bible reading |
+| communion | Church | text | none | No suitable open symbol found |
+| worship | Church | text | none | No suitable open symbol found |
+| hymn | Church | text | none | No suitable open symbol found |
+| praise | Church | text | none | No suitable open symbol found |
+| amen | Church | text | none | Social/liturgical word; text-only |
+| minister | Church | text | none | No suitable open symbol found |
+| Christmas | Church | mulberry | good | Santa and Christmas tree; check whether a church-specific Christmas symbol is preferred later |
+| Easter | Church | text | none | Mulberry Easter_egg.svg shows a decorated egg rather than the Christian festival, so not used |
+| big | Describe | mulberry | good | Mulberry large (arrow on largest of three squares, pairs with little) |
+| small | Describe | mulberry | good | Uses Mulberry little (same concept) |
+| red | Describe | original | exact | Original plain red colour swatch created for SC Talk (CC BY-SA 4.0) |
+| orange | Describe | original | exact | Original plain orange colour swatch created for SC Talk (CC BY-SA 4.0) |
+| yellow | Describe | original | exact | Original plain yellow colour swatch created for SC Talk (CC BY-SA 4.0) |
+| green | Describe | original | exact | Original plain green colour swatch created for SC Talk (CC BY-SA 4.0) |
+| blue | Describe | original | exact | Original plain blue colour swatch created for SC Talk (CC BY-SA 4.0) |
+| purple | Describe | original | exact | Original plain purple colour swatch created for SC Talk (CC BY-SA 4.0) |
+| pink | Describe | original | exact | Original plain pink colour swatch created for SC Talk (CC BY-SA 4.0) |
+| brown | Describe | original | exact | Original plain brown colour swatch created for SC Talk (CC BY-SA 4.0) |
+| black | Describe | original | exact | Original plain black colour swatch created for SC Talk (CC BY-SA 4.0) |
+| white | Describe | original | exact | Original plain white colour swatch created for SC Talk (CC BY-SA 4.0) |
+| grey | Describe | original | exact | Original plain grey colour swatch created for SC Talk (CC BY-SA 4.0) |
+| clean | Describe | text | none | Optional descriptor; Mulberry only has task-specific symbols (clean_hands, clean_dishes) |
+| slow | Describe | text | none | Optional descriptor; no Mulberry symbol found |
+| new | Describe | text | none | Optional descriptor; Mulberry only has new_document |
+| old | Describe | mulberry | good | Optional descriptor (Mulberry old_object) |
 
 Words with a picture that were not listed above are exact matches.
 
 ## Notes for the Clinical Advisor
 
-- Feelings use one consistent OpenMoji face set because Mulberry's feeling faces are gendered (`_lady` / `_man`).
+- Feelings use one consistent OpenMoji face set because Mulberry's feeling faces are gendered (`_lady` / `_man`). Preference phrases “I like” and “I don't like” sit at the top of Feelings in blue, followed by optional “favourite”.
 - Australian words mapped to the nearest Mulberry symbol: lolly (sweet), ice-block (ice lolly), nanna/grandma (grandmother), pop/grandpa (grandfather), recess (break time), sofa (settee), stove (cooker).
-- Text-only fringe words are v1.x candidates for custom symbols; the 8x8 function words (and, because, to, for, with, this, they, we, then, is, have, need, see, me, my, please, thank you, maybe) have no suitable open symbol.
-- The brief lists “church” under Places; the separate Church folder from the earlier placeholder list has been removed.
+- Church is a default 21-word fringe folder; “church” also stays in Places with a separate id (`church` vs `church-folder-church`), and “singing” has its own id separate from “sing” in Activities. “please” and “thank you” stay text-only and do not reuse folded/praying hands. “Easter” stays text-only (Mulberry `Easter_egg` is an egg, not the festival).
+- Describe is a 38-word blue fringe folder (Size, Shape, Colour swatches, plus 14 optional descriptors at the end). Colour words use original CC BY-SA 4.0 vector swatches.
+- Combined group images (toy button and 6 folder buttons) are modified from Mulberry 3.6.1 and/or OpenMoji 17.0.0 and released under CC BY-SA 4.0.
