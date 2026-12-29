@@ -8,6 +8,9 @@ options:
     iOS: "17.0"
   createIntermediateGroups: true
   developmentLanguage: en
+  fileTypes:
+    xcprivacy:
+      buildPhase: resources
 
 settings:
   base:
@@ -39,6 +42,9 @@ targets:
     info:
       path: App/Info.plist
       properties:
+        # XcodeGen otherwise writes fixed versions, ignoring MARKETING_VERSION and CURRENT_PROJECT_VERSION.
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         CFBundleDisplayName: $(APP_DISPLAY_NAME)
         CFBundleName: $(APP_DISPLAY_NAME)
         UILaunchScreen: {}
