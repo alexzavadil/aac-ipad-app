@@ -7,27 +7,49 @@ iPad simulator with **no code signing and no secrets**. Public repos get free ma
 It also checks the app icon, the privacy manifest, and the metadata and privacy manifest
 in the built app.
 
-The project uses automatic code signing, but the team is supplied only by the TestFlight
-workflow. No team changes are needed for the unsigned CI, which still passes
+The project uses automatic code signing. The TestFlight upload supplies the team when
+exporting for distribution. The unsigned CI still passes
 `CODE_SIGNING_ALLOWED=NO`, `CODE_SIGNING_REQUIRED=NO` and an empty `CODE_SIGN_IDENTITY`.
 
-## Disabled: `docs/ci/testflight.yml.disabled`
-Uploads a signed build to TestFlight for internal testing only. It is intentionally not
-under `.github/workflows/`. Keep it disabled until Alex approves enabling it.
+## Manual upload: `.github/workflows/testflight.yml`
+Uploads a signed build to TestFlight for internal testing only. It becomes available for
+manual runs after this workflow is merged into `main`.
 
-- Manual trigger only. The job runs only on `main`, in the protected `testflight` GitHub environment.
+- Manual trigger only (`workflow_dispatch`). The job runs only on `main`, in the `testflight` GitHub environment.
+- The environment exists and restricts deployments to the `main` branch. It has **no required reviewers**; the repository maintainer is responsible for starting each run. The upload secrets still need to be added to this environment.
 - The build number (`CURRENT_PROJECT_VERSION`, written to `CFBundleVersion`) is **100 + the workflow run number**: 101, 102, and so on. The marketing version stays at `MARKETING_VERSION` in `project.yml` (currently `0.1.0`). Xcode is told not to change either number during export.
 - A re-run keeps the same GitHub run number, so re-runs fail before using the key. To retry, start a new manual run.
-- Do not delete or move the enabled workflow between uploads: a new workflow starts its run numbers again. If that happens, raise `BUILD_OFFSET` above every build already uploaded. Do the same if manual uploads have used higher numbers.
+- Do not delete or move the workflow between uploads: a new workflow starts its run numbers again. If that happens, raise `BUILD_OFFSET` above every build already uploaded. Do the same if manual uploads have used higher numbers.
 - The API key is written outside the checkout, in a directory with mode 700 and a file with mode 600. The final step removes it even after a failure or cancellation. The workflow uploads no artifacts.
 - Builds are marked internal testing only. Apple does not allow such a build to be sent to external testers or released on the App Store; that needs a new upload with `testFlightInternalTestingOnly` set to false.
 
+### Signing
+The team has no registered devices, and a normally signed archive needs an Apple Development
+profile, which requires a registered device. The workflow therefore creates an **unsigned
+archive**, then `xcodebuild -exportArchive` signs it with cloud-managed distribution signing.
+This also avoids creating a development certificate for every ephemeral runner.
+
+SC Talk has no custom entitlements, extensions, or App Groups. Its distribution signature
+needs only the standard application identifier, team identifier, Keychain, and distribution
+entitlements. The app stores its optional PIN in the default Keychain group, which is the
+application identifier. The workflow first exports a signed IPA locally and checks its
+signature, provisioning profile, entitlements, and metadata. Only if those checks pass does
+it export and upload again with the same settings.
+
+Apple's standard flow creates a development-signed archive, so registering a device remains
+the fallback if this export fails. If custom entitlements such as push notifications or App
+Groups are added later, revisit this approach, because an unsigned archive does not retain
+those entitlements for export.
+
+- https://developer.apple.com/forums/thread/765740
+- https://developer.apple.com/forums/thread/686345
+- https://developer.apple.com/documentation/technotes/tn3125-inside-code-signing-provisioning-profiles
+
 ## TestFlight setup, in order
 
-Reported on 30 December 2026: Southern Cross Community Church, Organisation, Team ID
-`YAVVG58S3R`; Account Holder Alexander Zavadil; annual fee waived for free apps with no
-in-app purchases; renews 30 December 2027. App: **SC Talk**, bundle ID `org.sc.aac`.
-Alex has no Mac, so all builds run on GitHub-hosted macOS runners.
+Publisher: Southern Cross Community Church, Team ID `YAVVG58S3R`. The annual fee is waived
+for free apps with no in-app purchases. App: **SC Talk**, bundle ID `org.sc.aac`.
+All builds run on GitHub-hosted macOS runners.
 
 **Do not sign the Paid Applications Agreement** (called **Paid Apps** in App Store Connect).
 The fee waiver requires that it has not been signed. Keep the app free, with no in-app
@@ -36,91 +58,66 @@ purchases.
 Never commit keys, certificates or provisioning profiles (`.gitignore` blocks the usual
 extensions), and never paste them into issues, chats or logs.
 
-### 1. Review and allow the preparation branch — Alex
-Review the local preparation changes and decide separately when to push, open a pull request, and merge.
-Pushing changes to GitHub workflow files requires a GitHub credential permitted to change
-workflows.
+### Completed
+- The Account Holder set up the organisation membership.
+- The App ID `org.sc.aac` is registered, and the App Store Connect app record for **SC Talk** exists. The app remains free.
+- The GitHub environment `testflight` exists, with deployments restricted to `main` and no required reviewers.
+- The workflow is in `.github/workflows/testflight.yml` and is manual only.
 
-### 2. Merge the preparation changes and check unsigned CI — bot team
-Only after Alex's approval and explicit instruction: push the branch, open a pull request,
-and merge it when instructed. Confirm that the unsigned CI passes on `main` and that
-`docs/ci/testflight.yml.disabled` is still disabled.
+### 1. Merge the workflow and check unsigned CI — maintainer approval, then bot team
+Merge the pull request only after the repository maintainer approves. Manual runs require
+the workflow to be on the default branch. Confirm that the unsigned CI passes on `main`.
 
-### 3. Sign in and check agreements — Alex only
-Sign in to the Apple Developer website and App Store Connect as the Account Holder,
-completing two-factor authentication, and select Southern Cross Community Church.
-Accept only the required Apple Developer Program License Agreement or its updates if one is
+### 2. Create the API key — Account Holder only
+Sign in to App Store Connect as the Account Holder and complete two-factor authentication.
+Accept only required updates to the Apple Developer Program License Agreement if one is
 pending. **Do not sign the Paid Applications Agreement.**
 
-### 4. Register the bundle ID — Alex
-In **Certificates, Identifiers & Profiles**, click **Identifiers**, then the add button (+).
-Select **App IDs**, choose **Explicit App ID**, enter `org.sc.aac`, and click **Register**.
-Skip this if `org.sc.aac` is already registered.
-
-### 5. Create the app record — Alex
-In App Store Connect, open **Apps**, click the add button (+), then **New App**.
-Select the iOS platform, enter the name **SC Talk**, choose a primary language (English),
-select bundle ID `org.sc.aac`, enter a unique SKU such as `sc-talk`, and click **Create**.
-If Apple asks for a developer name, use one that complies with Apple's requirements.
-Keep the app free. Apple requires the Account Holder to have signed the latest agreement
-in the **Business** section before an app can be added. If Apple presents the Paid
-Applications Agreement, stop and do not sign it.
-
-### 6. Create the API key — Alex only
 1. In App Store Connect, **Users and Access** → **Integrations**. If API access has not been requested, click **Request Access**, agree to the API terms, and click **Submit**.
 2. Open **Team Keys**, click **Generate API Key** (or the add button), name the key, and under **Access** select **Admin**.
 3. Download the `.p8` key immediately; it can be downloaded only once. Note the Key ID and the Issuer ID.
-4. Keep the key private. After step 7, store it securely or delete the local copy.
+4. Keep the key private. After step 3, store it securely or delete the local copy.
 
-### 7. Create the protected GitHub environment and secrets — Alex
-In the public GitHub repository, open **Settings** → **Environments** → **New environment**,
-and create `testflight`. **Create and protect it before enabling the workflow**, because
-referencing a missing environment creates an unprotected one.
+### 3. Add the environment secrets — repository maintainer
+In the GitHub repository, open **Settings** → **Environments** → `testflight`.
+Under **Environment secrets**, add only:
+- `ASC_KEY_ID`: the Key ID.
+- `ASC_ISSUER_ID`: the Issuer ID.
+- `ASC_KEY_P8_BASE64`: the base64 encoding of the `.p8` file.
+- `TEAM_ID`: `YAVVG58S3R`.
 
-1. Select **Required reviewers** and add Alex. Leave **Prevent self-review** off if Alex will both start and approve runs. Disable administrator bypass of the protection rules if desired, then click **Save protection rules**.
-2. Under **Deployment branches**, limit deployments to the branch `main`.
-3. Under **Environment secrets**, add only:
-   - `ASC_KEY_ID`: the Key ID.
-   - `ASC_ISSUER_ID`: the Issuer ID.
-   - `ASC_KEY_P8_BASE64`: the base64 encoding of the `.p8` file.
-   - `TEAM_ID`: `YAVVG58S3R`.
+On Linux, write the encoded key to a private file, use that file to fill in the GitHub
+secret, then delete the encoded file:
+```sh
+(umask 077; base64 -w 0 ~/Downloads/AuthKey_XXXX.p8 > ~/asc-key.base64)
+```
 
-   On Linux, write the encoded key to a private file, use that file to fill in the GitHub
-   secret, then delete the encoded file:
-   ```sh
-   (umask 077; base64 -w 0 ~/Downloads/AuthKey_XXXX.p8 > ~/asc-key.base64)
-   ```
-4. Do not copy these secrets into repository or organisation secrets.
+Do not copy these secrets into repository or organisation secrets.
 
-### 8. Enable the workflow — bot team, after Alex approves
-After Alex explicitly approves enabling:
-1. Move `docs/ci/testflight.yml.disabled` to `.github/workflows/testflight.yml` on a new branch.
-2. Open a pull request for Alex to review. Merge only when instructed, because manual runs require the workflow to be on the default branch.
-3. Confirm the unsigned CI on `main` passes.
+### 4. Start the upload — repository maintainer
+After confirming the unsigned CI is green, start the manual **TestFlight** workflow on
+GitHub from `main`. There is no separate environment approval step. The workflow creates an
+unsigned archive, checks it, exports a distribution-signed IPA, verifies the signature and
+entitlements, and uploads the build. Afterwards the bot team checks the public workflow log
+and confirms that the key-removal step succeeded.
 
-### 9. Start the upload — bot team starts only if authorised; Alex approves
-Start the manual TestFlight workflow from `main`. Alex approves the pending `testflight`
-deployment. The workflow archives, checks the built app, signs it with cloud-managed
-distribution signing, and uploads it. Afterwards the bot team checks the public workflow
-log and confirms that the key-removal step succeeded.
-
-### 10. Distribute to internal testers — Alex
+### 5. Distribute to internal testers — Account Holder
 1. Wait for Apple to finish processing the build. If it shows missing export compliance, check the build's export compliance declaration.
 2. In **Apps** → **SC Talk** → **TestFlight**, click the add button (+) next to **Internal Testing**, name the group, and click **Create**. Optionally select **Enable automatic distribution**.
-3. Click **Invite Testers**, select the testers, and click **Add**. The simplest first tester is Alex's own Account Holder account.
+3. Click **Invite Testers**, select the testers, and click **Add**. For the first test, invite only the Account Holder.
 4. If automatic distribution is off, click **Add Builds**, choose the build, click **Next**, enter **What to Test**, and click **Add**.
 5. On an iPad running iPadOS 17 or later, install Apple's **TestFlight** app, accept the invitation, and install SC Talk.
 6. Report test results to the bot team. Upload a new build before 90 days pass.
 
-Other people can be internal testers only if Alex first adds them under **Users and Access**
-→ **People**, with the Account Holder, Admin, App Manager, Developer or Marketing role, and
-gives them access to the app. Anyone else is an external tester, which requires TestFlight
-App Review. The membership renewal date is 30 December 2027; Alex confirms fee-waiver
-eligibility at renewal.
+Other people can be internal testers only if the Account Holder first adds them under
+**Users and Access** → **People**, with the Account Holder, Admin, App Manager, Developer or
+Marketing role, and gives them access to the app. Anyone else is an external tester, which
+requires TestFlight App Review. The Account Holder confirms fee-waiver eligibility when the
+membership renews.
 
 ## Publishing the privacy policy
 Publishing `docs/privacy-policy.md` and enabling GitHub Pages are separate decisions for
-Alex. Do not publish either as part of enabling TestFlight. The app's configured privacy
+the repository maintainer. Do not publish either as part of using TestFlight. The app's configured privacy
 URL is `https://alexzavadil.github.io/aac-ipad-app/privacy-policy`, which works only after
 GitHub Pages is enabled. Before external testing or App Store release, provide a working
 privacy policy URL in App Store Connect.
@@ -185,7 +182,7 @@ privacy policy URL in App Store Connect.
   - https://docs.github.com/en/actions/reference/security/secure-use
 
 ## Risks to check on the first upload
-- A new Apple team has no registered devices. Archiving normally creates a development-signed build before export re-signs it for distribution. If the archive fails for lack of a development certificate or device, stop and investigate; the workflow does not register devices automatically.
-- If the app name **SC Talk** is unavailable on the App Store, choose another App Store name.
-- Xcode automatic signing may create signing assets in the church's Apple account.
+- Exporting an unsigned archive is not Apple's standard archive flow. The first run must confirm that the exported app has the expected signature and entitlements; the workflow stops before upload if the check fails. The fallback is to register an iPad in the developer account and restore signed archiving.
+- Xcode automatic signing may create distribution signing assets in the church's Apple account.
+- The GitHub environment has no required reviewers. Anyone with write access to the repository who can change workflows could affect uploads, so limit write access and protect `main`.
 - An Admin API key can access every app in the team. Keep it only in the protected environment, and revoke it if it is exposed or no longer needed.

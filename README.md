@@ -23,7 +23,7 @@ Milestone M0 plus the speaking prototype (US-01 to US-03); see
 - Unit tests and GitHub Actions CI on an iPad simulator (no signing, no networking APIs allowed)
 
 See [`docs/technical-plan.md`](docs/technical-plan.md) for the full plan,
-[`docs/ci/README.md`](docs/ci/README.md) for CI and the (disabled) TestFlight workflow, and
+[`docs/ci/README.md`](docs/ci/README.md) for CI and the manual TestFlight workflow, and
 [`docs/privacy-policy.md`](docs/privacy-policy.md) for the privacy policy.
 
 ## Building

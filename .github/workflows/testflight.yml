@@ -1,12 +1,8 @@
-# DISABLED. GitHub does not run this file because it is outside .github/workflows/
-# and has the ".disabled" extension.
-#
-# Enable only after Alex approves, following docs/ci/README.md:
-#   1. Create the protected GitHub environment "testflight", with Alex as a required
-#      reviewer and deployments limited to the main branch.
-#   2. Add these as environment secrets (never commit them):
-#        ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8_BASE64, TEAM_ID
-#   3. Move this file to .github/workflows/testflight.yml.
+# Manual TestFlight upload. See docs/ci/README.md.
+# The GitHub environment "testflight" exists and allows deployments only from main.
+# It has no required reviewers. Only the repository maintainer starts this workflow.
+# Required environment secrets (never commit them):
+#   ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8_BASE64, TEAM_ID
 
 name: TestFlight
 
@@ -129,26 +125,29 @@ jobs:
               f.write(data)
           PY
 
-      - name: Archive (cloud-managed signing)
-        env:
-          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
-          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
-          TEAM_ID: ${{ secrets.TEAM_ID }}
+      # SC Talk has no custom entitlements, app extensions, or App Groups.
+      # With no registered devices, automatic signing cannot create the development
+      # profile normally used for an archive. Archive without signing, as unsigned CI
+      # already does, and let -exportArchive apply cloud-managed distribution signing.
+      # This also avoids creating a new development certificate on each ephemeral runner.
+      # The local signed export is checked before anything is uploaded. If custom
+      # entitlements are added later, revisit this approach: an unsigned archive does
+      # not retain entitlements for the export to carry over.
+      - name: Archive (unsigned)
         run: |
           set -euo pipefail
+          if git ls-files | grep -q '\.entitlements$'; then
+            echo "::error::Custom entitlements found. Review the archive signing approach before uploading."
+            exit 1
+          fi
           xcodebuild archive \
             -project SCTalk.xcodeproj -scheme SCTalk \
             -configuration Release \
             -destination 'generic/platform=iOS' \
             -archivePath build/SCTalk.xcarchive \
-            -allowProvisioningUpdates \
-            -authenticationKeyPath "$RUNNER_TEMP/sctalk-signing/AuthKey.p8" \
-            -authenticationKeyID "$ASC_KEY_ID" \
-            -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
-            DEVELOPMENT_TEAM="$TEAM_ID" \
-            CODE_SIGN_STYLE=Automatic \
-            CODE_SIGNING_ALLOWED=YES \
-            CODE_SIGNING_REQUIRED=YES \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
             CURRENT_PROJECT_VERSION="$BUILD_NUMBER"
           python3 scripts/check_release.py \
             --app build/SCTalk.xcarchive/Products/Applications/SCTalk.app \
@@ -168,21 +167,38 @@ jobs:
           with open(sys.argv[1], "wb") as f:
               plistlib.dump({
                   "method": "app-store-connect",
-                  "destination": "upload",
+                  "destination": "export",
                   "signingStyle": "automatic",
                   "teamID": os.environ["TEAM_ID"],
                   "manageAppVersionAndBuildNumber": False,
                   "testFlightInternalTestingOnly": True,
               }, f)
           PY
-          xcodebuild -exportArchive \
-            -archivePath build/SCTalk.xcarchive \
-            -exportOptionsPlist "$options" \
-            -exportPath build/export \
-            -allowProvisioningUpdates \
-            -authenticationKeyPath "$RUNNER_TEMP/sctalk-signing/AuthKey.p8" \
-            -authenticationKeyID "$ASC_KEY_ID" \
-            -authenticationKeyIssuerID "$ASC_ISSUER_ID"
+          export_archive() {
+            xcodebuild -exportArchive \
+              -archivePath build/SCTalk.xcarchive \
+              -exportOptionsPlist "$options" \
+              -exportPath "$1" \
+              -allowProvisioningUpdates \
+              -authenticationKeyPath "$RUNNER_TEMP/sctalk-signing/AuthKey.p8" \
+              -authenticationKeyID "$ASC_KEY_ID" \
+              -authenticationKeyIssuerID "$ASC_ISSUER_ID"
+          }
+
+          # Export locally first and verify the distribution signature and entitlements.
+          export_archive build/export
+          python3 scripts/check_signed_ipa.py 'build/export/*.ipa' "$BUILD_NUMBER"
+
+          # Upload through Xcode with the same options only after verification succeeds.
+          python3 - "$options" <<'PY'
+          import plistlib, sys
+          with open(sys.argv[1], "rb") as f:
+              data = plistlib.load(f)
+          data["destination"] = "upload"
+          with open(sys.argv[1], "wb") as f:
+              plistlib.dump(data, f)
+          PY
+          export_archive build/upload
 
       - name: Remove App Store Connect API key
         if: always()
