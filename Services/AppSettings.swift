@@ -21,6 +21,8 @@ final class AppSettings: ObservableObject {
     static let selectionModeKey = "selectionMode"
     static let holdDurationSecondsKey = "holdDurationSeconds"
     static let verbTensesEnabledKey = "verbTensesEnabled"
+    static let appearanceModeKey = "appearanceMode"
+    static let highContrastEnabledKey = "highContrastEnabled"
 
     static let minSpeechRate: Float = 0.15
     static let maxSpeechRate: Float = 0.75
@@ -92,6 +94,16 @@ final class AppSettings: ObservableObject {
         didSet { defaults.set(verbTensesEnabled, forKey: Self.verbTensesEnabledKey) }
     }
 
+    /// Appearance theme: System (default), Light, or Dark.
+    @Published var appearanceMode: AppearanceMode {
+        didSet { defaults.set(appearanceMode.rawValue, forKey: Self.appearanceModeKey) }
+    }
+
+    /// High-contrast theme (off by default). Works in both Light and Dark modes.
+    @Published var highContrastEnabled: Bool {
+        didSet { defaults.set(highContrastEnabled, forKey: Self.highContrastEnabledKey) }
+    }
+
     /// US-22: Required hold duration in seconds when `selectionMode == .hold`.
     @Published var holdDurationSeconds: Double {
         didSet {
@@ -123,6 +135,8 @@ final class AppSettings: ObservableObject {
         }
         self.selectionMode = (defaults.string(forKey: Self.selectionModeKey)).flatMap(SelectionMode.init(rawValue:)) ?? .tap
         self.verbTensesEnabled = defaults.object(forKey: Self.verbTensesEnabledKey) as? Bool ?? false
+        self.appearanceMode = (defaults.string(forKey: Self.appearanceModeKey)).flatMap(AppearanceMode.init(rawValue:)) ?? .system
+        self.highContrastEnabled = defaults.object(forKey: Self.highContrastEnabledKey) as? Bool ?? false
         if let storedHold = defaults.object(forKey: Self.holdDurationSecondsKey) as? NSNumber {
             self.holdDurationSeconds = Self.clampHoldDuration(storedHold.doubleValue)
         } else {

@@ -49,8 +49,8 @@ struct VocabularySearchResult: Equatable, Identifiable {
     let isNegation: Bool
 }
 
-/// Drives the home board, fringe folder navigation (US-07), personal words & hidden seats (US-15),
-/// custom photo overrides (US-16), offline search (US-21), and the message bar.
+/// Drives the home board, fringe folder & subfolder navigation (US-07, US-23), personal words & hidden seats (US-15),
+/// custom photo overrides (US-16), offline search (US-21), typing keyboard, and the message bar.
 @MainActor
 final class BoardViewModel: ObservableObject {
     /// nil if the bundled vocabulary could not be loaded.
@@ -67,6 +67,9 @@ final class BoardViewModel: ObservableObject {
 
     /// Active fringe folder id, or nil when viewing the core home board.
     @Published private(set) var activeFolderID: String?
+
+    /// Active user-created subfolder id inside `activeFolderID`, or nil when on the folder's main page or Home.
+    @Published private(set) var activeSubfolderID: String?
 
     /// Active verb tense options prompt when optional verb tenses are enabled.
     @Published var activeVerbPrompt: VerbTensePrompt?
@@ -102,7 +105,12 @@ final class BoardViewModel: ObservableObject {
             self?.objectWillChange.send()
         }.store(in: &cancellables)
         self.personalVocabulary.objectWillChange.sink { [weak self] _ in
-            self?.objectWillChange.send()
+            guard let self else { return }
+            // If the active subfolder was deleted, step back to its parent folder cleanly.
+            if let subID = self.activeSubfolderID, self.personalVocabulary.subfolder(id: subID) == nil {
+                self.activeSubfolderID = nil
+            }
+            self.objectWillChange.send()
         }.store(in: &cancellables)
     }
 
@@ -122,7 +130,7 @@ final class BoardViewModel: ObservableObject {
                              pitch: pitch ?? settings.speechPitch)
     }
 
-    // MARK: Navigation (US-07)
+    // MARK: Navigation (US-07 & US-23)
 
     var folders: [FringeFolder] {
         data?.fringe.folders ?? []
@@ -133,20 +141,48 @@ final class BoardViewModel: ObservableObject {
         return folders.first { $0.id == activeFolderID }
     }
 
+    var activeSubfolder: PersonalSubfolder? {
+        guard let activeSubfolderID else { return nil }
+        return personalVocabulary.subfolder(id: activeSubfolderID)
+    }
+
     var isOnHomeBoard: Bool { activeFolderID == nil }
 
     func openFolder(_ folder: FringeFolder) {
         activeFolderID = folder.id
+        activeSubfolderID = nil
     }
 
     func openFolder(id: String) {
         guard folders.contains(where: { $0.id == id }) else { return }
         activeFolderID = id
+        activeSubfolderID = nil
     }
 
-    /// Fixed Home button action: returns from any fringe page to the core home board.
+    func openSubfolder(_ subfolder: PersonalSubfolder) {
+        guard folders.contains(where: { $0.id == subfolder.parentFolderID }) else { return }
+        activeFolderID = subfolder.parentFolderID
+        activeSubfolderID = subfolder.id
+    }
+
+    /// Steps up one level: from a subfolder back to its parent fringe folder, or from a fringe folder back to Home.
+    func navigateUp() {
+        if activeSubfolderID != nil {
+            activeSubfolderID = nil
+        } else {
+            activeFolderID = nil
+        }
+    }
+
+    /// Fixed Home button action: returns straight to the core home board from any folder or subfolder.
     func returnHome() {
+        activeSubfolderID = nil
         activeFolderID = nil
+    }
+
+    /// Subfolders created inside a fringe folder (in creation order).
+    func subfolders(in folder: FringeFolder) -> [PersonalSubfolder] {
+        personalVocabulary.subfolders(inFolder: folder.id)
     }
 
     /// All words in a fringe folder: bundled words first (in fixed order), then personal words.
@@ -155,14 +191,41 @@ final class BoardViewModel: ObservableObject {
         return folder.words + personal
     }
 
+    /// Personal words inside a subfolder.
+    func words(in subfolder: PersonalSubfolder) -> [FringeWord] {
+        personalVocabulary.words(inFolder: subfolder.id).map(\.asFringeWord)
+    }
+
     func isWordHidden(_ wordID: String) -> Bool {
         personalVocabulary.isHidden(wordID)
     }
 
+    // MARK: Offline Word Prediction (Typing Keyboard)
+
+    func makeWordPredictor() -> WordPredictor {
+        var boardWords: [String] = []
+        if let data {
+            boardWords.append(contentsOf: data.board.items.map(\.label))
+            for folder in data.fringe.folders {
+                boardWords.append(contentsOf: folder.words.map(\.label))
+            }
+        }
+        let personalLabels = personalVocabulary.personalWords.map(\.label)
+        return WordPredictor(boardWords: boardWords, personalWords: personalLabels)
+    }
+
+    /// Speaks typed text immediately from the Keyboard view using the selected Australian English voice/rate/pitch.
+    func speakDraftText(_ rawText: String) {
+        let trimmed = rawText.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { return }
+        syncSpeechSettings()
+        speaker.speak(trimmed, kind: .message)
+    }
+
     // MARK: Offline Search (US-21)
 
-    /// Searches visible core words and visible fringe/personal words offline without moving any buttons.
-    /// Hidden words are excluded from results.
+    /// Searches visible core words, fringe words, personal words, and subfolder words offline without moving any buttons.
+    /// Hidden words and words inside hidden subfolders are excluded from results.
     func searchWords(matching query: String) -> [VocabularySearchResult] {
         let trimmed = query.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
         guard let data else { return [] }
@@ -195,6 +258,22 @@ final class BoardViewModel: ObservableObject {
                                                           isNegation: word.isNegation))
                 }
             }
+
+            for subfolder in subfolders(in: folder) where !personalVocabulary.isHidden(subfolder.id) {
+                let breadcrumb = "\(folder.label) › \(subfolder.label)"
+                for word in words(in: subfolder) where !personalVocabulary.isHidden(word.id) {
+                    if trimmed.isEmpty || matches(query: trimmed, label: word.label, spoken: word.spoken) {
+                        results.append(VocabularySearchResult(id: word.id,
+                                                              label: word.label,
+                                                              spoken: word.spoken,
+                                                              symbol: word.symbol,
+                                                              source: word.source,
+                                                              colourKey: word.colour ?? folder.colour,
+                                                              locationLabel: breadcrumb,
+                                                              isNegation: word.isNegation))
+                    }
+                }
+            }
         }
 
         guard !trimmed.isEmpty else { return results }
@@ -207,7 +286,7 @@ final class BoardViewModel: ObservableObject {
         }
     }
 
-    /// Returns true when the trimmed query already matches a visible core, fringe, or personal button label (case-insensitive).
+    /// Returns true when the trimmed query already matches a visible core, fringe, subfolder, or personal button label (case-insensitive).
     func hasExactVisibleMatch(for query: String) -> Bool {
         let trimmed = query.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty, let data else { return true }
@@ -218,11 +297,16 @@ final class BoardViewModel: ObservableObject {
             for word in words(in: folder) where !personalVocabulary.isHidden(word.id) {
                 if word.label.caseInsensitiveCompare(trimmed) == .orderedSame { return true }
             }
+            for subfolder in subfolders(in: folder) where !personalVocabulary.isHidden(subfolder.id) {
+                for word in words(in: subfolder) where !personalVocabulary.isHidden(word.id) {
+                    if word.label.caseInsensitiveCompare(trimmed) == .orderedSame { return true }
+                }
+            }
         }
         return false
     }
 
-    /// Speaks (if speak-on-select is on) and appends any typed word from Search to the message bar.
+    /// Speaks (if speak-on-select is on) and appends any typed word/phrase from Search or Keyboard to the message bar.
     /// Works even when edit mode is locked.
     func speakAndAddCustomWord(_ rawWord: String) {
         let trimmed = rawWord.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -281,7 +365,7 @@ final class BoardViewModel: ObservableObject {
         }
     }
 
-    /// A fringe word was tapped: add it to the message bar, speak if enabled, and STAY on the fringe page (US-07).
+    /// A fringe or subfolder word was tapped: add it to the message bar, speak if enabled, and STAY on the page (US-07).
     /// When optional verb tenses are enabled, tapping a green verb opens tense options and returns to core once chosen.
     func select(_ word: FringeWord, in folder: FringeFolder? = nil) {
         guard !speaker.isSpeakingMessage else { return }
@@ -323,7 +407,7 @@ final class BoardViewModel: ObservableObject {
         activeVerbPrompt = nil
     }
 
-    /// US-21: A search result was tapped: speak if enabled and add to the message bar without moving any buttons.
+    /// A search result was tapped: add it to the message bar and speak if enabled.
     func select(_ result: VocabularySearchResult) {
         guard !speaker.isSpeakingMessage else { return }
         syncSpeechSettings()
@@ -383,7 +467,7 @@ final class BoardViewModel: ObservableObject {
         photos.image(for: buttonID)
     }
 
-    /// Text colour on every cell: near-black, chosen for AA contrast on all the Fitzgerald colours.
+    /// Text colour on every cell in standard Light mode: near-black, chosen for AA contrast on Fitzgerald colours.
     var textColour: Color {
         guard let rgb = data?.colours.textRGB else { return .black }
         return Color(red: rgb.red, green: rgb.green, blue: rgb.blue)
