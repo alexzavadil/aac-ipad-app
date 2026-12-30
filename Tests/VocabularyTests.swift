@@ -182,7 +182,7 @@ final class VocabularyTests: XCTestCase {
     /// Original CC BY-SA 4.0 pictograms on the 36-word 6x6 home board.
     static let coreWithOriginal: Set<String> = [
         "I", "you", "he", "she", "it", "that", "stop", "not", "like", "here",
-        "different", "finished", "all", "something else",
+        "different", "finished", "all", "something else", "do",
     ]
 
     func testHomeBoardAuditMulberryOriginalAndStyledText() throws {
@@ -201,8 +201,8 @@ final class VocabularyTests: XCTestCase {
             XCTAssertEqual(item.source, expected, item.label)
         }
         XCTAssertEqual(core.filter { $0.source == .mulberry }.count, 20)
-        XCTAssertEqual(core.filter { $0.source == .original }.count, 14)
-        XCTAssertEqual(core.filter { $0.source == .text }.count, 2)
+        XCTAssertEqual(core.filter { $0.source == .original }.count, 15)
+        XCTAssertEqual(core.filter { $0.source == .text }.count, 1)
     }
 
     func testNoOpenMojiOnTheHomeBoardCore36() throws {
@@ -213,7 +213,7 @@ final class VocabularyTests: XCTestCase {
     func testMisleadingMatchesAreNotUsedOnTheHomeBoard() throws {
         let board = try loadData().board
         // Abstract words without unambiguous pictures stay text-only; please/thank you never use praying hands.
-        for label in ["do", "can", "please", "thank you", "me", "see", "because", "for", "need", "is", "maybe"] {
+        for label in ["can", "please", "thank you", "because", "for", "is"] {
             let item = try XCTUnwrap(board.items.first { $0.label == label }, label)
             XCTAssertEqual(item.source, .text, label)
             XCTAssertNil(item.symbol, label)

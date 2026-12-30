@@ -17,8 +17,8 @@ Quality: **exact** = same word or concept; **good** = right concept in a differe
 
 | Set | Words | Mulberry | OpenMoji | Combined | Original | Text only | Exact | Good | Weak | Has a symbol |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Home board (core 36) | 36 | 20 | 0 | 0 | 14 | 2 | 22 | 12 | 0 | 34 |
-| 8x8 extras (28) | 28 | 7 | 4 | 0 | 8 | 9 | 10 | 9 | 0 | 19 |
+| Home board (core 36) | 36 | 20 | 0 | 0 | 15 | 1 | 22 | 13 | 0 | 35 |
+| 8x8 extras (28) | 28 | 7 | 4 | 0 | 12 | 5 | 10 | 13 | 0 | 23 |
 | Optional core words | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | Fringe: People | 24 | 17 | 3 | 0 | 0 | 4 | 12 | 8 | 0 | 20 |
 | Fringe: Places | 28 | 14 | 2 | 0 | 0 | 12 | 11 | 4 | 1 | 16 |
@@ -31,7 +31,7 @@ Quality: **exact** = same word or concept; **good** = right concept in a differe
 | Fringe: Church | 21 | 9 | 1 | 0 | 1 | 10 | 9 | 2 | 0 | 11 |
 | Fringe: Describe | 38 | 24 | 0 | 0 | 11 | 3 | 32 | 3 | 0 | 35 |
 | Fringe total | 283 | 190 | 43 | 1 | 12 | 37 | 180 | 53 | 13 | 246 |
-| All 348 | 348 | 217 | 47 | 1 | 34 | 49 | 212 | 74 | 13 | 299 |
+| All 348 | 348 | 217 | 47 | 1 | 39 | 44 | 212 | 79 | 13 | 304 |
 
 ## Core 36 audit (home board, no OpenMoji)
 
@@ -47,7 +47,7 @@ Mulberry is used only for a good or exact match. A plain word in a fixed place w
 | 1,6 | who | purple | mulberry `who.svg` | exact |  |
 | 2,1 | you | yellow | original `original/you.pdf` | good | Original SC Talk pictogram: speaker pointing to listener (CC BY-SA 4.0) |
 | 2,2 | go | green | mulberry `go_,_to.svg` | exact |  |
-| 2,3 | do | green | text | none | No 'do' symbol. |
+| 2,3 | do | green | original `do` | good | Original CC BY-SA 4.0 pictogram: person actively stacking blocks |
 | 2,4 | more | blue | mulberry `more.svg` | exact |  |
 | 2,5 | same | blue | mulberry `same.svg` | exact |  |
 | 2,6 | where | purple | mulberry `where.svg` | exact |  |
@@ -78,9 +78,9 @@ Mulberry is used only for a good or exact match. A plain word in a fixed place w
 
 Mulberry (20): want, good, who, go, more, same, where, look, when, help, in, why, get, put, some, on, make, turn, up, what.
 
-Original CC BY-SA 4.0 (14): I, stop, not, you, it, like, here, different, that, finished, something else, he, she, all.
+Original CC BY-SA 4.0 (15): I, stop, not, you, do, it, like, here, different, that, finished, something else, he, she, all.
 
-Styled text (2): do, can.
+Styled text (1): can.
 
 ## 8x8 extras (28 words)
 
@@ -98,21 +98,21 @@ Styled text (2): do, can.
 | with | original `original/with.pdf` | good | Original SC Talk pictogram: two people holding hands side-by-side (CC BY-SA 4.0) |
 | hello | mulberry `hello.svg` | exact |  |
 | this | original `original/this.pdf` | good | Original SC Talk pictogram: downward arrow pointing to near highlighted box (CC BY-SA 4.0) |
-| me | text | none | No unambiguous symbol in Mulberry or OpenMoji |
+| me | original `me` | good | Original CC BY-SA 4.0 pictogram: horizontal inward arrow pointing to person |
 | come | mulberry `come_,_to.svg` | exact |  |
-| need | text | none | No unambiguous symbol in Mulberry or OpenMoji |
+| need | original `need` | good | Original CC BY-SA 4.0 pictogram: person reaching toward highlighted item |
 | is | text | none | No unambiguous symbol in Mulberry or OpenMoji |
 | out | mulberry `out.svg` | exact |  |
 | now | mulberry `now.svg` | exact |  |
 | goodbye | openmoji `1F44B.svg` | exact | Waving hand |
 | they | original `original/they.pdf` | good | Original SC Talk pictogram: arrow pointing to two people on right (CC BY-SA 4.0) |
 | my | original `original/my.pdf` | good | Original SC Talk pictogram: person holding box close to chest (CC BY-SA 4.0) |
-| see | text | none | No unambiguous symbol in Mulberry or OpenMoji |
+| see | original `see` | good | Original CC BY-SA 4.0 pictogram: open eye with gaze rays toward target |
 | play | mulberry `play_,_to.svg` | exact |  |
 | have | original `original/have.pdf` | good | Original SC Talk pictogram: cupped hands holding box (CC BY-SA 4.0) |
 | off | mulberry `off.svg` | exact |  |
 | open | mulberry `open_,_to.svg` | good | Shows opening a jar; other open symbols exist |
-| maybe | text | none | No unambiguous symbol in Mulberry or OpenMoji |
+| maybe | original `maybe` | good | Original CC BY-SA 4.0 pictogram: yes/no choice with question mark |
 | we | original `original/we.pdf` | good | Original SC Talk pictogram: two people together inside shared circle (CC BY-SA 4.0) |
 
 ## Folder button symbols

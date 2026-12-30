@@ -29,13 +29,27 @@ struct MessageToken: Equatable, Identifiable {
     }
 }
 
-/// Drives the home board, fringe folder navigation (US-07), custom photo overrides (US-16), and the message bar.
+/// US-21: A single hit returned by offline vocabulary search.
+struct VocabularySearchResult: Equatable, Identifiable {
+    let id: String
+    let label: String
+    let spoken: String
+    let symbol: String?
+    let source: SymbolSource
+    let colourKey: String
+    let locationLabel: String
+    let isNegation: Bool
+}
+
+/// Drives the home board, fringe folder navigation (US-07), personal words & hidden seats (US-15),
+/// custom photo overrides (US-16), offline search (US-21), and the message bar.
 @MainActor
 final class BoardViewModel: ObservableObject {
     /// nil if the bundled vocabulary could not be loaded.
     let data: VocabularyData?
     let settings: AppSettings
     let photos: CustomPhotoStore
+    let personalVocabulary: PersonalVocabularyStore
 
     /// The grid size in use (stored in settings, 4x4 by default). Changing it only masks cells.
     var preset: GridPreset { settings.gridPreset }
@@ -57,18 +71,44 @@ final class BoardViewModel: ObservableObject {
     init(data: VocabularyData? = try? VocabularyData.loadBundled(),
          settings: AppSettings? = nil,
          photos: CustomPhotoStore? = nil,
+         personalVocabulary: PersonalVocabularyStore? = nil,
          speaker: Speaking = SpeechService()) {
         self.data = data
         self.settings = settings ?? AppSettings()
         self.photos = photos ?? CustomPhotoStore()
+        self.personalVocabulary = personalVocabulary ?? PersonalVocabularyStore()
         self.speaker = speaker
-        // Redraw the board when a setting (such as grid size) or a custom photo changes.
+        syncSpeechSettings()
+        // Redraw the board when settings, custom photos, or personal vocabulary change.
         self.settings.objectWillChange.sink { [weak self] _ in
-            self?.objectWillChange.send()
+            guard let self else { return }
+            Task { @MainActor in
+                self.syncSpeechSettings()
+                self.objectWillChange.send()
+            }
         }.store(in: &cancellables)
         self.photos.objectWillChange.sink { [weak self] _ in
             self?.objectWillChange.send()
         }.store(in: &cancellables)
+        self.personalVocabulary.objectWillChange.sink { [weak self] _ in
+            self?.objectWillChange.send()
+        }.store(in: &cancellables)
+    }
+
+    private func syncSpeechSettings() {
+        speaker.configure(voiceIdentifier: settings.selectedVoiceIdentifier,
+                          rate: settings.speechRate,
+                          pitch: settings.speechPitch)
+    }
+
+    func previewVoice(_ sample: String = "Hello, I am ready to talk.",
+                      voiceIdentifier: String? = nil,
+                      rate: Float? = nil,
+                      pitch: Float? = nil) {
+        speaker.speakPreview(sample,
+                             voiceIdentifier: voiceIdentifier ?? settings.selectedVoiceIdentifier,
+                             rate: rate ?? settings.speechRate,
+                             pitch: pitch ?? settings.speechPitch)
     }
 
     // MARK: Navigation (US-07)
@@ -98,6 +138,68 @@ final class BoardViewModel: ObservableObject {
         activeFolderID = nil
     }
 
+    /// All words in a fringe folder: bundled words first (in fixed order), then personal words.
+    func words(in folder: FringeFolder) -> [FringeWord] {
+        let personal = personalVocabulary.words(inFolder: folder.id).map(\.asFringeWord)
+        return folder.words + personal
+    }
+
+    func isWordHidden(_ wordID: String) -> Bool {
+        personalVocabulary.isHidden(wordID)
+    }
+
+    // MARK: Offline Search (US-21)
+
+    /// Searches visible core words and visible fringe/personal words offline without moving any buttons.
+    /// Hidden words are excluded from results.
+    func searchWords(matching query: String) -> [VocabularySearchResult] {
+        let trimmed = query.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        guard let data else { return [] }
+
+        var results: [VocabularySearchResult] = []
+
+        for item in data.board.visibleItems(in: preset) where !personalVocabulary.isHidden(item.id) {
+            if trimmed.isEmpty || matches(query: trimmed, label: item.label, spoken: item.spoken) {
+                results.append(VocabularySearchResult(id: item.id,
+                                                      label: item.label,
+                                                      spoken: item.spoken,
+                                                      symbol: item.symbol,
+                                                      source: item.source,
+                                                      colourKey: item.colour,
+                                                      locationLabel: "Home board",
+                                                      isNegation: item.isNegation))
+            }
+        }
+
+        for folder in data.fringe.folders {
+            for word in words(in: folder) where !personalVocabulary.isHidden(word.id) {
+                if trimmed.isEmpty || matches(query: trimmed, label: word.label, spoken: word.spoken) {
+                    results.append(VocabularySearchResult(id: word.id,
+                                                          label: word.label,
+                                                          spoken: word.spoken,
+                                                          symbol: word.symbol,
+                                                          source: word.source,
+                                                          colourKey: word.colour ?? folder.colour,
+                                                          locationLabel: folder.label,
+                                                          isNegation: word.isNegation))
+                }
+            }
+        }
+
+        guard !trimmed.isEmpty else { return results }
+        // Prefix matches first, then alphabetical.
+        return results.sorted { lhs, rhs in
+            let lPrefix = lhs.label.lowercased().hasPrefix(trimmed)
+            let rPrefix = rhs.label.lowercased().hasPrefix(trimmed)
+            if lPrefix != rPrefix { return lPrefix }
+            return lhs.label.localizedCaseInsensitiveCompare(rhs.label) == .orderedAscending
+        }
+    }
+
+    private func matches(query: String, label: String, spoken: String) -> Bool {
+        label.lowercased().contains(query) || spoken.lowercased().contains(query)
+    }
+
     // MARK: Message bar
 
     /// The words as shown, separated by single spaces ("I want more").
@@ -122,6 +224,7 @@ final class BoardViewModel: ObservableObject {
     /// so it can never cut the message off. Taps work again as soon as the message ends.
     func select(_ item: BoardItem) {
         guard !speaker.isSpeakingMessage else { return }
+        syncSpeechSettings()
         message.append(MessageToken(wordID: item.id, label: item.label, spoken: item.spoken))
         if settings.speakOnSelect {
             speaker.speak(item.spoken)
@@ -131,15 +234,27 @@ final class BoardViewModel: ObservableObject {
     /// A fringe word was tapped: add it to the message bar, speak if enabled, and STAY on the fringe page (US-07).
     func select(_ word: FringeWord) {
         guard !speaker.isSpeakingMessage else { return }
+        syncSpeechSettings()
         message.append(MessageToken(wordID: word.id, label: word.label, spoken: word.spoken))
         if settings.speakOnSelect {
             speaker.speak(word.spoken)
         }
     }
 
+    /// US-21: A search result was tapped: speak if enabled and add to the message bar without moving any buttons.
+    func select(_ result: VocabularySearchResult) {
+        guard !speaker.isSpeakingMessage else { return }
+        syncSpeechSettings()
+        message.append(MessageToken(wordID: result.id, label: result.label, spoken: result.spoken))
+        if settings.speakOnSelect {
+            speaker.speak(result.spoken)
+        }
+    }
+
     /// Speak the whole message.
     func speakMessage() {
         guard canSpeak else { return }
+        syncSpeechSettings()
         speaker.speak(spokenMessage, kind: .message)
     }
 
@@ -157,8 +272,10 @@ final class BoardViewModel: ObservableObject {
 
     // MARK: Grid & appearance
 
+    /// Returns the core item at (row, column) for the current preset, or nil if masked or hidden (US-08, US-15).
     func item(row: Int, column: Int) -> BoardItem? {
-        data?.board.item(row: row, column: column, in: preset)
+        guard let item = data?.board.item(row: row, column: column, in: preset) else { return nil }
+        return personalVocabulary.isHidden(item.id) ? nil : item
     }
 
     func fillColour(forKey key: String) -> Color {

@@ -228,11 +228,11 @@
     "do": {
       "label": "do",
       "folder": "core",
-      "source": "text",
-      "file": null,
-      "asset": null,
-      "quality": "none",
-      "note": "No 'do' symbol."
+      "source": "original",
+      "file": "do",
+      "asset": "original/do",
+      "quality": "good",
+      "note": "Original CC BY-SA 4.0 pictogram: person actively stacking blocks"
     },
     "look": {
       "label": "look",
@@ -444,11 +444,11 @@
     "me": {
       "label": "me",
       "folder": "core",
-      "source": "text",
-      "file": null,
-      "asset": null,
-      "quality": "none",
-      "note": "No unambiguous symbol in Mulberry or OpenMoji"
+      "source": "original",
+      "file": "me",
+      "asset": "original/me",
+      "quality": "good",
+      "note": "Original CC BY-SA 4.0 pictogram: horizontal inward arrow pointing to person"
     },
     "my": {
       "label": "my",
@@ -489,20 +489,20 @@
     "see": {
       "label": "see",
       "folder": "core",
-      "source": "text",
-      "file": null,
-      "asset": null,
-      "quality": "none",
-      "note": "No unambiguous symbol in Mulberry or OpenMoji"
+      "source": "original",
+      "file": "see",
+      "asset": "original/see",
+      "quality": "good",
+      "note": "Original CC BY-SA 4.0 pictogram: open eye with gaze rays toward target"
     },
     "need": {
       "label": "need",
       "folder": "core",
-      "source": "text",
-      "file": null,
-      "asset": null,
-      "quality": "none",
-      "note": "No unambiguous symbol in Mulberry or OpenMoji"
+      "source": "original",
+      "file": "need",
+      "asset": "original/need",
+      "quality": "good",
+      "note": "Original CC BY-SA 4.0 pictogram: person reaching toward highlighted item"
     },
     "play": {
       "label": "play",
@@ -597,11 +597,11 @@
     "maybe": {
       "label": "maybe",
       "folder": "core",
-      "source": "text",
-      "file": null,
-      "asset": null,
-      "quality": "none",
-      "note": "No unambiguous symbol in Mulberry or OpenMoji"
+      "source": "original",
+      "file": "maybe",
+      "asset": "original/maybe",
+      "quality": "good",
+      "note": "Original CC BY-SA 4.0 pictogram: yes/no choice with question mark"
     },
     "and": {
       "label": "and",
