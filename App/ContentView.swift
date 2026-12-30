@@ -45,12 +45,8 @@ struct ContentView: View {
             KeyboardView(model: model)
         }
         .sheet(item: $model.activeVerbPrompt) { prompt in
-            VerbTensePopoverView(
-                prompt: prompt,
-                onSelect: { form in model.selectVerbForm(form) },
-                onCancel: { model.dismissVerbPrompt() }
-            )
-            .presentationDetents([.medium])
+            VerbTensePopoverView(prompt: prompt, model: model)
+                .presentationDetents([.medium])
         }
     }
 
