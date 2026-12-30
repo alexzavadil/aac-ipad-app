@@ -75,26 +75,48 @@ struct BoardGridLayout: Equatable {
         let fittedHeight = (available.height - gaps) / CGFloat(dimension)
         cellWidth = max(minimum, fittedWidth)
         cellHeight = max(minimum, fittedHeight)
-        needsScrolling = fittedWidth < minimum || fittedHeight < minimum
+        needsScrolling = fittedWidth < minimum - 0.01 || fittedHeight < minimum - 0.01
     }
 }
 
-/// Paging helper for fringe folder & subfolder pages laid out on the same 8x8 grid geometry as the Home board.
+/// Pure paging math for folder/fringe & subfolder pages using the exact same 8x8 = 64-cell geometry as Home.
 struct FringePageLayout: Equatable {
-    static let slotsPerPage = BoardMetrics.fullBoardSize * BoardMetrics.fullBoardSize
+    static let cellsPerPage = BoardMetrics.fullBoardSize * BoardMetrics.fullBoardSize
+    static let slotsPerPage = cellsPerPage
 
     let totalWords: Int
     let pageCount: Int
 
     init(totalWords: Int) {
         self.totalWords = max(0, totalWords)
-        self.pageCount = max(1, (self.totalWords + Self.slotsPerPage - 1) / Self.slotsPerPage)
+        self.pageCount = Self.pageCount(forItemCount: self.totalWords)
     }
 
-    /// Global word index for (row, column) on the given 0-based page, or nil if beyond `totalWords`.
+    static func pageCount(forItemCount count: Int) -> Int {
+        max(1, (max(0, count) + cellsPerPage - 1) / cellsPerPage)
+    }
+
+    static func clampedPage(_ page: Int, itemCount: Int) -> Int {
+        let total = pageCount(forItemCount: itemCount)
+        return min(max(page, 0), total - 1)
+    }
+
+    static func slice<T>(_ items: [T], page: Int) -> [T] {
+        let safePage = clampedPage(page, itemCount: items.count)
+        let start = safePage * cellsPerPage
+        guard start < items.count else { return [] }
+        let end = min(start + cellsPerPage, items.count)
+        return Array(items[start..<end])
+    }
+
+    static func itemIndex(row: Int, column: Int) -> Int {
+        row * BoardMetrics.fullBoardSize + column
+    }
+
+    /// Global slot index for (row, column) on the given 0-based page, or nil if beyond `totalWords`.
     func wordIndex(page: Int, row: Int, column: Int) -> Int? {
-        let clampedPage = min(max(page, 0), pageCount - 1)
-        let index = clampedPage * Self.slotsPerPage + row * BoardMetrics.fullBoardSize + column
+        let safePage = Self.clampedPage(page, itemCount: totalWords)
+        let index = safePage * Self.cellsPerPage + Self.itemIndex(row: row, column: column)
         return index < totalWords ? index : nil
     }
 }
