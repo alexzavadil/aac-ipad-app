@@ -227,7 +227,7 @@ def main():
         if len(ipas) != 1:
             fail(f"expected one IPA, found {len(ipas)}")
         base = args.base_url or release_base(args.repository, args.build)
-        make_bundle(args.ipa, args.output, base, args.build)
+        make_bundle(ipas[0], args.output, base, args.build)
         print("Created OTA install bundle.")
     elif args.command == "publish":
         url = publish(args.directory, args.repository, args.build)

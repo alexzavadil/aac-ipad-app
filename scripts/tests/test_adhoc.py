@@ -263,6 +263,18 @@ class BundleTests(unittest.TestCase):
         adhoc_bundle.make_bundle(out / "SCTalk.ipa", out, "https://example.com/app", "10001")
         self.assertEqual((out / "SCTalk.ipa").read_bytes(), self.ipa.read_bytes())
 
+    def test_create_command_expands_ipa_glob(self):
+        out = self.dir / "cli-ota"
+        result = subprocess.run(
+            [sys.executable, str(ROOT / "scripts/adhoc_bundle.py"), "create",
+             "--ipa", str(self.dir / "*.ipa"), "--output", str(out),
+             "--build", "10001", "--repository", "alexzavadil/aac-ipad-app"],
+            capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual((out / "SCTalk.ipa").read_bytes(), self.ipa.read_bytes())
+        self.assertTrue((out / "manifest.plist").is_file())
+        self.assertTrue((out / "install-link.txt").is_file())
+
     def test_rejects_mismatches_and_http(self):
         with self.assertRaises(SystemExit):
             adhoc_bundle.make_bundle(self.ipa, self.dir / "a", "http://example.com", "10001")
