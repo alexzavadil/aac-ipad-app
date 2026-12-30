@@ -101,11 +101,31 @@ struct SettingsView: View {
                         Text("Press and hold helps prevent accidental taps. VoiceOver, Switch Control, and iOS Touch Accommodations continue to work.")
                     }
 
+                    // Appearance & High-Contrast themes
+                    Section {
+                        Picker("Appearance", selection: $settings.appearanceMode) {
+                            ForEach(AppearanceMode.allCases, id: \.self) { mode in
+                                Text(verbatim: mode.displayTitle).tag(mode)
+                            }
+                        }
+                        .pickerStyle(.segmented)
+                        .frame(minHeight: BoardMetrics.minTargetSize)
+                        .accessibilityIdentifier("appearance-mode-picker")
+
+                        Toggle("High contrast", isOn: $settings.highContrastEnabled)
+                            .frame(minHeight: BoardMetrics.minTargetSize)
+                            .accessibilityIdentifier("high-contrast-toggle")
+                    } header: {
+                        Text("Appearance & contrast")
+                    } footer: {
+                        Text("Dark mode keeps black-line symbols on a clean white badge so they stay easy to see. High contrast adds thicker borders and stronger text contrast while keeping Fitzgerald colour coding.")
+                    }
+
                     // US-15 Personal words & hiding + US-16 Custom photos
                     if let vocabulary {
                         Section("Vocabulary & pictures") {
                             if let personalVocabulary, let photos {
-                                NavigationLink("Personal words & hidden buttons") {
+                                NavigationLink("Personal words, subfolders & hidden buttons") {
                                     PersonalWordsView(vocabulary: vocabulary,
                                                       personalVocabulary: personalVocabulary,
                                                       photos: photos)
@@ -153,7 +173,7 @@ struct SettingsView: View {
                         } header: {
                             Text("Backup & restore")
                         } footer: {
-                            Text("Saves a single file with your settings, personal words, hidden seats, and custom photos to On My iPad or AirDrop. Works offline. Your edit PIN is never included.")
+                            Text("Saves a single file with your settings, personal words, subfolders, hidden seats, and custom photos to On My iPad or AirDrop. Works offline. Your edit PIN is never included.")
                         }
                     }
 

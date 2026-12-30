@@ -6,21 +6,28 @@ struct ContentView: View {
     @StateObject private var editLock = EditLock()
     @State private var showingSettings = false
     @State private var showingSearch = false
+    @State private var showingKeyboard = false
 
     var body: some View {
-        NavigationStack {
-            Group {
-                if model.loadFailed {
-                    Text("board.loadError")
-                        .font(.title3)
-                        .padding()
-                } else {
-                    boardScreen
-                }
+        Group {
+            if model.loadFailed {
+                ContentUnavailableView(
+                    String(localized: "error.vocabulary.title"),
+                    systemImage: "exclamationmark.triangle",
+                    description: Text("error.vocabulary.body")
+                )
+            } else if !model.settings.hasCompletedSetup {
+                SetupView(settings: model.settings,
+                          personalVocabulary: model.personalVocabulary,
+                          editLock: editLock,
+                          onPreviewVoice: { sample, voiceID, rate, pitch in
+                              model.previewVoice(sample, voiceIdentifier: voiceID, rate: rate, pitch: pitch)
+                          })
+            } else {
+                boardScreen
             }
-            .navigationTitle(navigationTitle)
-            .navigationBarTitleDisplayMode(.inline)
         }
+        .preferredColorScheme(model.settings.appearanceMode.preferredColorScheme)
         .sheet(isPresented: $showingSettings) {
             SettingsView(settings: model.settings,
                          editLock: editLock,
@@ -34,114 +41,128 @@ struct ContentView: View {
         .sheet(isPresented: $showingSearch) {
             VocabularySearchView(model: model, editLock: editLock)
         }
+        .sheet(isPresented: $showingKeyboard) {
+            KeyboardView(model: model)
+        }
         .sheet(item: $model.activeVerbPrompt) { prompt in
             VerbTensePopoverView(prompt: prompt, model: model)
-        }
-        // First run only: guided setup. Cannot be swiped away, so setup is always completed once.
-        .fullScreenCover(isPresented: Binding(
-            get: { !model.settings.hasCompletedSetup && !model.loadFailed },
-            set: { _ in })) {
-            SetupView(settings: model.settings,
-                      personalVocabulary: model.personalVocabulary,
-                      editLock: editLock,
-                      onPreviewVoice: { sample, voiceID, rate, pitch in
-                          model.previewVoice(sample, voiceIdentifier: voiceID, rate: rate, pitch: pitch)
-                      })
+                .presentationDetents([.medium])
         }
     }
 
-    private var navigationTitle: Text {
-        if let folder = model.activeFolder {
-            return Text(verbatim: folder.label)
+    private var navigationTitleText: String {
+        if let folder = model.activeFolder, let subfolder = model.activeSubfolder {
+            return "\(folder.label) › \(subfolder.label)"
         }
-        return Text("app.title")
+        return model.activeFolder?.label ?? String(localized: "app.title")
     }
 
-    /// Visual order: message bar and controls at top, with Settings at the top right, then the fixed Home + Search +
-    /// folder toolbar below it (never taking a core seat), then the grid (core home board or active fringe page).
-    /// There is no bottom bar, so the full 8x8 grid has the rest of the screen.
-    /// Accessibility order (VoiceOver and Switch Control): grid first (3), message controls (2),
-    /// Home + Search + folder bar (1.5). Settings sits last in the top row.
     private var boardScreen: some View {
-        VStack(spacing: BoardMetrics.spacing) {
-            MessageControlsView(text: model.messageText,
-                                canSpeak: model.canSpeak,
-                                canEdit: model.canEdit,
-                                onSpeak: { model.speakMessage() },
-                                onDelete: { model.deleteLastWord() },
-                                onClear: { model.clearMessage() },
-                                onSettings: { showingSettings = true })
-                .accessibilityElement(children: .contain)
-                .accessibilitySortPriority(2)
-
-            FolderNavigationBar(model: model, onSearch: { showingSearch = true })
-                .accessibilityElement(children: .contain)
-                .accessibilitySortPriority(1.5)
-
-            Group {
-                if let folder = model.activeFolder {
-                    FringeGridView(folder: folder, model: model)
+        NavigationStack {
+            VStack(spacing: BoardMetrics.spacing) {
+                MessageBarView(model: model)
+                FolderNavigationBar(model: model,
+                                    onSearch: { showingSearch = true },
+                                    onKeyboard: { showingKeyboard = true })
+                if let folder = model.activeFolder, let subfolder = model.activeSubfolder {
+                    SubfolderGridView(model: model, folder: folder, subfolder: subfolder)
+                } else if let folder = model.activeFolder {
+                    FringeGridView(model: model, folder: folder)
                 } else {
                     BoardGridView(model: model)
                 }
             }
-            .accessibilityElement(children: .contain)
-            .accessibilitySortPriority(3)
+            .padding(BoardMetrics.spacing)
+            .navigationTitle(navigationTitleText)
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button { showingSettings = true } label: {
+                        Image(systemName: "gearshape")
+                            .frame(minWidth: BoardMetrics.minTargetSize, minHeight: BoardMetrics.minTargetSize)
+                    }
+                    .accessibilityLabel(Text("settings.open"))
+                    .accessibilityIdentifier("settings-button")
+                }
+            }
         }
-        .padding(.horizontal, BoardMetrics.spacing)
-        .padding(.bottom, BoardMetrics.spacing)
     }
 }
 
-/// US-07 & US-21: Fixed Home button + Offline Search button (at least 60 pt, always in the same leading spot)
-/// alongside the fringe folder toolbar, which never occupies a core-word seat.
+/// US-07, US-21 & US-23: Fixed Home, Back (when in subfolder), Search, Keyboard, and fringe folder strip.
+/// Keeps the exact single-row height (>=60 pt) so all 8 rows of the grid fit without scrolling on iPad.
 struct FolderNavigationBar: View {
     @ObservedObject var model: BoardViewModel
     let onSearch: () -> Void
+    let onKeyboard: () -> Void
+
+    @Environment(\.colorScheme) private var colorScheme
+
+    private var highContrast: Bool { model.settings.highContrastEnabled }
 
     var body: some View {
         HStack(spacing: BoardMetrics.spacing) {
+            if model.activeSubfolder != nil {
+                Button { model.navigateUp() } label: {
+                    VStack(spacing: 2) {
+                        Image(systemName: "chevron.left")
+                            .font(.title3.weight(.bold))
+                        Text("Back")
+                            .font(.caption.weight(.semibold))
+                    }
+                    .foregroundStyle(Color.primary)
+                    .frame(minWidth: BoardMetrics.minTargetSize, minHeight: BoardMetrics.minTargetSize)
+                    .padding(.horizontal, 6)
+                    .background(Color(.secondarySystemBackground))
+                    .overlay(RoundedRectangle(cornerRadius: 10)
+                        .stroke(highContrast ? Color.primary : Color.secondary.opacity(0.6),
+                                lineWidth: highContrast ? 3 : 2))
+                    .clipShape(RoundedRectangle(cornerRadius: 10))
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Back to \(model.activeFolder?.label ?? "folder")")
+                .accessibilityIdentifier("subfolder-back-button")
+            }
+
+            // Fixed Home button (US-07): always returns straight to the core home board.
             Button { model.returnHome() } label: {
                 VStack(spacing: 2) {
                     Image(systemName: "house.fill")
                         .font(.title3)
-                        .accessibilityHidden(true)
-                    Text("nav.home")
-                        .font(.caption.weight(.bold))
-                        .lineLimit(1)
+                    Text("Home")
+                        .font(.caption.weight(.semibold))
                 }
-                // Same colours on the home board and on every fringe page.
-                .foregroundStyle(Color.white)
-                .frame(minWidth: 76, minHeight: BoardMetrics.minTargetSize)
+                .foregroundStyle(model.isOnHomeBoard ? Color.white : Color.primary)
+                .frame(minWidth: BoardMetrics.minTargetSize, minHeight: BoardMetrics.minTargetSize)
                 .padding(.horizontal, 6)
-                .background(Color.accentColor)
+                .background(model.isOnHomeBoard ? Color.accentColor : Color(.secondarySystemBackground))
                 .overlay(RoundedRectangle(cornerRadius: 10)
-                    .stroke(Color.black.opacity(model.isOnHomeBoard ? 0.9 : 0.45),
-                            lineWidth: model.isOnHomeBoard ? 4 : 2))
+                    .stroke(model.isOnHomeBoard ? Color.accentColor : (highContrast ? Color.primary : Color.secondary.opacity(0.6)),
+                            lineWidth: model.isOnHomeBoard || highContrast ? 3 : 2))
                 .clipShape(RoundedRectangle(cornerRadius: 10))
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .accessibilityLabel(Text("nav.home"))
-            .accessibilityHint(Text("nav.home.hint"))
-            .accessibilityAddTraits(model.isOnHomeBoard ? .isSelected : [])
+            .accessibilityLabel("Home")
+            .accessibilityHint("Return to the core home board")
             .accessibilityIdentifier("home-button")
 
+            // Offline Search button (US-21)
             Button(action: onSearch) {
                 VStack(spacing: 2) {
                     Image(systemName: "magnifyingglass")
                         .font(.title3)
-                        .accessibilityHidden(true)
                     Text("Search")
-                        .font(.caption.weight(.bold))
-                        .lineLimit(1)
+                        .font(.caption.weight(.semibold))
                 }
                 .foregroundStyle(Color.primary)
                 .frame(minWidth: BoardMetrics.minTargetSize, minHeight: BoardMetrics.minTargetSize)
                 .padding(.horizontal, 6)
                 .background(Color(.secondarySystemBackground))
                 .overlay(RoundedRectangle(cornerRadius: 10)
-                    .stroke(Color.black.opacity(0.35), lineWidth: 2))
+                    .stroke(highContrast ? Color.primary : Color.secondary.opacity(0.6),
+                            lineWidth: highContrast ? 3 : 2))
                 .clipShape(RoundedRectangle(cornerRadius: 10))
                 .contentShape(Rectangle())
             }
@@ -150,133 +171,176 @@ struct FolderNavigationBar: View {
             .accessibilityHint("Find any word across the core board and all folders")
             .accessibilityIdentifier("search-button")
 
+            // Offline Typing Keyboard button
+            Button(action: onKeyboard) {
+                VStack(spacing: 2) {
+                    Image(systemName: "keyboard")
+                        .font(.title3)
+                    Text("Keyboard")
+                        .font(.caption.weight(.semibold))
+                }
+                .foregroundStyle(Color.primary)
+                .frame(minWidth: BoardMetrics.minTargetSize, minHeight: BoardMetrics.minTargetSize)
+                .padding(.horizontal, 6)
+                .background(Color(.secondarySystemBackground))
+                .overlay(RoundedRectangle(cornerRadius: 10)
+                    .stroke(highContrast ? Color.primary : Color.secondary.opacity(0.6),
+                            lineWidth: highContrast ? 3 : 2))
+                .clipShape(RoundedRectangle(cornerRadius: 10))
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Keyboard")
+            .accessibilityHint("Type any word or sentence offline with word suggestions")
+            .accessibilityIdentifier("keyboard-button")
+
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: BoardMetrics.spacing) {
                     ForEach(model.folders) { folder in
                         let isSelected = model.activeFolderID == folder.id
+                        let style = BoardTheme.tileStyle(baseFill: model.fillColour(for: folder),
+                                                         baseText: model.textColour,
+                                                         colorScheme: colorScheme,
+                                                         highContrast: highContrast,
+                                                         isNegation: false,
+                                                         showsTextOnly: false)
                         Button { model.openFolder(folder) } label: {
                             VStack(spacing: 2) {
                                 if let symbol = folder.symbol, UIImage(named: symbol) != nil {
-                                    Image(symbol)
-                                        .resizable()
-                                        .scaledToFit()
-                                        .frame(height: 30)
-                                        .accessibilityHidden(true)
+                                    if style.usesLightSymbolPlate {
+                                        Image(symbol)
+                                            .resizable()
+                                            .scaledToFit()
+                                            .padding(2)
+                                            .background(Color.white)
+                                            .clipShape(RoundedRectangle(cornerRadius: 5))
+                                            .frame(height: 30)
+                                            .accessibilityHidden(true)
+                                    } else {
+                                        Image(symbol)
+                                            .resizable()
+                                            .scaledToFit()
+                                            .frame(height: 30)
+                                            .accessibilityHidden(true)
+                                    }
                                 }
                                 Text(verbatim: folder.label)
-                                    .font(.caption.weight(.semibold))
-                                    .foregroundStyle(model.textColour)
+                                    .font(.caption.weight(highContrast ? .bold : .semibold))
+                                    .foregroundStyle(style.text)
                                     .lineLimit(1)
                             }
-                            .frame(minWidth: 84, minHeight: BoardMetrics.minTargetSize)
+                            .frame(minWidth: 78, minHeight: BoardMetrics.minTargetSize)
                             .padding(.horizontal, 8)
-                            .background(model.fillColour(for: folder))
+                            .background(style.background)
                             .overlay(RoundedRectangle(cornerRadius: 10)
-                                .stroke(Color.black.opacity(isSelected ? 0.9 : 0.4),
-                                        lineWidth: isSelected ? 4 : 2))
+                                .stroke(isSelected ? Color.accentColor : style.border,
+                                        lineWidth: isSelected ? 4 : style.borderWidth))
                             .clipShape(RoundedRectangle(cornerRadius: 10))
                             .contentShape(Rectangle())
                         }
                         .buttonStyle(.plain)
-                        .accessibilityLabel(folder.label)
-                        .accessibilityAddTraits(isSelected ? .isSelected : [])
+                        .accessibilityLabel("\(folder.label) folder")
+                        .accessibilityHint("Opens the \(folder.label) words")
                         .accessibilityIdentifier("folder-\(folder.id)")
                     }
                 }
             }
         }
-        .frame(minHeight: BoardMetrics.minTargetSize)
     }
 }
 
-/// The message bar plus Speak, Delete (last word), Clear, and Settings, in one row at the top.
-/// Tapping the message bar also speaks the message.
-struct MessageControlsView: View {
-    let text: String
-    let canSpeak: Bool
-    let canEdit: Bool
-    let onSpeak: () -> Void
-    let onDelete: () -> Void
-    let onClear: () -> Void
-    let onSettings: () -> Void
+struct MessageBarView: View {
+    @ObservedObject var model: BoardViewModel
+
+    private var highContrast: Bool { model.settings.highContrastEnabled }
 
     var body: some View {
         HStack(spacing: BoardMetrics.spacing) {
-            messageBar
-
-            Button(action: onSpeak) {
-                Label("speak.button", systemImage: "speaker.wave.2.fill")
-                    .font(.title3.weight(.bold))
-                    .frame(minWidth: BoardMetrics.minTargetSize, minHeight: BoardMetrics.minTargetSize)
+            ScrollView(.horizontal, showsIndicators: false) {
+                Group {
+                    if model.message.isEmpty {
+                        Text("messageBar.placeholder")
+                            .foregroundStyle(.secondary)
+                    } else {
+                        Text(verbatim: model.messageText)
+                            .foregroundStyle(.primary)
+                    }
+                }
+                .font(.title2.weight(highContrast ? .bold : .semibold))
+                .padding(.horizontal, 12)
+                .frame(minHeight: BoardMetrics.minTargetSize)
             }
-            .buttonStyle(.borderedProminent)
-            .disabled(!canSpeak)
-            .accessibilityHint(Text("speak.hint"))
-            .accessibilityIdentifier("speak-button")
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Color(.secondarySystemBackground))
+            .overlay(RoundedRectangle(cornerRadius: 12)
+                .stroke(highContrast ? Color.primary : Color.secondary.opacity(0.35),
+                        lineWidth: highContrast ? 3 : 1))
+            .clipShape(RoundedRectangle(cornerRadius: 12))
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(Text("messageBar.label"))
+            .accessibilityValue(model.message.isEmpty
+                ? Text("messageBar.empty")
+                : Text(verbatim: model.messageText))
+            .accessibilityIdentifier("message-bar")
 
-            Button(action: onDelete) {
-                Image(systemName: "delete.left")
-                    .font(.title2)
-                    .frame(width: BoardMetrics.minTargetSize, height: BoardMetrics.minTargetSize)
-            }
-            .buttonStyle(.bordered)
-            .disabled(!canEdit)
-            .accessibilityLabel(Text("delete.button"))
-            .accessibilityIdentifier("delete-button")
-
-            Button(action: onClear) {
-                Image(systemName: "trash")
-                    .font(.title2)
-                    .frame(width: BoardMetrics.minTargetSize, height: BoardMetrics.minTargetSize)
-            }
-            .buttonStyle(.bordered)
-            .disabled(!canEdit)
-            .accessibilityLabel(Text("clear.button"))
-            .accessibilityIdentifier("clear-button")
-
-            // Settings, top right. Opens the locked settings sheet (edit lock unchanged).
-            Button(action: onSettings) {
-                Image(systemName: "gearshape")
-                    .font(.title2)
-                    .frame(width: BoardMetrics.minTargetSize, height: BoardMetrics.minTargetSize)
-            }
-            .buttonStyle(.bordered)
-            .accessibilityLabel(Text("settings.button"))
-            .accessibilityIdentifier("settings-button")
+            barButton(
+                title: "messageBar.speak",
+                systemImage: "speaker.wave.2.fill",
+                role: nil,
+                prominent: true,
+                enabled: model.canSpeak,
+                id: "speak-button",
+                action: model.speakMessage
+            )
+            barButton(
+                title: "messageBar.delete",
+                systemImage: "delete.left.fill",
+                role: nil,
+                prominent: false,
+                enabled: model.canEdit,
+                id: "delete-button",
+                action: model.deleteLastWord
+            )
+            barButton(
+                title: "messageBar.clear",
+                systemImage: "trash.fill",
+                role: .destructive,
+                prominent: false,
+                enabled: model.canEdit,
+                id: "clear-button",
+                action: model.clearMessage
+            )
         }
     }
 
-    /// The message itself. It is a button so tapping it speaks the message.
-    private var messageBar: some View {
-        Button(action: onSpeak) {
-            Group {
-                if text.isEmpty {
-                    Text("message.placeholder").foregroundStyle(.secondary)
-                } else {
-                    Text(verbatim: text)
-                }
+    @ViewBuilder
+    private func barButton(
+        title: LocalizedStringKey,
+        systemImage: String,
+        role: ButtonRole?,
+        prominent: Bool,
+        enabled: Bool,
+        id: String,
+        action: @escaping () -> Void
+    ) -> some View {
+        let button = Button(role: role, action: action) {
+            VStack(spacing: 2) {
+                Image(systemName: systemImage)
+                    .font(.title3)
+                Text(title)
+                    .font(.caption.weight(.semibold))
             }
-            .font(.title.weight(.semibold))
-            .foregroundStyle(Color.primary)
-            .frame(maxWidth: .infinity, minHeight: BoardMetrics.minTargetSize, alignment: .leading)
-            .padding(.horizontal, 12)
-            .padding(.vertical, 8)
-            .background(Color(.secondarySystemBackground))
-            .clipShape(RoundedRectangle(cornerRadius: 12))
+            .frame(minWidth: BoardMetrics.minTargetSize, minHeight: BoardMetrics.minTargetSize)
+            .padding(.horizontal, 6)
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
-        .disabled(!canSpeak)
-        .accessibilityLabel(accessibilityText)
-        .accessibilityHint(Text("message.hint"))
-        .accessibilityIdentifier("message-bar")
-    }
+        .disabled(!enabled)
+        .accessibilityIdentifier(id)
 
-    private var accessibilityText: Text {
-        text.isEmpty ? Text("message.accessibility.empty") : Text("message.accessibility \(text)")
+        if prominent {
+            button.buttonStyle(.borderedProminent)
+        } else {
+            button.buttonStyle(.bordered)
+        }
     }
-}
-
-#Preview {
-    ContentView()
 }

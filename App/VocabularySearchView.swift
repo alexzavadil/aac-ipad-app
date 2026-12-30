@@ -10,6 +10,7 @@ struct VocabularySearchView: View {
     @ObservedObject var model: BoardViewModel
     @ObservedObject var editLock: EditLock
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.colorScheme) private var colorScheme
 
     @State private var query = ""
     @State private var showingUnlockSheet = false
@@ -137,12 +138,18 @@ struct VocabularySearchView: View {
                                         dismiss()
                                     } label: {
                                         HStack(spacing: 12) {
-                                            resultIcon(hit)
+                                            let hitStyle = BoardTheme.tileStyle(baseFill: model.fillColour(forKey: hit.colourKey),
+                                                                                baseText: model.textColour,
+                                                                                colorScheme: colorScheme,
+                                                                                highContrast: model.settings.highContrastEnabled,
+                                                                                isNegation: hit.isNegation,
+                                                                                showsTextOnly: hit.source == .text && model.customPhoto(for: hit.id) == nil)
+                                            resultIcon(hit, style: hitStyle)
                                                 .frame(width: 52, height: 52)
-                                                .background(model.fillColour(forKey: hit.colourKey))
+                                                .background(hitStyle.background)
                                                 .clipShape(RoundedRectangle(cornerRadius: 10))
                                                 .overlay(RoundedRectangle(cornerRadius: 10)
-                                                    .stroke(Color.black.opacity(0.35), lineWidth: 2))
+                                                    .stroke(hitStyle.border, lineWidth: hitStyle.borderWidth))
 
                                             VStack(alignment: .leading, spacing: 2) {
                                                 Text(verbatim: hit.label)
@@ -197,15 +204,25 @@ struct VocabularySearchView: View {
     }
 
     @ViewBuilder
-    private func resultIcon(_ hit: VocabularySearchResult) -> some View {
+    private func resultIcon(_ hit: VocabularySearchResult, style: TileStyle) -> some View {
         if let custom = model.customPhoto(for: hit.id) {
             Image(uiImage: custom).resizable().scaledToFill()
         } else if let symbol = hit.symbol, UIImage(named: symbol) != nil {
-            Image(symbol).resizable().scaledToFit().padding(4)
+            if style.usesLightSymbolPlate {
+                Image(symbol)
+                    .resizable()
+                    .scaledToFit()
+                    .padding(3)
+                    .background(Color.white)
+                    .clipShape(RoundedRectangle(cornerRadius: 6))
+                    .padding(4)
+            } else {
+                Image(symbol).resizable().scaledToFit().padding(4)
+            }
         } else {
             Text(verbatim: String(hit.label.prefix(3)))
                 .font(.headline.weight(.bold))
-                .foregroundStyle(model.textColour)
+                .foregroundStyle(style.text)
         }
     }
 }

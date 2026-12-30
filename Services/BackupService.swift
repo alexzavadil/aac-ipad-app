@@ -2,8 +2,8 @@ import Foundation
 import SwiftUI
 import UniformTypeIdentifiers
 
-/// US-17: Single-file offline backup package containing settings, personal words, hidden seats,
-/// and custom photos. Explicitly excludes the Keychain edit-lock PIN.
+/// US-17: Single-file offline backup package containing settings, personal words, subfolders,
+/// hidden seats, and custom photos. Explicitly excludes the Keychain edit-lock PIN.
 struct BoardBackup: Codable, Equatable {
     static let currentSchemaVersion = 1
 
@@ -17,6 +17,9 @@ struct BoardBackup: Codable, Equatable {
     let selectionMode: SelectionMode
     let holdDurationSeconds: Double
     let verbTensesEnabled: Bool
+    let appearanceMode: AppearanceMode
+    let highContrastEnabled: Bool
+    let subfolders: [PersonalSubfolder]
     let personalWords: [PersonalWord]
     let hiddenWordIDs: [String]
     /// Custom button photos keyed by button id, encoded as base64 JPEG data.
@@ -33,6 +36,9 @@ struct BoardBackup: Codable, Equatable {
         case selectionMode
         case holdDurationSeconds
         case verbTensesEnabled
+        case appearanceMode
+        case highContrastEnabled
+        case subfolders
         case personalWords
         case hiddenWordIDs
         case customPhotosBase64
@@ -48,6 +54,9 @@ struct BoardBackup: Codable, Equatable {
          selectionMode: SelectionMode,
          holdDurationSeconds: Double,
          verbTensesEnabled: Bool = false,
+         appearanceMode: AppearanceMode = .system,
+         highContrastEnabled: Bool = false,
+         subfolders: [PersonalSubfolder] = [],
          personalWords: [PersonalWord],
          hiddenWordIDs: [String],
          customPhotosBase64: [String: String]) {
@@ -61,6 +70,9 @@ struct BoardBackup: Codable, Equatable {
         self.selectionMode = selectionMode
         self.holdDurationSeconds = holdDurationSeconds
         self.verbTensesEnabled = verbTensesEnabled
+        self.appearanceMode = appearanceMode
+        self.highContrastEnabled = highContrastEnabled
+        self.subfolders = subfolders
         self.personalWords = personalWords
         self.hiddenWordIDs = hiddenWordIDs
         self.customPhotosBase64 = customPhotosBase64
@@ -77,8 +89,11 @@ struct BoardBackup: Codable, Equatable {
         speechPitch = try c.decode(Float.self, forKey: .speechPitch)
         selectionMode = try c.decode(SelectionMode.self, forKey: .selectionMode)
         holdDurationSeconds = try c.decode(Double.self, forKey: .holdDurationSeconds)
-        // Older backups without verbTensesEnabled decode cleanly as false (default off).
+        // Older backups without newer fields decode cleanly with safe defaults.
         verbTensesEnabled = try c.decodeIfPresent(Bool.self, forKey: .verbTensesEnabled) ?? false
+        appearanceMode = try c.decodeIfPresent(AppearanceMode.self, forKey: .appearanceMode) ?? .system
+        highContrastEnabled = try c.decodeIfPresent(Bool.self, forKey: .highContrastEnabled) ?? false
+        subfolders = try c.decodeIfPresent([PersonalSubfolder].self, forKey: .subfolders) ?? []
         personalWords = try c.decode([PersonalWord].self, forKey: .personalWords)
         hiddenWordIDs = try c.decode([String].self, forKey: .hiddenWordIDs)
         customPhotosBase64 = try c.decode([String: String].self, forKey: .customPhotosBase64)
@@ -112,6 +127,9 @@ enum BackupService {
                            selectionMode: settings.selectionMode,
                            holdDurationSeconds: settings.holdDurationSeconds,
                            verbTensesEnabled: settings.verbTensesEnabled,
+                           appearanceMode: settings.appearanceMode,
+                           highContrastEnabled: settings.highContrastEnabled,
+                           subfolders: personalVocabulary.subfolders,
                            personalWords: personalVocabulary.personalWords,
                            hiddenWordIDs: personalVocabulary.hiddenWordIDs.sorted(),
                            customPhotosBase64: encodedPhotos)
@@ -139,7 +157,7 @@ enum BackupService {
         return backup
     }
 
-    /// Restores a validated backup, replacing settings, personal words, hidden seats, and custom photos.
+    /// Restores a validated backup, replacing settings, subfolders, personal words, hidden seats, and custom photos.
     /// Leaves the Keychain edit-lock PIN untouched.
     static func restore(_ backup: BoardBackup,
                         to settings: AppSettings,
@@ -153,9 +171,12 @@ enum BackupService {
         settings.selectionMode = backup.selectionMode
         settings.holdDurationSeconds = backup.holdDurationSeconds
         settings.verbTensesEnabled = backup.verbTensesEnabled
+        settings.appearanceMode = backup.appearanceMode
+        settings.highContrastEnabled = backup.highContrastEnabled
 
         try personalVocabulary.replaceAll(personalWords: backup.personalWords,
-                                          hiddenWordIDs: Set(backup.hiddenWordIDs))
+                                          hiddenWordIDs: Set(backup.hiddenWordIDs),
+                                          subfolders: backup.subfolders)
 
         var decodedPhotos: [String: Data] = [:]
         for (id, b64) in backup.customPhotosBase64 {

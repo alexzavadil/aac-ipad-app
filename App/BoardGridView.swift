@@ -6,11 +6,6 @@ import UIKit
 /// Every preset uses the same 8 columns and 8 rows, so a button keeps exactly the same size and
 /// screen position at 4x4, 6x6 and 8x8. Cells outside the current preset (and hidden/empty seats)
 /// are blank, non-interactive spaces that VoiceOver and Switch Control skip.
-///
-/// Each cell is at least `minTargetSize` square. The cells share the available space evenly, so the
-/// board fills the screen without scrolling whenever 8 rows and 8 columns of 60 pt fit. Only if the
-/// screen is too small for that does the grid keep 60 pt cells and scroll instead of shrinking them.
-/// Cells are laid out row by row, so Switch Control and VoiceOver follow the spatial order.
 struct BoardGridView: View {
     @ObservedObject var model: BoardViewModel
 
@@ -52,12 +47,11 @@ struct BoardGridView: View {
                        isNegation: item.isNegation,
                        fill: model.fillColour(for: item),
                        text: model.textColour,
+                       highContrast: model.settings.highContrastEnabled,
                        selectionMode: model.settings.selectionMode,
                        holdDuration: model.settings.holdDurationSeconds,
                        onTap: { model.select(item) })
         } else {
-            // Masked, hidden, or unused seat: keeps its place so other cells never move. Not a button,
-            // so it cannot be tapped, and hidden from VoiceOver and Switch Control.
             Color.clear
                 .allowsHitTesting(false)
                 .accessibilityHidden(true)
@@ -81,17 +75,25 @@ struct BoardGridLayout: Equatable {
         let fittedHeight = (available.height - gaps) / CGFloat(dimension)
         cellWidth = max(minimum, fittedWidth)
         cellHeight = max(minimum, fittedHeight)
-        // Allow a hair of rounding error before deciding to scroll.
         needsScrolling = fittedWidth < minimum - 0.01 || fittedHeight < minimum - 0.01
     }
 }
 
-/// Pure paging math for folder/fringe pages using the exact same 8x8 = 64-cell geometry as Home.
-struct FringePageLayout {
+/// Pure paging math for folder/fringe & subfolder pages using the exact same 8x8 = 64-cell geometry as Home.
+struct FringePageLayout: Equatable {
     static let cellsPerPage = BoardMetrics.fullBoardSize * BoardMetrics.fullBoardSize
+    static let slotsPerPage = cellsPerPage
+
+    let totalWords: Int
+    let pageCount: Int
+
+    init(totalWords: Int) {
+        self.totalWords = max(0, totalWords)
+        self.pageCount = Self.pageCount(forItemCount: self.totalWords)
+    }
 
     static func pageCount(forItemCount count: Int) -> Int {
-        max(1, (count + cellsPerPage - 1) / cellsPerPage)
+        max(1, (max(0, count) + cellsPerPage - 1) / cellsPerPage)
     }
 
     static func clampedPage(_ page: Int, itemCount: Int) -> Int {
@@ -110,71 +112,76 @@ struct FringePageLayout {
     static func itemIndex(row: Int, column: Int) -> Int {
         row * BoardMetrics.fullBoardSize + column
     }
+
+    /// Global slot index for (row, column) on the given 0-based page, or nil if beyond `totalWords`.
+    func wordIndex(page: Int, row: Int, column: Int) -> Int? {
+        let safePage = Self.clampedPage(page, itemCount: totalWords)
+        let index = safePage * Self.cellsPerPage + Self.itemIndex(row: row, column: column)
+        return index < totalWords ? index : nil
+    }
 }
 
-/// US-07: Fringe folder page using the EXACT same 8x8 button size, spacing, and grid geometry as the Home board.
-/// Cells fill left-to-right, top-to-bottom. Hidden words leave blank, non-interactive seats so neighbours never shift (US-15).
-/// If a folder has more than 64 words (e.g. after adding personal words), Previous / Next page controls appear (>= 60 pt).
+/// One slot on a fringe folder page: either a user-created subfolder tile or a word tile.
+enum FringeGridSlot {
+    case subfolder(PersonalSubfolder)
+    case word(FringeWord)
+}
+
+/// US-07 & US-23: Fringe folder grid using the EXACT same 8x8 cell size and spacing as the Home board.
+/// User-created subfolders appear first as folder-styled tiles, followed by the folder's words.
+/// Hidden subfolders and hidden words leave blank masked seats so neighbours never shift.
 struct FringeGridView: View {
-    let folder: FringeFolder
     @ObservedObject var model: BoardViewModel
+    let folder: FringeFolder
     @State private var currentPage = 0
 
     var body: some View {
-        let allWords = model.words(in: folder)
-        let totalPages = FringePageLayout.pageCount(forItemCount: allWords.count)
-        let safePage = FringePageLayout.clampedPage(currentPage, itemCount: allWords.count)
-        let pageWords = FringePageLayout.slice(allWords, page: safePage)
+        let subfolders = model.subfolders(in: folder)
+        let words = model.words(in: folder)
+        let slots: [FringeGridSlot] = subfolders.map { .subfolder($0) } + words.map { .word($0) }
+        let paging = FringePageLayout(totalWords: slots.count)
 
         VStack(spacing: BoardMetrics.spacing) {
             GeometryReader { proxy in
                 let layout = BoardGridLayout(available: proxy.size)
                 if layout.needsScrolling {
                     ScrollView([.vertical, .horizontal]) {
-                        fringeGrid(layout: layout, words: pageWords)
+                        grid(slots: slots, paging: paging, layout: layout)
                     }
                 } else {
-                    fringeGrid(layout: layout, words: pageWords)
+                    grid(slots: slots, paging: paging, layout: layout)
                         .frame(width: proxy.size.width, height: proxy.size.height, alignment: .topLeading)
                 }
             }
 
-            if totalPages > 1 {
-                HStack(spacing: BoardMetrics.spacing) {
+            if paging.pageCount > 1 {
+                HStack(spacing: 12) {
                     Button {
-                        currentPage = max(0, safePage - 1)
+                        currentPage = max(0, currentPage - 1)
                     } label: {
                         Label("Previous", systemImage: "chevron.left")
                             .font(.headline)
-                            .frame(minWidth: 130, minHeight: BoardMetrics.minTargetSize)
+                            .frame(minWidth: 120, minHeight: BoardMetrics.minTargetSize)
                     }
                     .buttonStyle(.bordered)
-                    .disabled(safePage == 0)
-                    .accessibilityLabel("Previous page")
+                    .disabled(currentPage == 0)
                     .accessibilityIdentifier("fringe-prev-page")
 
-                    Spacer()
-
-                    Text("Page \(safePage + 1) of \(totalPages)")
-                        .font(.headline)
+                    Text(verbatim: "Page \(currentPage + 1) of \(paging.pageCount)")
+                        .font(.subheadline.weight(.semibold))
                         .foregroundStyle(.secondary)
-                        .accessibilityLabel("Page \(safePage + 1) of \(totalPages)")
-
-                    Spacer()
 
                     Button {
-                        currentPage = min(totalPages - 1, safePage + 1)
+                        currentPage = min(paging.pageCount - 1, currentPage + 1)
                     } label: {
                         Label("Next", systemImage: "chevron.right")
                             .font(.headline)
-                            .frame(minWidth: 130, minHeight: BoardMetrics.minTargetSize)
+                            .frame(minWidth: 120, minHeight: BoardMetrics.minTargetSize)
                     }
                     .buttonStyle(.bordered)
-                    .disabled(safePage >= totalPages - 1)
-                    .accessibilityLabel("Next page")
+                    .disabled(currentPage >= paging.pageCount - 1)
                     .accessibilityIdentifier("fringe-next-page")
                 }
-                .accessibilityElement(children: .contain)
             }
         }
         .onChange(of: folder.id) { _, _ in
@@ -182,12 +189,12 @@ struct FringeGridView: View {
         }
     }
 
-    private func fringeGrid(layout: BoardGridLayout, words: [FringeWord]) -> some View {
+    private func grid(slots: [FringeGridSlot], paging: FringePageLayout, layout: BoardGridLayout) -> some View {
         VStack(alignment: .leading, spacing: BoardMetrics.spacing) {
             ForEach(0..<BoardMetrics.fullBoardSize, id: \.self) { row in
                 HStack(spacing: BoardMetrics.spacing) {
                     ForEach(0..<BoardMetrics.fullBoardSize, id: \.self) { column in
-                        fringeCell(row: row, column: column, words: words)
+                        slotCell(slots: slots, paging: paging, row: row, column: column)
                             .frame(width: layout.cellWidth, height: layout.cellHeight)
                     }
                 }
@@ -196,10 +203,140 @@ struct FringeGridView: View {
     }
 
     @ViewBuilder
-    private func fringeCell(row: Int, column: Int, words: [FringeWord]) -> some View {
-        let index = FringePageLayout.itemIndex(row: row, column: column)
-        if index < words.count {
-            let word = words[index]
+    private func slotCell(slots: [FringeGridSlot], paging: FringePageLayout, row: Int, column: Int) -> some View {
+        if let idx = paging.wordIndex(page: currentPage, row: row, column: column) {
+            switch slots[idx] {
+            case .subfolder(let subfolder):
+                if model.isWordHidden(subfolder.id) {
+                    Color.clear
+                        .allowsHitTesting(false)
+                        .accessibilityHidden(true)
+                } else {
+                    SubfolderButton(subfolder: subfolder,
+                                    customPhoto: model.customPhoto(for: subfolder.id),
+                                    fill: model.fillColour(for: folder),
+                                    text: model.textColour,
+                                    highContrast: model.settings.highContrastEnabled,
+                                    onTap: { model.openSubfolder(subfolder) })
+                }
+            case .word(let word):
+                if model.isWordHidden(word.id) {
+                    Color.clear
+                        .allowsHitTesting(false)
+                        .accessibilityHidden(true)
+                } else {
+                    WordButton(id: word.id,
+                               label: word.label,
+                               symbol: word.symbol,
+                               source: word.source,
+                               customPhoto: model.customPhoto(for: word.id),
+                               isNegation: word.isNegation,
+                               fill: model.fillColour(for: word, in: folder),
+                               text: model.textColour,
+                               highContrast: model.settings.highContrastEnabled,
+                               selectionMode: model.settings.selectionMode,
+                               holdDuration: model.settings.holdDurationSeconds,
+                               onTap: { model.select(word, in: folder) })
+                }
+            }
+        } else {
+            Color.clear
+                .allowsHitTesting(false)
+                .accessibilityHidden(true)
+        }
+    }
+}
+
+/// US-23: Subfolder grid using the exact same 8x8 cell size, spacing, and paging as the Home and Fringe grids.
+struct SubfolderGridView: View {
+    @ObservedObject var model: BoardViewModel
+    let folder: FringeFolder
+    let subfolder: PersonalSubfolder
+    @State private var currentPage = 0
+
+    var body: some View {
+        let words = model.words(in: subfolder)
+        let paging = FringePageLayout(totalWords: words.count)
+
+        VStack(spacing: BoardMetrics.spacing) {
+            if words.isEmpty {
+                VStack(spacing: 12) {
+                    Image(systemName: "folder")
+                        .font(.system(size: 40))
+                        .foregroundStyle(.secondary)
+                    Text(verbatim: "\(subfolder.label) has no words yet.")
+                        .font(.title3.weight(.semibold))
+                    Text("Unlock Settings → Personal words & subfolders to add words here.")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.center)
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .padding()
+            } else {
+                GeometryReader { proxy in
+                    let layout = BoardGridLayout(available: proxy.size)
+                    if layout.needsScrolling {
+                        ScrollView([.vertical, .horizontal]) {
+                            grid(words: words, paging: paging, layout: layout)
+                        }
+                    } else {
+                        grid(words: words, paging: paging, layout: layout)
+                            .frame(width: proxy.size.width, height: proxy.size.height, alignment: .topLeading)
+                    }
+                }
+            }
+
+            if paging.pageCount > 1 {
+                HStack(spacing: 12) {
+                    Button {
+                        currentPage = max(0, currentPage - 1)
+                    } label: {
+                        Label("Previous", systemImage: "chevron.left")
+                            .font(.headline)
+                            .frame(minWidth: 120, minHeight: BoardMetrics.minTargetSize)
+                    }
+                    .buttonStyle(.bordered)
+                    .disabled(currentPage == 0)
+
+                    Text(verbatim: "Page \(currentPage + 1) of \(paging.pageCount)")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(.secondary)
+
+                    Button {
+                        currentPage = min(paging.pageCount - 1, currentPage + 1)
+                    } label: {
+                        Label("Next", systemImage: "chevron.right")
+                            .font(.headline)
+                            .frame(minWidth: 120, minHeight: BoardMetrics.minTargetSize)
+                    }
+                    .buttonStyle(.bordered)
+                    .disabled(currentPage >= paging.pageCount - 1)
+                }
+            }
+        }
+        .onChange(of: subfolder.id) { _, _ in
+            currentPage = 0
+        }
+    }
+
+    private func grid(words: [FringeWord], paging: FringePageLayout, layout: BoardGridLayout) -> some View {
+        VStack(alignment: .leading, spacing: BoardMetrics.spacing) {
+            ForEach(0..<BoardMetrics.fullBoardSize, id: \.self) { row in
+                HStack(spacing: BoardMetrics.spacing) {
+                    ForEach(0..<BoardMetrics.fullBoardSize, id: \.self) { column in
+                        wordCell(words: words, paging: paging, row: row, column: column)
+                            .frame(width: layout.cellWidth, height: layout.cellHeight)
+                    }
+                }
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func wordCell(words: [FringeWord], paging: FringePageLayout, row: Int, column: Int) -> some View {
+        if let idx = paging.wordIndex(page: currentPage, row: row, column: column) {
+            let word = words[idx]
             if model.isWordHidden(word.id) {
                 Color.clear
                     .allowsHitTesting(false)
@@ -213,6 +350,7 @@ struct FringeGridView: View {
                            isNegation: word.isNegation,
                            fill: model.fillColour(for: word, in: folder),
                            text: model.textColour,
+                           highContrast: model.settings.highContrastEnabled,
                            selectionMode: model.settings.selectionMode,
                            holdDuration: model.settings.holdDurationSeconds,
                            onTap: { model.select(word, in: folder) })
@@ -221,6 +359,103 @@ struct FringeGridView: View {
             Color.clear
                 .allowsHitTesting(false)
                 .accessibilityHidden(true)
+        }
+    }
+}
+
+/// US-23: Folder-styled tile for a user-created subfolder on a fringe page.
+/// Matches the exact 8x8 button size while showing a clear folder tab badge so it is distinct from speaking words.
+struct SubfolderButton: View {
+    let subfolder: PersonalSubfolder
+    let customPhoto: UIImage?
+    let fill: Color
+    let text: Color
+    let highContrast: Bool
+    let onTap: () -> Void
+
+    @Environment(\.colorScheme) private var colorScheme
+
+    private var style: TileStyle {
+        BoardTheme.tileStyle(baseFill: fill,
+                             baseText: text,
+                             colorScheme: colorScheme,
+                             highContrast: highContrast,
+                             isNegation: false,
+                             showsTextOnly: false)
+    }
+
+    var body: some View {
+        Button(action: onTap) {
+            ZStack(alignment: .topTrailing) {
+                VStack(spacing: 0) {
+                    if let accentBar = style.accentBar {
+                        accentBar.frame(height: highContrast ? 6 : 4)
+                    }
+                    VStack(spacing: 2) {
+                        if let customPhoto {
+                            Image(uiImage: customPhoto)
+                                .resizable()
+                                .scaledToFill()
+                                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                                .clipShape(RoundedRectangle(cornerRadius: 6))
+                                .accessibilityHidden(true)
+                        } else if let symbol = subfolder.symbol, UIImage(named: symbol) != nil {
+                            symbolImage(symbol)
+                                .accessibilityHidden(true)
+                        } else {
+                            Image(systemName: "folder.fill")
+                                .font(.title2)
+                                .foregroundStyle(style.text)
+                                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                                .accessibilityHidden(true)
+                        }
+                        Text(verbatim: subfolder.label)
+                            .font(.callout.weight(.bold))
+                            .foregroundStyle(style.text)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.65)
+                    }
+                    .padding(4)
+                }
+
+                // Clear folder badge in the top-right corner
+                Image(systemName: "folder.fill")
+                    .font(.caption2.weight(.bold))
+                    .foregroundStyle(colorScheme == .dark ? .black : .white)
+                    .padding(4)
+                    .background(colorScheme == .dark ? fill : Color.black.opacity(0.7))
+                    .clipShape(RoundedRectangle(cornerRadius: 5))
+                    .padding(4)
+                    .accessibilityHidden(true)
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background(style.background)
+            .overlay(RoundedRectangle(cornerRadius: 12)
+                .stroke(style.border, style: StrokeStyle(lineWidth: max(style.borderWidth, 3))))
+            .clipShape(RoundedRectangle(cornerRadius: 12))
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("\(subfolder.label) folder")
+        .accessibilityHint("Opens the \(subfolder.label) subfolder")
+        .accessibilityIdentifier("subfolder-\(subfolder.id)")
+    }
+
+    @ViewBuilder
+    private func symbolImage(_ name: String) -> some View {
+        if style.usesLightSymbolPlate {
+            Image(name)
+                .resizable()
+                .scaledToFit()
+                .padding(3)
+                .background(Color.white)
+                .clipShape(RoundedRectangle(cornerRadius: 7))
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+        } else {
+            Image(name)
+                .resizable()
+                .scaledToFit()
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
     }
 }
@@ -234,10 +469,12 @@ struct WordButton: View {
     let isNegation: Bool
     let fill: Color
     let text: Color
+    let highContrast: Bool
     let selectionMode: SelectionMode
     let holdDuration: Double
     let onTap: () -> Void
 
+    @Environment(\.colorScheme) private var colorScheme
     @State private var isHolding = false
 
     init(id: String,
@@ -248,6 +485,7 @@ struct WordButton: View {
          isNegation: Bool = false,
          fill: Color,
          text: Color,
+         highContrast: Bool = false,
          selectionMode: SelectionMode = .tap,
          holdDuration: Double = AppSettings.defaultHoldDurationSeconds,
          onTap: @escaping () -> Void) {
@@ -259,6 +497,7 @@ struct WordButton: View {
         self.isNegation = isNegation
         self.fill = fill
         self.text = text
+        self.highContrast = highContrast
         self.selectionMode = selectionMode
         self.holdDuration = holdDuration
         self.onTap = onTap
@@ -268,6 +507,7 @@ struct WordButton: View {
          customPhoto: UIImage? = nil,
          fill: Color,
          text: Color,
+         highContrast: Bool = false,
          selectionMode: SelectionMode = .tap,
          holdDuration: Double = AppSettings.defaultHoldDurationSeconds,
          onTap: @escaping () -> Void) {
@@ -279,6 +519,7 @@ struct WordButton: View {
                   isNegation: item.isNegation,
                   fill: fill,
                   text: text,
+                  highContrast: highContrast,
                   selectionMode: selectionMode,
                   holdDuration: holdDuration,
                   onTap: onTap)
@@ -288,57 +529,81 @@ struct WordButton: View {
         customPhoto == nil && source == .text
     }
 
+    private var style: TileStyle {
+        BoardTheme.tileStyle(baseFill: fill,
+                             baseText: text,
+                             colorScheme: colorScheme,
+                             highContrast: highContrast,
+                             isNegation: isNegation,
+                             showsTextOnly: showsTextOnly)
+    }
+
     private var borderWidth: CGFloat {
-        if isHolding { return max(BoardMetrics.negationBorderWidth, 5) }
-        if isNegation { return BoardMetrics.negationBorderWidth }
-        return showsTextOnly ? BoardMetrics.textOnlyBorderWidth : BoardMetrics.standardBorderWidth
+        if isHolding { return max(style.borderWidth, 5) }
+        return style.borderWidth
     }
 
     private var borderColour: Color {
         if isHolding { return Color.accentColor }
-        if isNegation { return Color(red: 0.10, green: 0.10, blue: 0.10) }
-        return Color.black.opacity(showsTextOnly ? 0.55 : 0.4)
+        return style.border
     }
 
     @ViewBuilder
     private var tileContent: some View {
-        Group {
-            if showsTextOnly {
-                // Deliberate text-only cell: the word itself is the symbol.
-                // Large bold type on the Fitzgerald colour, so position and colour carry the motor plan.
-                Text(verbatim: label)
-                    .font(.system(size: 28, weight: .bold, design: .rounded))
-                    .foregroundStyle(text)
-                    .minimumScaleFactor(0.4)
-                    .lineLimit(2)
-                    .multilineTextAlignment(.center)
-                    .padding(.horizontal, 6)
-            } else {
-                VStack(spacing: 4) {
-                    if let customPhoto {
-                        Image(uiImage: customPhoto)
-                            .resizable()
-                            .scaledToFit()
-                            .clipShape(RoundedRectangle(cornerRadius: 6))
-                            .accessibilityHidden(true)
-                    } else if let symbol, UIImage(named: symbol) != nil {
-                        Image(symbol)
-                            .resizable()
-                            .scaledToFit()
-                            .accessibilityHidden(true)
-                    }
+        VStack(spacing: 0) {
+            if let accentBar = style.accentBar {
+                accentBar.frame(height: highContrast ? 6 : 4)
+            }
+            Group {
+                if showsTextOnly {
                     Text(verbatim: label)
-                        .font(.title3.weight(.semibold))
-                        .foregroundStyle(text)
-                        .minimumScaleFactor(0.5)
-                        .lineLimit(2)
+                        .font(.title2.weight(.bold))
+                        .foregroundStyle(style.text)
                         .multilineTextAlignment(.center)
+                        .lineLimit(2)
+                        .minimumScaleFactor(0.55)
+                        .padding(6)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                } else {
+                    VStack(spacing: 2) {
+                        if let customPhoto {
+                            Image(uiImage: customPhoto)
+                                .resizable()
+                                .scaledToFill()
+                                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                                .clipShape(RoundedRectangle(cornerRadius: 6))
+                                .accessibilityHidden(true)
+                        } else if let symbol, UIImage(named: symbol) != nil {
+                            if style.usesLightSymbolPlate {
+                                // White rounded plate ensures black-line Mulberry & original symbols stay 100% visible in Dark Mode.
+                                Image(symbol)
+                                    .resizable()
+                                    .scaledToFit()
+                                    .padding(3)
+                                    .background(Color.white)
+                                    .clipShape(RoundedRectangle(cornerRadius: 7))
+                                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                                    .accessibilityHidden(true)
+                            } else {
+                                Image(symbol)
+                                    .resizable()
+                                    .scaledToFit()
+                                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                                    .accessibilityHidden(true)
+                            }
+                        }
+                        Text(verbatim: label)
+                            .font(.callout.weight(highContrast ? .bold : .semibold))
+                            .foregroundStyle(style.text)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.65)
+                    }
+                    .padding(4)
                 }
-                .padding(4)
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(fill)
+        .background(style.background)
         .overlay(RoundedRectangle(cornerRadius: 12)
             .stroke(borderColour, lineWidth: borderWidth))
         .clipShape(RoundedRectangle(cornerRadius: 12))
@@ -357,8 +622,6 @@ struct WordButton: View {
             .accessibilityHint(Text("board.button.hint"))
             .accessibilityIdentifier("cell-\(id)")
         } else {
-            // US-22: Press-and-hold selection for touch users, with standard accessibilityAction
-            // so VoiceOver, Switch Control, and Touch Accommodations remain fully accessible.
             tileContent
                 .onLongPressGesture(minimumDuration: holdDuration,
                                     maximumDistance: 30,
