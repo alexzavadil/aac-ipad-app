@@ -25,7 +25,7 @@ final class AppSettings: ObservableObject {
     static let maxSpeechRate: Float = 0.75
     static let minSpeechPitch: Float = 0.75
     static let maxSpeechPitch: Float = 1.5
-    static let defaultHoldDurationSeconds: Double = 0.5
+    nonisolated static let defaultHoldDurationSeconds: Double = 0.5
     static let minHoldDurationSeconds: Double = 0.2
     static let maxHoldDurationSeconds: Double = 2.0
 

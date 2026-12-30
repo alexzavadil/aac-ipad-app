@@ -167,7 +167,7 @@ final class V1FeatureTests: XCTestCase {
         try photosA.setPhoto(makePNGData(), for: added.id)
 
         let pinStore = InMemoryPinStore()
-        let editLock = EditLock(pinStore: pinStore)
+        let editLock = EditLock(store: pinStore)
         _ = editLock.unlockByHold()
         try editLock.setPIN("4829")
 
