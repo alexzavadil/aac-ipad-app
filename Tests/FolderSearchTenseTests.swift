@@ -135,9 +135,9 @@ final class FolderSearchTenseTests: XCTestCase {
         XCTAssertTrue(decoded.verbTensesEnabled)
 
         // Backward compatibility: older backups missing verbTensesEnabled decode cleanly as false.
-        let legacyJSON = String(data: data, encoding: .utf8)!
-            .replacingOccurrences(of: "  \"verbTensesEnabled\" : true,\n", with: "")
-            .data(using: .utf8)!
+        var dict = try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [String: Any])
+        dict.removeValue(forKey: "verbTensesEnabled")
+        let legacyJSON = try JSONSerialization.data(withJSONObject: dict)
         let legacyDecoded = try BackupService.decode(legacyJSON)
         XCTAssertFalse(legacyDecoded.verbTensesEnabled)
     }
