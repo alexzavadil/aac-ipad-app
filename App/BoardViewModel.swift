@@ -6,6 +6,8 @@ enum BoardMetrics {
     /// Minimum touch target in points, for every vocabulary cell and primary control.
     static let minTargetSize: CGFloat = 60
     static let spacing: CGFloat = 8
+    /// The home board is always laid out on the full 8x8 geometry; smaller presets mask cells.
+    static let fullBoardSize = 8
     /// Border widths: negation cells ("not", "no") get a thicker dark border as a non-colour cue.
     static let standardBorderWidth: CGFloat = 2
     static let textOnlyBorderWidth: CGFloat = 3

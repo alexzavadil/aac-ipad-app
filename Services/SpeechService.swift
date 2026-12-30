@@ -151,7 +151,7 @@ final class SpeechService: Speaking {
         output.stopImmediately()
         try? AVAudioSession.sharedInstance().setActive(true)
 
-        let utterance = AVSpeechUtterance(string: trimmed)
+        let utterance = AVSpeechUtterance(string: Self.pronunciationText(for: trimmed))
         utterance.rate = rate
         if let chosen = VoiceSelector.choose(from: installedVoices()),
            let voice = AVSpeechSynthesisVoice(identifier: chosen.identifier) {
@@ -163,6 +163,15 @@ final class SpeechService: Speaking {
         }
         currentMessage = (kind == .message) ? utterance : nil
         output.enqueue(utterance)
+    }
+
+    /// Text handed to `AVSpeechSynthesizer`.
+    ///
+    /// A lone capital "I" is read out as the letter name, "capital I". Lower-case "i" on its own is
+    /// spoken as the word "I" (sounds like "eye"). Only a standalone "I" is changed; "I" inside a
+    /// sentence is already spoken correctly and is left exactly as it is.
+    static func pronunciationText(for text: String) -> String {
+        text == "I" ? "i" : text
     }
 
     func stop() {

@@ -38,10 +38,11 @@ struct ContentView: View {
         return Text("app.title")
     }
 
-    /// Visual order: message bar and controls at top, fixed Home + folder toolbar below it (never taking a core seat),
-    /// then the grid (core home board or active fringe page), then settings.
+    /// Visual order: message bar and controls at top, with Settings at the top right, then the fixed Home + folder
+    /// toolbar below it (never taking a core seat), then the grid (core home board or active fringe page).
+    /// There is no bottom bar, so the full 8x8 grid has the rest of the screen.
     /// Accessibility order (VoiceOver and Switch Control): grid first (3), message controls (2),
-    /// Home + folder bar (1.5), then settings (1).
+    /// Home + folder bar (1.5). Settings sits last in the top row.
     private var boardScreen: some View {
         VStack(spacing: BoardMetrics.spacing) {
             MessageControlsView(text: model.messageText,
@@ -49,7 +50,8 @@ struct ContentView: View {
                                 canEdit: model.canEdit,
                                 onSpeak: { model.speakMessage() },
                                 onDelete: { model.deleteLastWord() },
-                                onClear: { model.clearMessage() })
+                                onClear: { model.clearMessage() },
+                                onSettings: { showingSettings = true })
                 .accessibilityElement(children: .contain)
                 .accessibilitySortPriority(2)
 
@@ -67,19 +69,6 @@ struct ContentView: View {
             .accessibilityElement(children: .contain)
             .accessibilitySortPriority(3)
 
-            HStack {
-                Spacer()
-                Button { showingSettings = true } label: {
-                    Image(systemName: "gearshape")
-                        .font(.title2)
-                        .frame(width: BoardMetrics.minTargetSize, height: BoardMetrics.minTargetSize)
-                }
-                .buttonStyle(.bordered)
-                .accessibilityLabel(Text("settings.button"))
-                .accessibilityIdentifier("settings-button")
-            }
-            .accessibilityElement(children: .contain)
-            .accessibilitySortPriority(1)
         }
         .padding(.horizontal, BoardMetrics.spacing)
         .padding(.bottom, BoardMetrics.spacing)
@@ -102,12 +91,16 @@ struct FolderNavigationBar: View {
                         .font(.caption.weight(.bold))
                         .lineLimit(1)
                 }
-                .foregroundStyle(model.isOnHomeBoard ? Color.white : model.textColour)
+                // Same colours on the home board and on every fringe page. Previously the icon and label
+                // switched to the near-black cell text colour (#1A1A1A) on fringe pages, which read as
+                // the Home button "going black". The current page is shown by the thicker border instead.
+                .foregroundStyle(Color.white)
                 .frame(minWidth: 76, minHeight: BoardMetrics.minTargetSize)
                 .padding(.horizontal, 6)
-                .background(model.isOnHomeBoard ? Color.accentColor : Color(.secondarySystemBackground))
+                .background(Color.accentColor)
                 .overlay(RoundedRectangle(cornerRadius: 10)
-                    .stroke(Color.black.opacity(0.45), lineWidth: model.isOnHomeBoard ? 3 : 2))
+                    .stroke(Color.black.opacity(model.isOnHomeBoard ? 0.9 : 0.45),
+                            lineWidth: model.isOnHomeBoard ? 4 : 2))
                 .clipShape(RoundedRectangle(cornerRadius: 10))
                 .contentShape(Rectangle())
             }
@@ -165,6 +158,7 @@ struct MessageControlsView: View {
     let onSpeak: () -> Void
     let onDelete: () -> Void
     let onClear: () -> Void
+    let onSettings: () -> Void
 
     var body: some View {
         HStack(spacing: BoardMetrics.spacing) {
@@ -199,6 +193,16 @@ struct MessageControlsView: View {
             .disabled(!canEdit)
             .accessibilityLabel(Text("clear.button"))
             .accessibilityIdentifier("clear-button")
+
+            // Settings, top right. Opens the locked settings sheet (edit lock unchanged).
+            Button(action: onSettings) {
+                Image(systemName: "gearshape")
+                    .font(.title2)
+                    .frame(width: BoardMetrics.minTargetSize, height: BoardMetrics.minTargetSize)
+            }
+            .buttonStyle(.bordered)
+            .accessibilityLabel(Text("settings.button"))
+            .accessibilityIdentifier("settings-button")
         }
     }
 

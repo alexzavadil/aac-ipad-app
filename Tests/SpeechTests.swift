@@ -134,6 +134,34 @@ final class SpeechTests: XCTestCase {
         XCTAssertEqual(output.events, [.stop, .speak("want"), .stop, .speak("I want more")])
     }
 
+    // A tapped "I" must not be spoken as "capital I"
+
+    func testStandaloneCapitalIIsSpokenAsTheWordNotTheLetterName() {
+        let output = FakeOutput()
+        let service = SpeechService(output: output, installedVoices: { [] })
+        service.speak("I", kind: .word)
+        XCTAssertEqual(output.utterances.map(\.speechString), ["i"])
+        XCTAssertEqual(SpeechService.pronunciationText(for: "I"), "i")
+    }
+
+    func testStandaloneIWithSurroundingWhitespaceIsAlsoNormalised() {
+        let output = FakeOutput()
+        let service = SpeechService(output: output, installedVoices: { [] })
+        service.speak(" I \n", kind: .word)
+        XCTAssertEqual(output.utterances.map(\.speechString), ["i"])
+    }
+
+    func testSentencesStartingWithIAreUnchanged() {
+        let output = FakeOutput()
+        let service = SpeechService(output: output, installedVoices: { [] })
+        service.speak("I want more", kind: .message)
+        service.speak("I like", kind: .word)
+        service.speak("want I", kind: .message)
+        XCTAssertEqual(output.utterances.map(\.speechString), ["I want more", "I like", "want I"])
+        XCTAssertEqual(SpeechService.pronunciationText(for: "it"), "it")
+        XCTAssertEqual(SpeechService.pronunciationText(for: "In"), "In")
+    }
+
     func testStopClearsTheSpeakingFlag() {
         let output = FakeOutput()
         let service = SpeechService(output: output, installedVoices: { [] })

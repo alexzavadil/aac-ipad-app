@@ -1,31 +1,40 @@
 import SwiftUI
 import UIKit
 
-/// A fixed-position grid for the current preset. Each cell is at least `minTargetSize` square;
-/// if the screen is too small the grid scrolls instead of shrinking the buttons.
+/// The home board, always laid out on the full 8x8 geometry (US-08 motor planning).
+///
+/// Every preset uses the same 8 columns and 8 rows, so a button keeps exactly the same size and
+/// screen position at 4x4, 6x6 and 8x8. Cells outside the current preset (and empty seats) are
+/// blank, non-interactive spaces that VoiceOver and Switch Control skip.
+///
+/// Each cell is at least `minTargetSize` square. The cells share the available space evenly, so the
+/// board fills the screen without scrolling whenever 8 rows and 8 columns of 60 pt fit. Only if the
+/// screen is too small for that does the grid keep 60 pt cells and scroll instead of shrinking them.
 /// Cells are laid out row by row, so Switch Control and VoiceOver follow the spatial order.
 struct BoardGridView: View {
     @ObservedObject var model: BoardViewModel
 
     var body: some View {
         GeometryReader { proxy in
-            let spacing = BoardMetrics.spacing
-            let count = model.preset.size
-            let side = CGFloat(count)
-            let cellWidth = max(BoardMetrics.minTargetSize,
-                                (proxy.size.width - spacing * (side - 1)) / side)
-            let cellHeight = max(BoardMetrics.minTargetSize,
-                                 (proxy.size.height - spacing * (side - 1)) / side)
+            let layout = BoardGridLayout(available: proxy.size)
+            if layout.needsScrolling {
+                ScrollView([.vertical, .horizontal]) {
+                    grid(layout)
+                }
+            } else {
+                grid(layout)
+                    .frame(width: proxy.size.width, height: proxy.size.height, alignment: .topLeading)
+            }
+        }
+    }
 
-            ScrollView(.vertical) {
-                VStack(spacing: spacing) {
-                    ForEach(0..<count, id: \.self) { row in
-                        HStack(spacing: spacing) {
-                            ForEach(0..<count, id: \.self) { column in
-                                cell(row: row, column: column)
-                                    .frame(width: cellWidth, height: cellHeight)
-                            }
-                        }
+    private func grid(_ layout: BoardGridLayout) -> some View {
+        VStack(alignment: .leading, spacing: BoardMetrics.spacing) {
+            ForEach(0..<BoardMetrics.fullBoardSize, id: \.self) { row in
+                HStack(spacing: BoardMetrics.spacing) {
+                    ForEach(0..<BoardMetrics.fullBoardSize, id: \.self) { column in
+                        cell(row: row, column: column)
+                            .frame(width: layout.cellWidth, height: layout.cellHeight)
                     }
                 }
             }
@@ -45,9 +54,33 @@ struct BoardGridView: View {
                        text: model.textColour,
                        onTap: { model.select(item) })
         } else {
-            // Masked or unused seat: keeps its place so other cells never move.
-            Color.clear.accessibilityHidden(true)
+            // Masked or unused seat: keeps its place so other cells never move. Not a button,
+            // so it cannot be tapped, and hidden from VoiceOver and Switch Control.
+            Color.clear
+                .allowsHitTesting(false)
+                .accessibilityHidden(true)
         }
+    }
+}
+
+/// Cell sizes for the fixed 8x8 home board inside a given area.
+struct BoardGridLayout: Equatable {
+    let cellWidth: CGFloat
+    let cellHeight: CGFloat
+    /// True only when even 60 pt cells cannot fit, so the grid must scroll.
+    let needsScrolling: Bool
+
+    init(available: CGSize,
+         dimension: Int = BoardMetrics.fullBoardSize,
+         spacing: CGFloat = BoardMetrics.spacing,
+         minimum: CGFloat = BoardMetrics.minTargetSize) {
+        let gaps = spacing * CGFloat(max(dimension - 1, 0))
+        let fittedWidth = (available.width - gaps) / CGFloat(dimension)
+        let fittedHeight = (available.height - gaps) / CGFloat(dimension)
+        cellWidth = max(minimum, fittedWidth)
+        cellHeight = max(minimum, fittedHeight)
+        // Allow a hair of rounding error before deciding to scroll.
+        needsScrolling = fittedWidth < minimum - 0.01 || fittedHeight < minimum - 0.01
     }
 }
 
