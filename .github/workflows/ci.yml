@@ -38,6 +38,9 @@ jobs:
           # The Clinical Advisor's CSV is the source of truth; the bundled JSON is generated from it.
           python3 scripts/generate_vocabulary.py --check
 
+      - name: Test distribution scripts
+        run: python3 -m unittest discover -s scripts/tests -v
+
       - name: Install XcodeGen
         run: brew install xcodegen
 
