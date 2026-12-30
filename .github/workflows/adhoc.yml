@@ -1,0 +1,298 @@
+# Manual ad hoc build for registered iPads. See docs/ci/README.md.
+# The GitHub environment "testflight" exists and allows deployments only from main.
+# Uses the same environment secrets as TestFlight (never commit them):
+#   ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8_BASE64, TEAM_ID
+# Nothing is uploaded to App Store Connect.
+
+name: Ad hoc
+
+on:
+  workflow_dispatch:   # manual only
+    inputs:
+      udid:
+        description: "UDID of an iPad to register (leave empty to use already registered devices)"
+        required: false
+        default: ""
+        type: string
+      device_name:
+        description: "Generic device name, for example SC Talk iPad (no child's name)"
+        required: false
+        default: ""
+        type: string
+      register_only:
+        description: "Only register and list devices; do not build or publish"
+        required: false
+        default: false
+        type: boolean
+      hosting:
+        description: "Where to put the install bundle"
+        required: false
+        default: prerelease
+        type: choice
+        options:
+          - prerelease
+          - artifact-only
+
+permissions: {}
+
+defaults:
+  run:
+    shell: bash
+
+concurrency:
+  group: adhoc-distribution
+  cancel-in-progress: false
+
+env:
+  # Separate range from TestFlight builds (100 + the TestFlight run number).
+  BUILD_OFFSET: "10000"
+
+jobs:
+  adhoc:
+    name: Build ad hoc install
+    if: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' }}
+    runs-on: macos-latest
+    timeout-minutes: 45
+    environment:
+      name: testflight
+    permissions:
+      # Write access is needed only to publish the GitHub prerelease.
+      contents: write
+    steps:
+      - name: Check out main commit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Validate and mask device input
+        env:
+          HAS_UDID: ${{ inputs.udid != '' }}
+          HAS_DEVICE_NAME: ${{ inputs.device_name != '' }}
+        run: |
+          set -euo pipefail
+          # Read the input from the event so the runner does not print it as a step variable.
+          python3 - <<'PY'
+          import json, os, subprocess, sys
+          sys.path.insert(0, "scripts")
+          from register_device import mask
+          with open(os.environ["GITHUB_EVENT_PATH"], encoding="utf-8") as f:
+              inputs = json.load(f).get("inputs") or {}
+          udid = inputs.get("udid") or ""
+          name = inputs.get("device_name") or ""
+          if bool(udid) != (os.environ.get("HAS_UDID") == "true") or bool(name) != (os.environ.get("HAS_DEVICE_NAME") == "true"):
+              sys.exit("Could not read the device inputs from the workflow event.")
+          for value in (udid, udid.strip(), udid.strip().lower(), udid.strip().upper()):
+              mask(value)
+          env = dict(os.environ, SC_TALK_DEVICE_UDID=udid, SC_TALK_DEVICE_NAME=name)
+          result = subprocess.run([sys.executable, "scripts/register_device.py", "--validate-only"], env=env)
+          if result.returncode:
+              sys.exit(result.returncode)
+          with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as f:
+              f.write("SC_TALK_DEVICE_UDID=" + udid.strip() + chr(10))
+              f.write("SC_TALK_DEVICE_NAME=" + name.strip() + chr(10))
+          PY
+
+      - name: Check run and toolchain
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = "refs/heads/main"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          if [ "$GITHUB_RUN_ATTEMPT" != "1" ]; then
+            echo "::error::Re-running this run would reuse its build number. Start a new manual run instead."
+            exit 1
+          fi
+          [[ "$GITHUB_RUN_NUMBER" =~ ^[1-9][0-9]*$ ]]
+          build=$((BUILD_OFFSET + GITHUB_RUN_NUMBER))
+          echo "BUILD_NUMBER=$build" >> "$GITHUB_ENV"
+          echo "Build number: $build"
+
+          xcodebuild -version
+          xcode=$(xcodebuild -version | awk 'NR==1 {print $2}' | cut -d. -f1)
+          sdk=$(xcrun --sdk iphoneos --show-sdk-version)
+          echo "iOS SDK: $sdk"
+          sdk_major=$(echo "$sdk" | cut -d. -f1)
+          required=26
+          # Apple requires the iOS 27 SDK starting April 2027.
+          if [[ "$(date -u +%Y-%m-%d)" > "2027-03-31" ]]; then
+            required=27
+          fi
+          if [ "$xcode" -lt "$required" ] || [ "$sdk_major" -lt "$required" ]; then
+            echo "::error::The selected Xcode or iOS SDK is too old. Required major version: $required. See docs/ci/README.md."
+            exit 1
+          fi
+
+      - name: Write App Store Connect API key
+        env:
+          ASC_KEY_P8_BASE64: ${{ secrets.ASC_KEY_P8_BASE64 }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          TEAM_ID: ${{ secrets.TEAM_ID }}
+        run: |
+          set -euo pipefail
+          umask 077
+          python3 - <<'PY'
+          import base64, os, sys
+          from pathlib import Path
+
+          for name in ("ASC_KEY_P8_BASE64", "ASC_KEY_ID", "ASC_ISSUER_ID", "TEAM_ID"):
+              if not os.environ.get(name):
+                  sys.exit(f"Missing environment secret: {name}")
+          if os.environ["TEAM_ID"] != "YAVVG58S3R":
+              sys.exit("TEAM_ID does not match the Southern Cross Community Church team.")
+          try:
+              data = base64.b64decode("".join(os.environ["ASC_KEY_P8_BASE64"].split()), validate=True)
+              text = data.decode("ascii")
+          except Exception:
+              sys.exit("ASC_KEY_P8_BASE64 is not valid base64-encoded key data.")
+          if not (text.strip().startswith("-----BEGIN PRIVATE KEY-----") and
+                  text.strip().endswith("-----END PRIVATE KEY-----")):
+              sys.exit("ASC_KEY_P8_BASE64 does not contain a .p8 private key.")
+
+          for line in text.splitlines():
+              if line and not line.startswith("-----"):
+                  print("::add-mask::" + line)
+
+          directory = Path(os.environ["RUNNER_TEMP"]) / "sctalk-signing"
+          directory.mkdir(mode=0o700, exist_ok=True)
+          os.chmod(directory, 0o700)
+          path = directory / "AuthKey.p8"
+          fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+          with os.fdopen(fd, "wb") as f:
+              os.fchmod(f.fileno(), 0o600)
+              f.write(data)
+          PY
+
+      - name: Register or list devices
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8_BASE64: ${{ secrets.ASC_KEY_P8_BASE64 }}
+          TEAM_ID: ${{ secrets.TEAM_ID }}
+          REGISTER_ONLY: ${{ inputs.register_only }}
+        run: |
+          set -euo pipefail
+          if [ "$REGISTER_ONLY" = "true" ]; then
+            python3 scripts/register_device.py
+          else
+            python3 scripts/register_device.py --require-enabled
+          fi
+
+      - name: Check offline and release requirements
+        if: ${{ !inputs.register_only }}
+        run: |
+          set -euo pipefail
+          if grep -rnE 'URLSession|NWConnection|NWPathMonitor|CFNetwork|WKWebView|import Network|URLRequest' App Models Services; then
+            echo "::error::Networking API found in app code"
+            exit 1
+          fi
+          python3 scripts/generate_vocabulary.py --check
+          python3 scripts/check_release.py
+
+      - name: Install XcodeGen and generate project
+        if: ${{ !inputs.register_only }}
+        run: |
+          brew install xcodegen
+          xcodegen generate
+
+      # SC Talk has no custom entitlements, app extensions, or App Groups.
+      # With no registered devices, automatic signing cannot create the development
+      # profile normally used for an archive. Archive without signing, as unsigned CI
+      # already does, and let -exportArchive apply cloud-managed distribution signing.
+      # This also avoids creating a new development certificate on each ephemeral runner.
+      # The local signed export is checked before anything is uploaded. If custom
+      # entitlements are added later, revisit this approach: an unsigned archive does
+      # not retain entitlements for the export to carry over.
+      - name: Archive (unsigned)
+        if: ${{ !inputs.register_only }}
+        run: |
+          set -euo pipefail
+          if git ls-files | grep -q '\.entitlements$'; then
+            echo "::error::Custom entitlements found. Review the archive signing approach before uploading."
+            exit 1
+          fi
+          xcodebuild archive \
+            -project SCTalk.xcodeproj -scheme SCTalk \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -archivePath build/SCTalk.xcarchive \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            CURRENT_PROJECT_VERSION="$BUILD_NUMBER"
+          python3 scripts/check_release.py \
+            --app build/SCTalk.xcarchive/Products/Applications/SCTalk.app \
+            --build "$BUILD_NUMBER"
+
+      - name: Export and verify ad hoc IPA
+        if: ${{ !inputs.register_only }}
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          TEAM_ID: ${{ secrets.TEAM_ID }}
+        run: |
+          set -euo pipefail
+          umask 077
+          options="$RUNNER_TEMP/sctalk-signing/ExportOptions.plist"
+          python3 - "$options" <<'PY'
+          import os, plistlib, sys
+          with open(sys.argv[1], "wb") as f:
+              plistlib.dump({
+                  "method": "release-testing",
+                  "destination": "export",
+                  "signingStyle": "automatic",
+                  "teamID": os.environ["TEAM_ID"],
+                  "manageAppVersionAndBuildNumber": False,
+              }, f)
+          PY
+          if ! python3 scripts/adhoc_bundle.py redact -- xcodebuild -exportArchive \
+            -archivePath build/SCTalk.xcarchive \
+            -exportOptionsPlist "$options" \
+            -exportPath build/export \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$RUNNER_TEMP/sctalk-signing/AuthKey.p8" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID"; then
+            echo "::error::Ad hoc export failed. An ad hoc profile requires at least one registered, enabled device. See docs/ci/README.md."
+            exit 1
+          fi
+          python3 scripts/check_signed_ipa.py --distribution adhoc 'build/export/*.ipa' "$BUILD_NUMBER"
+          python3 scripts/adhoc_bundle.py create \
+            --ipa 'build/export/*.ipa' \
+            --output build/adhoc \
+            --build "$BUILD_NUMBER" \
+            --repository "$GITHUB_REPOSITORY"
+          rm -rf -- "$RUNNER_TEMP/sctalk-signing"
+
+      - name: Save install bundle as artifact
+        if: ${{ !inputs.register_only }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: SCTalk-adhoc-${{ env.BUILD_NUMBER }}
+          path: build/adhoc/
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Publish GitHub prerelease
+        if: ${{ !inputs.register_only && inputs.hosting == 'prerelease' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 scripts/adhoc_bundle.py publish \
+            --directory build/adhoc \
+            --repository "$GITHUB_REPOSITORY" \
+            --build "$BUILD_NUMBER"
+
+      - name: Summarise artifact-only build
+        if: ${{ !inputs.register_only && inputs.hosting == 'artifact-only' }}
+        run: |
+          set -euo pipefail
+          python3 scripts/adhoc_bundle.py summary --directory build/adhoc --build "$BUILD_NUMBER"
+
+      - name: Remove App Store Connect API key
+        if: always()
+        run: |
+          set -euo pipefail
+          rm -rf -- "$RUNNER_TEMP/sctalk-signing"
+          test ! -e "$RUNNER_TEMP/sctalk-signing"

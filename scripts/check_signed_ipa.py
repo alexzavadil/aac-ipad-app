@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Verify a locally exported, distribution-signed IPA before uploading."""
+import datetime
 import fnmatch
 import glob
 import os
@@ -25,11 +26,31 @@ def check(condition, message):
         sys.exit(f"Signing check failed: {message}")
 
 
-def validate(entitlements, profile, info):
+def validate(entitlements, profile, info, distribution="testflight", expected_device=""):
+    check(distribution in ("testflight", "adhoc"), "unknown distribution method")
     check(info.get("CFBundleIdentifier") == BUNDLE, "unexpected bundle identifier")
     check(profile.get("TeamIdentifier") == [TEAM], "provisioning profile belongs to another team")
-    check("ProvisionedDevices" not in profile and not profile.get("ProvisionsAllDevices", False),
-          "provisioning profile is not an App Store distribution profile")
+    if distribution == "adhoc":
+        devices = profile.get("ProvisionedDevices")
+        check(isinstance(devices, list) and len(devices) > 0 and
+              all(isinstance(d, str) and d.strip() for d in devices),
+              "ad hoc provisioning profile does not list any devices")
+        check(not profile.get("ProvisionsAllDevices", False),
+              "provisioning profile is for enterprise distribution, not ad hoc")
+        check(profile.get("Entitlements", {}).get("get-task-allow", False) is False,
+              "ad hoc provisioning profile allows debugging")
+        if "ExpirationDate" in profile:
+            expires = profile["ExpirationDate"]
+            now = datetime.datetime.now(datetime.timezone.utc)
+            if expires.tzinfo is None:
+                expires = expires.replace(tzinfo=datetime.timezone.utc)
+            check(expires > now, "ad hoc provisioning profile has expired")
+        if expected_device:
+            check(expected_device.strip().lower() in {d.lower() for d in devices},
+                  "ad hoc provisioning profile does not include the supplied device")
+    else:
+        check("ProvisionedDevices" not in profile and not profile.get("ProvisionsAllDevices", False),
+              "provisioning profile is not an App Store distribution profile")
     allowed = profile.get("Entitlements", {})
     prefixes = profile.get("ApplicationIdentifierPrefix", [])
     app_id = entitlements.get("application-identifier", "")
@@ -54,7 +75,14 @@ def validate(entitlements, profile, info):
 
 
 def main():
-    pattern, build = sys.argv[1], sys.argv[2]
+    args = sys.argv[1:]
+    distribution = "testflight"
+    # Keep the original two-argument invocation used by TestFlight unchanged.
+    if len(args) == 4 and args[0] == "--distribution":
+        distribution = args[1]
+        args = args[2:]
+    check(len(args) == 2, "usage: check_signed_ipa.py [--distribution testflight|adhoc] IPA_GLOB BUILD")
+    pattern, build = args
     ipas = glob.glob(pattern)
     check(len(ipas) == 1, f"expected one IPA, found {len(ipas)}")
     with tempfile.TemporaryDirectory(dir=os.environ.get("RUNNER_TEMP")) as td:
@@ -82,7 +110,12 @@ def main():
             check=True, capture_output=True).stdout)
         with open(app / "Info.plist", "rb") as f:
             info = plistlib.load(f)
-        validate(entitlements, profile, info)
+        if distribution == "adhoc":
+            validate(entitlements, profile, info, distribution="adhoc",
+                     expected_device=os.environ.get("SC_TALK_DEVICE_UDID", ""))
+            print(f"Ad hoc provisioning profile devices: {len(profile['ProvisionedDevices'])}")
+        else:
+            validate(entitlements, profile, info)
         subprocess.run([
             sys.executable, str(Path(__file__).with_name("check_release.py")),
             "--app", str(app), "--build", build,

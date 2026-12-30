@@ -115,6 +115,135 @@ Marketing role, and gives them access to the app. Anyone else is an external tes
 requires TestFlight App Review. The Account Holder confirms fee-waiver eligibility when the
 membership renews.
 
+## Manual ad hoc install: `.github/workflows/adhoc.yml`
+Builds SC Talk for direct installation on registered iPads, for example an iPad whose
+Apple Account cannot use TestFlight because of its age. This is a separate workflow;
+.github/workflows/testflight.yml is unchanged. Both are manual only, run only on main,
+and use the same GitHub environment, testflight, which restricts deployments to main.
+No new secrets are needed. This workflow uploads nothing to App Store Connect or the App Store.
+
+### Register a device and build
+After this workflow is merged into main, register an iPad and build in one run:
+
+    gh workflow run adhoc.yml --repo alexzavadil/aac-ipad-app --ref main \
+      -f udid="<iPad UDID>" -f device_name="SC Talk test iPad"
+
+If the iPad is already registered, including through the Apple developer portal, omit
+both inputs:
+
+    gh workflow run adhoc.yml --repo alexzavadil/aac-ipad-app --ref main
+
+Other uses:
+
+    # Register only
+    gh workflow run adhoc.yml --repo alexzavadil/aac-ipad-app --ref main \
+      -f udid="<iPad UDID>" -f device_name="SC Talk test iPad" -F register_only=true
+
+    # List registered devices only
+    gh workflow run adhoc.yml --repo alexzavadil/aac-ipad-app --ref main -F register_only=true
+
+    # Build and save only a workflow artifact; do not publish a prerelease
+    gh workflow run adhoc.yml --repo alexzavadil/aac-ipad-app --ref main -f hosting=artifact-only
+
+scripts/register_device.py uses the App Store Connect API with the existing key.
+It accepts modern UDIDs (00008xxx-xxxxxxxxxxxxxxxx, 25 characters including the dash)
+and legacy 40-character hexadecimal UDIDs. An existing enabled device is reused.
+A disabled device causes the run to fail; re-enable it in the developer portal if needed.
+The workflow masks the supplied UDID and redacts UDIDs from Xcode export output.
+Workflow inputs are not GitHub secrets, and the repository is public: never commit a
+UDID, and use a generic device name rather than a child's name.
+
+Apple allows up to 100 iPads per membership year. Disabling a device does not free its
+slot during that year.
+https://developer.apple.com/help/account/devices/devices-overview/
+
+The script can also run locally with ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8_BASE64 and
+TEAM_ID set in the environment. With no input it lists devices. To register, also set
+SC_TALK_DEVICE_UDID and optionally SC_TALK_DEVICE_NAME. It needs only Python and OpenSSL.
+
+### Signing and build numbers
+The workflow archives without signing, then exports with method release-testing
+(Apple's current name for ad hoc distribution), destination export, and automatic signing.
+-allowProvisioningUpdates and the existing API key let Xcode use cloud-managed distribution
+signing and create or update the Xcode-managed ad hoc profile. Apple states that Xcode
+manages ad hoc provisioning profiles for you when automatic signing is used.
+https://developer.apple.com/help/account/provisioning-profiles/create-an-ad-hoc-provisioning-profile/
+https://developer.apple.com/help/account/certificates/cloud-managed-certificates/
+
+The same cloud-signing setup worked for TestFlight, but the first ad hoc export must
+still confirm that it works for ad hoc distribution. An ad hoc profile needs at least one
+registered, enabled device. If there is none, the workflow stops before archiving; if a
+device were unavailable at export, Xcode would fail. Register the iPad and start a new run.
+
+Ad hoc build numbers are **10000 + the ad hoc workflow run number**: 10001, 10002, and so on.
+As with TestFlight, do not re-run a completed run; start a new manual run. If GitHub
+never assigned a runner, starting a new manual run is also the way to retry.
+
+The verifier requires an Apple Distribution signature, no debugging entitlement, and an
+unexpired provisioning profile that lists devices. It prints only the number of devices.
+If a UDID was supplied to that run, it also checks that the profile includes that device.
+Automatic profiles normally include all enabled registered devices, not just one.
+
+### Hosting and installing
+GitHub prereleases are the hosting option implemented here because they need no GitHub
+Pages, no new account, and no new secret. The workflow uses its temporary GITHUB_TOKEN.
+After verifying the IPA, it always saves a workflow artifact, SCTalk-adhoc-<build>, for
+14 days. By default it also publishes a prerelease tagged adhoc-<build>.
+
+The bundle contains:
+- SCTalk.ipa
+- manifest.plist, with bundle identifier org.sc.aac, the MARKETING_VERSION, and title "SC Talk"
+- index.html, a small page with the install link
+- install-link.txt, containing only the install link
+
+The install link is in the workflow run summary and in the description of the prerelease:
+https://github.com/alexzavadil/aac-ipad-app/releases
+Send that itms-services link to the iPad as a tappable link (for example in an email or
+message), or paste it into Safari's address bar, then tap **Install**. GitHub downloads
+attached HTML files instead of displaying them as web pages, so the attached index.html
+is intended for use on another web host.
+
+**Compatibility is unverified.** A public GitHub release download returns an HTTP 302
+redirect to release-assets.githubusercontent.com, which serves the file as
+application/octet-stream with Content-Disposition: attachment. Apple requires the
+manifest and app to be available over HTTPS with a trusted certificate. Its documentation
+does not say whether the iPad installer follows these redirects or accepts this content
+type. The first installation on the iPad must confirm whether GitHub hosting works.
+
+If it does not work, download the artifact and put the files on an HTTPS host that serves
+them directly, without redirects or sign-in:
+- Cloudflare Pages, Netlify, or another static HTTPS host, using an existing account.
+- GitHub Pages, only if the maintainer separately approves enabling it.
+Regenerate the manifest and page for that host, then upload all the files:
+
+    python3 scripts/adhoc_bundle.py create --ipa SCTalk.ipa --output build/adhoc-other \
+      --build 10001 --base-url https://example.com/sctalk
+
+Replace the build number and example URL. Open index.html in Safari on the iPad.
+A GitHub Actions artifact cannot itself be used as an over-the-air install host because
+downloading it requires a GitHub login and returns a ZIP file. As another fallback, the
+IPA can be installed with Apple Configurator or Finder from a computer.
+
+**Public files:** anyone can download the prerelease files, and workflow artifacts in a
+public repository can also be downloaded. The IPA contains its provisioning profile,
+which lists the registered devices' UDIDs. The app itself installs only on those devices.
+If the UDID should not be exposed, do not publish the IPA; use artifact-only only with
+the understanding that artifacts in a public repository are not fully private either.
+Delete an old prerelease if it is no longer needed.
+
+### On the iPad
+- The iPad needs iPadOS 17 or later and an internet connection to install and for Apple's first-launch check.
+- Apple says Developer Mode is for development-signed applications. The verifier requires the ad hoc build to use a distribution certificate with debugging disabled, so Developer Mode should not be needed. Apple does not name ad hoc distribution explicitly in that description; confirm on the first launch. Some developers have reported a Developer Mode prompt with ad hoc builds, in some cases caused by an old development profile on the device.
+  - https://developer.apple.com/documentation/xcode/enabling-developer-mode-on-a-device
+  - https://developer.apple.com/videos/play/wwdc2022/110344/
+- Screen Time restrictions on installing apps may still block the installation.
+- Ad hoc builds do not update automatically. To update, or to add another iPad, run the workflow again and install the new build over the existing one. Keep the installed app unless its data can be lost.
+- Ad hoc provisioning profiles usually last about a year. The app stops opening when its profile expires; install a new build before then.
+
+Run the offline tests with:
+
+    python3 -m unittest discover -s scripts/tests -v
+
 ## Publishing the privacy policy
 Publishing `docs/privacy-policy.md` and enabling GitHub Pages are separate decisions for
 the repository maintainer. Do not publish either as part of using TestFlight. The app's configured privacy
