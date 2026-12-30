@@ -32,7 +32,10 @@ struct ContentView: View {
                          })
         }
         .sheet(isPresented: $showingSearch) {
-            VocabularySearchView(model: model)
+            VocabularySearchView(model: model, editLock: editLock)
+        }
+        .sheet(item: $model.activeVerbPrompt) { prompt in
+            VerbTensePopoverView(prompt: prompt, model: model)
         }
         // First run only: guided setup. Cannot be swiped away, so setup is always completed once.
         .fullScreenCover(isPresented: Binding(

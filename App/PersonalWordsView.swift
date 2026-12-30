@@ -156,7 +156,7 @@ struct PersonalWordsView: View {
 }
 
 /// Sheet for adding a new personal word to a fringe folder (US-15 + US-16).
-private struct AddPersonalWordSheet: View {
+struct AddPersonalWordSheet: View {
     let vocabulary: VocabularyData
     @ObservedObject var personalVocabulary: PersonalVocabularyStore
     @ObservedObject var photos: CustomPhotoStore
@@ -176,10 +176,14 @@ private struct AddPersonalWordSheet: View {
 
     init(vocabulary: VocabularyData,
          personalVocabulary: PersonalVocabularyStore,
-         photos: CustomPhotoStore) {
+         photos: CustomPhotoStore,
+         initialLabel: String = "") {
         self.vocabulary = vocabulary
         self.personalVocabulary = personalVocabulary
         self.photos = photos
+        let trimmed = initialLabel.trimmingCharacters(in: .whitespacesAndNewlines)
+        _label = State(initialValue: trimmed)
+        _spoken = State(initialValue: trimmed)
         _selectedFolderID = State(initialValue: vocabulary.fringe.folders.first?.id ?? "people")
         let map = try? SymbolMap.loadBundled()
         let items = (map?.mappings ?? [:])

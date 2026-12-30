@@ -20,6 +20,7 @@ final class AppSettings: ObservableObject {
     static let speechPitchKey = "speechPitch"
     static let selectionModeKey = "selectionMode"
     static let holdDurationSecondsKey = "holdDurationSeconds"
+    static let verbTensesEnabledKey = "verbTensesEnabled"
 
     static let minSpeechRate: Float = 0.15
     static let maxSpeechRate: Float = 0.75
@@ -86,6 +87,11 @@ final class AppSettings: ObservableObject {
         didSet { defaults.set(selectionMode.rawValue, forKey: Self.selectionModeKey) }
     }
 
+    /// Optional verb tense popup when tapping green action words (off by default).
+    @Published var verbTensesEnabled: Bool {
+        didSet { defaults.set(verbTensesEnabled, forKey: Self.verbTensesEnabledKey) }
+    }
+
     /// US-22: Required hold duration in seconds when `selectionMode == .hold`.
     @Published var holdDurationSeconds: Double {
         didSet {
@@ -116,6 +122,7 @@ final class AppSettings: ObservableObject {
             self.speechPitch = SpeechService.defaultPitch
         }
         self.selectionMode = (defaults.string(forKey: Self.selectionModeKey)).flatMap(SelectionMode.init(rawValue:)) ?? .tap
+        self.verbTensesEnabled = defaults.object(forKey: Self.verbTensesEnabledKey) as? Bool ?? false
         if let storedHold = defaults.object(forKey: Self.holdDurationSecondsKey) as? NSNumber {
             self.holdDurationSeconds = Self.clampHoldDuration(storedHold.doubleValue)
         } else {

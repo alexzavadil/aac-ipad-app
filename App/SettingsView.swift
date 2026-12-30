@@ -58,10 +58,14 @@ struct SettingsView: View {
                         Toggle("settings.speakOnSelect", isOn: $settings.speakOnSelect)
                             .frame(minHeight: BoardMetrics.minTargetSize)
                             .accessibilityIdentifier("speak-on-select-toggle")
+
+                        Toggle("Verb tense options", isOn: $settings.verbTensesEnabled)
+                            .frame(minHeight: BoardMetrics.minTargetSize)
+                            .accessibilityIdentifier("verb-tenses-toggle")
                     } header: {
-                        Text("Speech")
+                        Text("Speech & word forms")
                     } footer: {
-                        Text("settings.speakOnSelect.footer")
+                        Text("Verb tense options are off by default. When on, tapping a green action word opens choices such as go, goes, going, went.")
                     }
 
                     // US-22 Tap or press-and-hold selection
