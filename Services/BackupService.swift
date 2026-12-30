@@ -16,10 +16,73 @@ struct BoardBackup: Codable, Equatable {
     let speechPitch: Float
     let selectionMode: SelectionMode
     let holdDurationSeconds: Double
+    let verbTensesEnabled: Bool
     let personalWords: [PersonalWord]
     let hiddenWordIDs: [String]
     /// Custom button photos keyed by button id, encoded as base64 JPEG data.
     let customPhotosBase64: [String: String]
+
+    enum CodingKeys: String, CodingKey {
+        case schemaVersion
+        case exportedAt
+        case gridPreset
+        case speakOnSelect
+        case selectedVoiceIdentifier
+        case speechRate
+        case speechPitch
+        case selectionMode
+        case holdDurationSeconds
+        case verbTensesEnabled
+        case personalWords
+        case hiddenWordIDs
+        case customPhotosBase64
+    }
+
+    init(schemaVersion: Int,
+         exportedAt: Date,
+         gridPreset: GridPreset,
+         speakOnSelect: Bool,
+         selectedVoiceIdentifier: String?,
+         speechRate: Float,
+         speechPitch: Float,
+         selectionMode: SelectionMode,
+         holdDurationSeconds: Double,
+         verbTensesEnabled: Bool = false,
+         personalWords: [PersonalWord],
+         hiddenWordIDs: [String],
+         customPhotosBase64: [String: String]) {
+        self.schemaVersion = schemaVersion
+        self.exportedAt = exportedAt
+        self.gridPreset = gridPreset
+        self.speakOnSelect = speakOnSelect
+        self.selectedVoiceIdentifier = selectedVoiceIdentifier
+        self.speechRate = speechRate
+        self.speechPitch = speechPitch
+        self.selectionMode = selectionMode
+        self.holdDurationSeconds = holdDurationSeconds
+        self.verbTensesEnabled = verbTensesEnabled
+        self.personalWords = personalWords
+        self.hiddenWordIDs = hiddenWordIDs
+        self.customPhotosBase64 = customPhotosBase64
+    }
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        schemaVersion = try c.decode(Int.self, forKey: .schemaVersion)
+        exportedAt = try c.decode(Date.self, forKey: .exportedAt)
+        gridPreset = try c.decode(GridPreset.self, forKey: .gridPreset)
+        speakOnSelect = try c.decode(Bool.self, forKey: .speakOnSelect)
+        selectedVoiceIdentifier = try c.decodeIfPresent(String.self, forKey: .selectedVoiceIdentifier)
+        speechRate = try c.decode(Float.self, forKey: .speechRate)
+        speechPitch = try c.decode(Float.self, forKey: .speechPitch)
+        selectionMode = try c.decode(SelectionMode.self, forKey: .selectionMode)
+        holdDurationSeconds = try c.decode(Double.self, forKey: .holdDurationSeconds)
+        // Older backups without verbTensesEnabled decode cleanly as false (default off).
+        verbTensesEnabled = try c.decodeIfPresent(Bool.self, forKey: .verbTensesEnabled) ?? false
+        personalWords = try c.decode([PersonalWord].self, forKey: .personalWords)
+        hiddenWordIDs = try c.decode([String].self, forKey: .hiddenWordIDs)
+        customPhotosBase64 = try c.decode([String: String].self, forKey: .customPhotosBase64)
+    }
 }
 
 enum BackupError: Error, Equatable {
@@ -48,6 +111,7 @@ enum BackupService {
                            speechPitch: settings.speechPitch,
                            selectionMode: settings.selectionMode,
                            holdDurationSeconds: settings.holdDurationSeconds,
+                           verbTensesEnabled: settings.verbTensesEnabled,
                            personalWords: personalVocabulary.personalWords,
                            hiddenWordIDs: personalVocabulary.hiddenWordIDs.sorted(),
                            customPhotosBase64: encodedPhotos)
@@ -88,6 +152,7 @@ enum BackupService {
         settings.speechPitch = backup.speechPitch
         settings.selectionMode = backup.selectionMode
         settings.holdDurationSeconds = backup.holdDurationSeconds
+        settings.verbTensesEnabled = backup.verbTensesEnabled
 
         try personalVocabulary.replaceAll(personalWords: backup.personalWords,
                                           hiddenWordIDs: Set(backup.hiddenWordIDs))

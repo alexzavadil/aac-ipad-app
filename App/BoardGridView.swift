@@ -86,48 +86,141 @@ struct BoardGridLayout: Equatable {
     }
 }
 
-/// US-07: Fringe folder page. Selecting a word speaks/adds it and stays on this page.
-/// Hidden fringe words leave a blank, non-interactive seat so neighbours never shift (US-15).
-/// Each cell is at least `minTargetSize` square; scrolls vertically when a folder has many words.
+/// Pure paging math for folder/fringe pages using the exact same 8x8 = 64-cell geometry as Home.
+struct FringePageLayout {
+    static let cellsPerPage = BoardMetrics.fullBoardSize * BoardMetrics.fullBoardSize
+
+    static func pageCount(forItemCount count: Int) -> Int {
+        max(1, (count + cellsPerPage - 1) / cellsPerPage)
+    }
+
+    static func clampedPage(_ page: Int, itemCount: Int) -> Int {
+        let total = pageCount(forItemCount: itemCount)
+        return min(max(page, 0), total - 1)
+    }
+
+    static func slice<T>(_ items: [T], page: Int) -> [T] {
+        let safePage = clampedPage(page, itemCount: items.count)
+        let start = safePage * cellsPerPage
+        guard start < items.count else { return [] }
+        let end = min(start + cellsPerPage, items.count)
+        return Array(items[start..<end])
+    }
+
+    static func itemIndex(row: Int, column: Int) -> Int {
+        row * BoardMetrics.fullBoardSize + column
+    }
+}
+
+/// US-07: Fringe folder page using the EXACT same 8x8 button size, spacing, and grid geometry as the Home board.
+/// Cells fill left-to-right, top-to-bottom. Hidden words leave blank, non-interactive seats so neighbours never shift (US-15).
+/// If a folder has more than 64 words (e.g. after adding personal words), Previous / Next page controls appear (>= 60 pt).
 struct FringeGridView: View {
     let folder: FringeFolder
     @ObservedObject var model: BoardViewModel
+    @State private var currentPage = 0
 
     var body: some View {
-        GeometryReader { proxy in
-            let spacing = BoardMetrics.spacing
-            let columnsCount = max(4, min(model.preset.size, 6))
-            let totalSpacing = spacing * CGFloat(columnsCount - 1)
-            let cellWidth = max(BoardMetrics.minTargetSize,
-                                (proxy.size.width - totalSpacing) / CGFloat(columnsCount))
-            let cellHeight = max(BoardMetrics.minTargetSize, min(cellWidth, 128))
-            let columns = Array(repeating: GridItem(.fixed(cellWidth), spacing: spacing), count: columnsCount)
+        let allWords = model.words(in: folder)
+        let totalPages = FringePageLayout.pageCount(forItemCount: allWords.count)
+        let safePage = FringePageLayout.clampedPage(currentPage, itemCount: allWords.count)
+        let pageWords = FringePageLayout.slice(allWords, page: safePage)
 
-            ScrollView(.vertical) {
-                LazyVGrid(columns: columns, spacing: spacing) {
-                    ForEach(model.words(in: folder)) { word in
-                        if model.isWordHidden(word.id) {
-                            Color.clear
-                                .frame(width: cellWidth, height: cellHeight)
-                                .allowsHitTesting(false)
-                                .accessibilityHidden(true)
-                        } else {
-                            WordButton(id: word.id,
-                                       label: word.label,
-                                       symbol: word.symbol,
-                                       source: word.source,
-                                       customPhoto: model.customPhoto(for: word.id),
-                                       isNegation: word.isNegation,
-                                       fill: model.fillColour(for: word, in: folder),
-                                       text: model.textColour,
-                                       selectionMode: model.settings.selectionMode,
-                                       holdDuration: model.settings.holdDurationSeconds,
-                                       onTap: { model.select(word) })
-                                .frame(width: cellWidth, height: cellHeight)
-                        }
+        VStack(spacing: BoardMetrics.spacing) {
+            GeometryReader { proxy in
+                let layout = BoardGridLayout(available: proxy.size)
+                if layout.needsScrolling {
+                    ScrollView([.vertical, .horizontal]) {
+                        fringeGrid(layout: layout, words: pageWords)
+                    }
+                } else {
+                    fringeGrid(layout: layout, words: pageWords)
+                        .frame(width: proxy.size.width, height: proxy.size.height, alignment: .topLeading)
+                }
+            }
+
+            if totalPages > 1 {
+                HStack(spacing: BoardMetrics.spacing) {
+                    Button {
+                        currentPage = max(0, safePage - 1)
+                    } label: {
+                        Label("Previous", systemImage: "chevron.left")
+                            .font(.headline)
+                            .frame(minWidth: 130, minHeight: BoardMetrics.minTargetSize)
+                    }
+                    .buttonStyle(.bordered)
+                    .disabled(safePage == 0)
+                    .accessibilityLabel("Previous page")
+                    .accessibilityIdentifier("fringe-prev-page")
+
+                    Spacer()
+
+                    Text("Page \(safePage + 1) of \(totalPages)")
+                        .font(.headline)
+                        .foregroundStyle(.secondary)
+                        .accessibilityLabel("Page \(safePage + 1) of \(totalPages)")
+
+                    Spacer()
+
+                    Button {
+                        currentPage = min(totalPages - 1, safePage + 1)
+                    } label: {
+                        Label("Next", systemImage: "chevron.right")
+                            .font(.headline)
+                            .frame(minWidth: 130, minHeight: BoardMetrics.minTargetSize)
+                    }
+                    .buttonStyle(.bordered)
+                    .disabled(safePage >= totalPages - 1)
+                    .accessibilityLabel("Next page")
+                    .accessibilityIdentifier("fringe-next-page")
+                }
+                .accessibilityElement(children: .contain)
+            }
+        }
+        .onChange(of: folder.id) { _, _ in
+            currentPage = 0
+        }
+    }
+
+    private func fringeGrid(layout: BoardGridLayout, words: [FringeWord]) -> some View {
+        VStack(alignment: .leading, spacing: BoardMetrics.spacing) {
+            ForEach(0..<BoardMetrics.fullBoardSize, id: \.self) { row in
+                HStack(spacing: BoardMetrics.spacing) {
+                    ForEach(0..<BoardMetrics.fullBoardSize, id: \.self) { column in
+                        fringeCell(row: row, column: column, words: words)
+                            .frame(width: layout.cellWidth, height: layout.cellHeight)
                     }
                 }
             }
+        }
+    }
+
+    @ViewBuilder
+    private func fringeCell(row: Int, column: Int, words: [FringeWord]) -> some View {
+        let index = FringePageLayout.itemIndex(row: row, column: column)
+        if index < words.count {
+            let word = words[index]
+            if model.isWordHidden(word.id) {
+                Color.clear
+                    .allowsHitTesting(false)
+                    .accessibilityHidden(true)
+            } else {
+                WordButton(id: word.id,
+                           label: word.label,
+                           symbol: word.symbol,
+                           source: word.source,
+                           customPhoto: model.customPhoto(for: word.id),
+                           isNegation: word.isNegation,
+                           fill: model.fillColour(for: word, in: folder),
+                           text: model.textColour,
+                           selectionMode: model.settings.selectionMode,
+                           holdDuration: model.settings.holdDurationSeconds,
+                           onTap: { model.select(word, in: folder) })
+            }
+        } else {
+            Color.clear
+                .allowsHitTesting(false)
+                .accessibilityHidden(true)
         }
     }
 }

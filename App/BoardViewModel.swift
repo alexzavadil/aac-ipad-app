@@ -29,6 +29,14 @@ struct MessageToken: Equatable, Identifiable {
     }
 }
 
+/// Optional verb-tense selection prompt shown when `verbTensesEnabled` is on and a green verb is tapped.
+struct VerbTensePrompt: Equatable, Identifiable {
+    let id: String
+    let baseLabel: String
+    let forms: [String]
+    let fromFringe: Bool
+}
+
 /// US-21: A single hit returned by offline vocabulary search.
 struct VocabularySearchResult: Equatable, Identifiable {
     let id: String
@@ -59,6 +67,9 @@ final class BoardViewModel: ObservableObject {
 
     /// Active fringe folder id, or nil when viewing the core home board.
     @Published private(set) var activeFolderID: String?
+
+    /// Active verb tense options prompt when optional verb tenses are enabled.
+    @Published var activeVerbPrompt: VerbTensePrompt?
 
     private let speaker: Speaking
     private var cancellables: Set<AnyCancellable> = []
@@ -196,6 +207,35 @@ final class BoardViewModel: ObservableObject {
         }
     }
 
+    /// Returns true when the trimmed query already matches a visible core, fringe, or personal button label (case-insensitive).
+    func hasExactVisibleMatch(for query: String) -> Bool {
+        let trimmed = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty, let data else { return true }
+        for item in data.board.visibleItems(in: preset) where !personalVocabulary.isHidden(item.id) {
+            if item.label.caseInsensitiveCompare(trimmed) == .orderedSame { return true }
+        }
+        for folder in data.fringe.folders {
+            for word in words(in: folder) where !personalVocabulary.isHidden(word.id) {
+                if word.label.caseInsensitiveCompare(trimmed) == .orderedSame { return true }
+            }
+        }
+        return false
+    }
+
+    /// Speaks (if speak-on-select is on) and appends any typed word from Search to the message bar.
+    /// Works even when edit mode is locked.
+    func speakAndAddCustomWord(_ rawWord: String) {
+        let trimmed = rawWord.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty, !speaker.isSpeakingMessage else { return }
+        syncSpeechSettings()
+        message.append(MessageToken(wordID: "custom-\(UUID().uuidString.lowercased())",
+                                    label: trimmed,
+                                    spoken: trimmed))
+        if settings.speakOnSelect {
+            speaker.speak(trimmed)
+        }
+    }
+
     private func matches(query: String, label: String, spoken: String) -> Bool {
         label.lowercased().contains(query) || spoken.lowercased().contains(query)
     }
@@ -220,10 +260,20 @@ final class BoardViewModel: ObservableObject {
     // MARK: Actions
 
     /// A core cell was tapped: add its word to the bar, and speak it if speak-on-select is on.
+    /// When optional verb tenses are enabled, tapping a green verb opens tense options instead.
     /// While a full message is being spoken the tap is ignored (nothing is added or spoken),
     /// so it can never cut the message off. Taps work again as soon as the message ends.
     func select(_ item: BoardItem) {
         guard !speaker.isSpeakingMessage else { return }
+        if settings.verbTensesEnabled,
+           let forms = VerbInflector.forms(for: item.label, colourKey: item.colour),
+           forms.count > 1 {
+            activeVerbPrompt = VerbTensePrompt(id: item.id,
+                                               baseLabel: item.label,
+                                               forms: forms,
+                                               fromFringe: false)
+            return
+        }
         syncSpeechSettings()
         message.append(MessageToken(wordID: item.id, label: item.label, spoken: item.spoken))
         if settings.speakOnSelect {
@@ -232,13 +282,45 @@ final class BoardViewModel: ObservableObject {
     }
 
     /// A fringe word was tapped: add it to the message bar, speak if enabled, and STAY on the fringe page (US-07).
-    func select(_ word: FringeWord) {
+    /// When optional verb tenses are enabled, tapping a green verb opens tense options and returns to core once chosen.
+    func select(_ word: FringeWord, in folder: FringeFolder? = nil) {
         guard !speaker.isSpeakingMessage else { return }
+        let resolvedColour = word.colour ?? folder?.colour ?? ""
+        if settings.verbTensesEnabled,
+           let forms = VerbInflector.forms(for: word.label, colourKey: resolvedColour),
+           forms.count > 1 {
+            activeVerbPrompt = VerbTensePrompt(id: word.id,
+                                               baseLabel: word.label,
+                                               forms: forms,
+                                               fromFringe: true)
+            return
+        }
         syncSpeechSettings()
         message.append(MessageToken(wordID: word.id, label: word.label, spoken: word.spoken))
         if settings.speakOnSelect {
             speaker.speak(word.spoken)
         }
+    }
+
+    /// Chooses a tense form from the verb-tense popup: speaks (if enabled), appends to the message bar,
+    /// closes the popup, and returns to the core home board if opened from a fringe page.
+    func selectVerbForm(_ form: String) {
+        guard !speaker.isSpeakingMessage else { return }
+        let prompt = activeVerbPrompt
+        activeVerbPrompt = nil
+        syncSpeechSettings()
+        let tokenID = "\(prompt?.id ?? "verb")-\(form)"
+        message.append(MessageToken(wordID: tokenID, label: form, spoken: form))
+        if settings.speakOnSelect {
+            speaker.speak(form)
+        }
+        if prompt?.fromFringe == true {
+            returnHome()
+        }
+    }
+
+    func dismissVerbPrompt() {
+        activeVerbPrompt = nil
     }
 
     /// US-21: A search result was tapped: speak if enabled and add to the message bar without moving any buttons.
