@@ -131,15 +131,15 @@ final class V1FeatureTests: XCTestCase {
                                    personalVocabulary: store,
                                    speaker: speaker)
 
-        _ = try store.addWord(folderID: "people", label: "Grandma")
-        let grandmaHits = model.searchWords(matching: "grandma")
-        XCTAssertEqual(grandmaHits.map(\.label), ["Grandma"])
-        XCTAssertEqual(grandmaHits.first?.locationLabel, "People")
+        _ = try store.addWord(folderID: "people", label: "Nanna Rosie")
+        let personalHits = model.searchWords(matching: "nanna rosie")
+        XCTAssertEqual(personalHits.map(\.label), ["Nanna Rosie"])
+        XCTAssertEqual(personalHits.first?.locationLabel, "People")
 
         // Tapping a search result speaks and adds to the message bar.
-        model.select(try XCTUnwrap(grandmaHits.first))
-        XCTAssertEqual(model.messageText, "Grandma")
-        XCTAssertEqual(speaker.spoken, ["Grandma"])
+        model.select(try XCTUnwrap(personalHits.first))
+        XCTAssertEqual(model.messageText, "Nanna Rosie")
+        XCTAssertEqual(speaker.spoken, ["Nanna Rosie"])
 
         // Hiding a word removes it from search results.
         let wantItem = try XCTUnwrap(model.item(row: 0, column: 1))
