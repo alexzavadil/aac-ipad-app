@@ -78,10 +78,10 @@
     "note": "Original SC Talk pictogram: upright open palm stop hand (CC BY-SA 4.0)"
   },
   "do": {
-    "source": "text",
-    "file": null,
-    "quality": "none",
-    "note": "No 'do' symbol."
+    "source": "original",
+    "file": "do",
+    "quality": "good",
+    "note": "Original CC BY-SA 4.0 pictogram: person actively stacking blocks"
   },
   "look": {
     "source": "mulberry",
@@ -216,10 +216,10 @@
     "note": ""
   },
   "me": {
-    "source": "text",
-    "file": null,
-    "quality": "none",
-    "note": "No unambiguous symbol in Mulberry or OpenMoji"
+    "source": "original",
+    "file": "me",
+    "quality": "good",
+    "note": "Original CC BY-SA 4.0 pictogram: horizontal inward arrow pointing to person"
   },
   "my": {
     "source": "original",
@@ -246,16 +246,16 @@
     "note": ""
   },
   "see": {
-    "source": "text",
-    "file": null,
-    "quality": "none",
-    "note": "No unambiguous symbol in Mulberry or OpenMoji"
+    "source": "original",
+    "file": "see",
+    "quality": "good",
+    "note": "Original CC BY-SA 4.0 pictogram: open eye with gaze rays toward target"
   },
   "need": {
-    "source": "text",
-    "file": null,
-    "quality": "none",
-    "note": "No unambiguous symbol in Mulberry or OpenMoji"
+    "source": "original",
+    "file": "need",
+    "quality": "good",
+    "note": "Original CC BY-SA 4.0 pictogram: person reaching toward highlighted item"
   },
   "play": {
     "source": "mulberry",
@@ -318,10 +318,10 @@
     "note": "Waving hand"
   },
   "maybe": {
-    "source": "text",
-    "file": null,
-    "quality": "none",
-    "note": "No unambiguous symbol in Mulberry or OpenMoji"
+    "source": "original",
+    "file": "maybe",
+    "quality": "good",
+    "note": "Original CC BY-SA 4.0 pictogram: yes/no choice with question mark"
   },
   "and": {
     "source": "original",

@@ -16,23 +16,49 @@ protocol Speaking: AnyObject {
     /// A `.message` utterance always replaces whatever is being spoken.
     func speak(_ text: String, kind: SpeechKind)
     func stop()
+    /// Updates voice, rate and pitch from settings.
+    func configure(voiceIdentifier: String?, rate: Float, pitch: Float)
+    /// Speaks a short preview phrase using explicit voice/rate/pitch settings.
+    func speakPreview(_ text: String, voiceIdentifier: String?, rate: Float, pitch: Float)
 }
 
 extension Speaking {
     /// Convenience for a single tapped word.
     func speak(_ text: String) { speak(text, kind: .word) }
+    func configure(voiceIdentifier: String?, rate: Float, pitch: Float) {}
+    func speakPreview(_ text: String, voiceIdentifier: String?, rate: Float, pitch: Float) {
+        speak(text, kind: .word)
+    }
 }
 
 // MARK: - Voice selection (pure, testable)
 
 /// The facts about an installed voice that matter for choosing one.
-struct VoiceCandidate: Equatable {
+struct VoiceCandidate: Equatable, Identifiable {
     let identifier: String
     let name: String
     /// BCP-47 style, e.g. "en-AU".
     let language: String
     /// Higher is better (default 1, enhanced 2, premium 3).
     let qualityRank: Int
+
+    var id: String { identifier }
+
+    var isAustralianEnglish: Bool {
+        VoiceSelector.normalised(language) == VoiceSelector.preferredLanguage
+    }
+
+    var isEnglish: Bool {
+        VoiceSelector.normalised(language).hasPrefix("en")
+    }
+
+    var qualityLabel: String? {
+        switch qualityRank {
+        case 3: return "Premium"
+        case 2: return "Enhanced"
+        default: return nil
+        }
+    }
 }
 
 enum VoiceSelector {
@@ -40,12 +66,16 @@ enum VoiceSelector {
     /// Built-in Australian English voices to prefer if installed.
     static let preferredNames = ["Karen", "Lee"]
 
-    /// Order of preference:
+    /// Order of preference when no explicit voice identifier is chosen:
     /// 1. Karen or Lee (en-AU), if installed
     /// 2. any other installed en-AU voice (best quality first)
     /// 3. any other English voice (best quality first)
     /// Returns nil if no English voice is installed (the caller then lets the system pick a default).
-    static func choose(from voices: [VoiceCandidate]) -> VoiceCandidate? {
+    static func choose(from voices: [VoiceCandidate], preferredIdentifier: String? = nil) -> VoiceCandidate? {
+        if let preferredIdentifier, !preferredIdentifier.isEmpty,
+           let exact = voices.first(where: { $0.identifier == preferredIdentifier }) {
+            return exact
+        }
         let australian = voices.filter { normalised($0.language) == preferredLanguage }
         for name in preferredNames {
             if let match = best(of: australian.filter { $0.name.hasPrefix(name) }) { return match }
@@ -54,8 +84,37 @@ enum VoiceSelector {
         return best(of: voices.filter { normalised($0.language).hasPrefix("en") })
     }
 
-    private static func normalised(_ language: String) -> String {
+    /// Sorts installed English voices for the US-05 voice picker:
+    /// Australian English first (Karen, Lee, highest quality, then name), then other English voices.
+    static func sortedEnglishVoices(from voices: [VoiceCandidate]) -> [VoiceCandidate] {
+        voices.filter(\.isEnglish).sorted { lhs, rhs in
+            if lhs.isAustralianEnglish != rhs.isAustralianEnglish {
+                return lhs.isAustralianEnglish
+            }
+            if lhs.isAustralianEnglish {
+                let lhsPref = preferredNameRank(lhs.name)
+                let rhsPref = preferredNameRank(rhs.name)
+                if lhsPref != rhsPref { return lhsPref < rhsPref }
+            }
+            if lhs.qualityRank != rhs.qualityRank {
+                return lhs.qualityRank > rhs.qualityRank
+            }
+            if lhs.name != rhs.name {
+                return lhs.name.localizedCaseInsensitiveCompare(rhs.name) == .orderedAscending
+            }
+            return lhs.identifier < rhs.identifier
+        }
+    }
+
+    static func normalised(_ language: String) -> String {
         language.replacingOccurrences(of: "_", with: "-")
+    }
+
+    private static func preferredNameRank(_ name: String) -> Int {
+        for (idx, pref) in preferredNames.enumerated() where name.hasPrefix(pref) {
+            return idx
+        }
+        return preferredNames.count
     }
 
     /// Highest quality first; ties broken by identifier so the result is deterministic.
@@ -114,12 +173,16 @@ final class SystemSynthesizer: NSObject, UtteranceOutput, AVSpeechSynthesizerDel
 final class SpeechService: Speaking {
     /// Default speaking rate. `AVSpeechUtterance` rates run from 0 (slowest) to 1 (fastest) and the system
     /// default (`AVSpeechUtteranceDefaultSpeechRate`) is 0.5, so 0.45 is 90% of the default: slightly slower,
-    /// for beginning communicators. Documented choice; a rate setting can come later.
+    /// for beginning communicators.
     static let defaultRate: Float = 0.45
+    /// Default pitch multiplier.
+    static let defaultPitch: Float = 1.0
 
     private let output: UtteranceOutput
     private let installedVoices: () -> [VoiceCandidate]
-    private let rate: Float
+    private var voiceIdentifier: String?
+    private var rate: Float
+    private var pitch: Float
     /// The full-message utterance in progress, if any. Compared by identity so a late "cancelled"
     /// callback from a replaced utterance cannot clear the flag for the new one.
     private var currentMessage: AVSpeechUtterance?
@@ -127,10 +190,14 @@ final class SpeechService: Speaking {
     var isSpeakingMessage: Bool { currentMessage != nil }
 
     init(output: UtteranceOutput = SystemSynthesizer(),
+         voiceIdentifier: String? = nil,
          rate: Float = SpeechService.defaultRate,
+         pitch: Float = SpeechService.defaultPitch,
          installedVoices: @escaping () -> [VoiceCandidate] = SpeechService.systemVoices) {
         self.output = output
+        self.voiceIdentifier = voiceIdentifier
         self.rate = rate
+        self.pitch = pitch
         self.installedVoices = installedVoices
         // .playback so speech is still audible with the iPad's silent switch on.
         try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .spokenAudio)
@@ -140,7 +207,26 @@ final class SpeechService: Speaking {
         }
     }
 
+    func configure(voiceIdentifier: String?, rate: Float, pitch: Float) {
+        self.voiceIdentifier = voiceIdentifier
+        self.rate = rate
+        self.pitch = pitch
+    }
+
     func speak(_ text: String, kind: SpeechKind) {
+        enqueueUtterance(text, kind: kind, voiceIdentifier: voiceIdentifier, rate: rate, pitch: pitch)
+    }
+
+    func speakPreview(_ text: String, voiceIdentifier: String?, rate: Float, pitch: Float) {
+        currentMessage = nil
+        enqueueUtterance(text, kind: .word, voiceIdentifier: voiceIdentifier, rate: rate, pitch: pitch)
+    }
+
+    private func enqueueUtterance(_ text: String,
+                                  kind: SpeechKind,
+                                  voiceIdentifier: String?,
+                                  rate: Float,
+                                  pitch: Float) {
         let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return }
 
@@ -151,9 +237,10 @@ final class SpeechService: Speaking {
         output.stopImmediately()
         try? AVAudioSession.sharedInstance().setActive(true)
 
-        let utterance = AVSpeechUtterance(string: trimmed)
+        let utterance = AVSpeechUtterance(string: Self.pronunciationText(for: trimmed))
         utterance.rate = rate
-        if let chosen = VoiceSelector.choose(from: installedVoices()),
+        utterance.pitchMultiplier = pitch
+        if let chosen = VoiceSelector.choose(from: installedVoices(), preferredIdentifier: voiceIdentifier),
            let voice = AVSpeechSynthesisVoice(identifier: chosen.identifier) {
             utterance.voice = voice
         } else {
@@ -163,6 +250,15 @@ final class SpeechService: Speaking {
         }
         currentMessage = (kind == .message) ? utterance : nil
         output.enqueue(utterance)
+    }
+
+    /// Text handed to `AVSpeechSynthesizer`.
+    ///
+    /// A lone capital "I" is read out as the letter name, "capital I". Lower-case "i" on its own is
+    /// spoken as the word "I" (sounds like "eye"). Only a standalone "I" is changed; "I" inside a
+    /// sentence is already spoken correctly and is left exactly as it is.
+    static func pronunciationText(for text: String) -> String {
+        text == "I" ? "i" : text
     }
 
     func stop() {

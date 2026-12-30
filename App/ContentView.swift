@@ -5,6 +5,7 @@ struct ContentView: View {
     @StateObject private var model = BoardViewModel()
     @StateObject private var editLock = EditLock()
     @State private var showingSettings = false
+    @State private var showingSearch = false
 
     var body: some View {
         NavigationStack {
@@ -21,13 +22,28 @@ struct ContentView: View {
             .navigationBarTitleDisplayMode(.inline)
         }
         .sheet(isPresented: $showingSettings) {
-            SettingsView(settings: model.settings, editLock: editLock, photos: model.photos, vocabulary: model.data)
+            SettingsView(settings: model.settings,
+                         editLock: editLock,
+                         photos: model.photos,
+                         personalVocabulary: model.personalVocabulary,
+                         vocabulary: model.data,
+                         onPreviewVoice: { sample, voiceID, rate, pitch in
+                             model.previewVoice(sample, voiceIdentifier: voiceID, rate: rate, pitch: pitch)
+                         })
         }
-        // First run only: choose the grid size. Cannot be swiped away, so setup is always completed once.
+        .sheet(isPresented: $showingSearch) {
+            VocabularySearchView(model: model)
+        }
+        // First run only: guided setup. Cannot be swiped away, so setup is always completed once.
         .fullScreenCover(isPresented: Binding(
             get: { !model.settings.hasCompletedSetup && !model.loadFailed },
             set: { _ in })) {
-            SetupView(settings: model.settings)
+            SetupView(settings: model.settings,
+                      personalVocabulary: model.personalVocabulary,
+                      editLock: editLock,
+                      onPreviewVoice: { sample, voiceID, rate, pitch in
+                          model.previewVoice(sample, voiceIdentifier: voiceID, rate: rate, pitch: pitch)
+                      })
         }
     }
 
@@ -38,10 +54,11 @@ struct ContentView: View {
         return Text("app.title")
     }
 
-    /// Visual order: message bar and controls at top, fixed Home + folder toolbar below it (never taking a core seat),
-    /// then the grid (core home board or active fringe page), then settings.
+    /// Visual order: message bar and controls at top, with Settings at the top right, then the fixed Home + Search +
+    /// folder toolbar below it (never taking a core seat), then the grid (core home board or active fringe page).
+    /// There is no bottom bar, so the full 8x8 grid has the rest of the screen.
     /// Accessibility order (VoiceOver and Switch Control): grid first (3), message controls (2),
-    /// Home + folder bar (1.5), then settings (1).
+    /// Home + Search + folder bar (1.5). Settings sits last in the top row.
     private var boardScreen: some View {
         VStack(spacing: BoardMetrics.spacing) {
             MessageControlsView(text: model.messageText,
@@ -49,11 +66,12 @@ struct ContentView: View {
                                 canEdit: model.canEdit,
                                 onSpeak: { model.speakMessage() },
                                 onDelete: { model.deleteLastWord() },
-                                onClear: { model.clearMessage() })
+                                onClear: { model.clearMessage() },
+                                onSettings: { showingSettings = true })
                 .accessibilityElement(children: .contain)
                 .accessibilitySortPriority(2)
 
-            FolderNavigationBar(model: model)
+            FolderNavigationBar(model: model, onSearch: { showingSearch = true })
                 .accessibilityElement(children: .contain)
                 .accessibilitySortPriority(1.5)
 
@@ -66,30 +84,17 @@ struct ContentView: View {
             }
             .accessibilityElement(children: .contain)
             .accessibilitySortPriority(3)
-
-            HStack {
-                Spacer()
-                Button { showingSettings = true } label: {
-                    Image(systemName: "gearshape")
-                        .font(.title2)
-                        .frame(width: BoardMetrics.minTargetSize, height: BoardMetrics.minTargetSize)
-                }
-                .buttonStyle(.bordered)
-                .accessibilityLabel(Text("settings.button"))
-                .accessibilityIdentifier("settings-button")
-            }
-            .accessibilityElement(children: .contain)
-            .accessibilitySortPriority(1)
         }
         .padding(.horizontal, BoardMetrics.spacing)
         .padding(.bottom, BoardMetrics.spacing)
     }
 }
 
-/// US-07: Fixed Home button (at least 60 pt, always in the same leading spot on every fringe page)
+/// US-07 & US-21: Fixed Home button + Offline Search button (at least 60 pt, always in the same leading spot)
 /// alongside the fringe folder toolbar, which never occupies a core-word seat.
 struct FolderNavigationBar: View {
     @ObservedObject var model: BoardViewModel
+    let onSearch: () -> Void
 
     var body: some View {
         HStack(spacing: BoardMetrics.spacing) {
@@ -102,12 +107,14 @@ struct FolderNavigationBar: View {
                         .font(.caption.weight(.bold))
                         .lineLimit(1)
                 }
-                .foregroundStyle(model.isOnHomeBoard ? Color.white : model.textColour)
+                // Same colours on the home board and on every fringe page.
+                .foregroundStyle(Color.white)
                 .frame(minWidth: 76, minHeight: BoardMetrics.minTargetSize)
                 .padding(.horizontal, 6)
-                .background(model.isOnHomeBoard ? Color.accentColor : Color(.secondarySystemBackground))
+                .background(Color.accentColor)
                 .overlay(RoundedRectangle(cornerRadius: 10)
-                    .stroke(Color.black.opacity(0.45), lineWidth: model.isOnHomeBoard ? 3 : 2))
+                    .stroke(Color.black.opacity(model.isOnHomeBoard ? 0.9 : 0.45),
+                            lineWidth: model.isOnHomeBoard ? 4 : 2))
                 .clipShape(RoundedRectangle(cornerRadius: 10))
                 .contentShape(Rectangle())
             }
@@ -116,6 +123,29 @@ struct FolderNavigationBar: View {
             .accessibilityHint(Text("nav.home.hint"))
             .accessibilityAddTraits(model.isOnHomeBoard ? .isSelected : [])
             .accessibilityIdentifier("home-button")
+
+            Button(action: onSearch) {
+                VStack(spacing: 2) {
+                    Image(systemName: "magnifyingglass")
+                        .font(.title3)
+                        .accessibilityHidden(true)
+                    Text("Search")
+                        .font(.caption.weight(.bold))
+                        .lineLimit(1)
+                }
+                .foregroundStyle(Color.primary)
+                .frame(minWidth: BoardMetrics.minTargetSize, minHeight: BoardMetrics.minTargetSize)
+                .padding(.horizontal, 6)
+                .background(Color(.secondarySystemBackground))
+                .overlay(RoundedRectangle(cornerRadius: 10)
+                    .stroke(Color.black.opacity(0.35), lineWidth: 2))
+                .clipShape(RoundedRectangle(cornerRadius: 10))
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Search words")
+            .accessibilityHint("Find any word across the core board and all folders")
+            .accessibilityIdentifier("search-button")
 
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: BoardMetrics.spacing) {
@@ -156,7 +186,7 @@ struct FolderNavigationBar: View {
     }
 }
 
-/// The message bar plus Speak, Delete (last word) and Clear, in one row at the top.
+/// The message bar plus Speak, Delete (last word), Clear, and Settings, in one row at the top.
 /// Tapping the message bar also speaks the message.
 struct MessageControlsView: View {
     let text: String
@@ -165,6 +195,7 @@ struct MessageControlsView: View {
     let onSpeak: () -> Void
     let onDelete: () -> Void
     let onClear: () -> Void
+    let onSettings: () -> Void
 
     var body: some View {
         HStack(spacing: BoardMetrics.spacing) {
@@ -199,6 +230,16 @@ struct MessageControlsView: View {
             .disabled(!canEdit)
             .accessibilityLabel(Text("clear.button"))
             .accessibilityIdentifier("clear-button")
+
+            // Settings, top right. Opens the locked settings sheet (edit lock unchanged).
+            Button(action: onSettings) {
+                Image(systemName: "gearshape")
+                    .font(.title2)
+                    .frame(width: BoardMetrics.minTargetSize, height: BoardMetrics.minTargetSize)
+            }
+            .buttonStyle(.bordered)
+            .accessibilityLabel(Text("settings.button"))
+            .accessibilityIdentifier("settings-button")
         }
     }
 

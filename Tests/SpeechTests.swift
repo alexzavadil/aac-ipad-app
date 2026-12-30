@@ -134,6 +134,69 @@ final class SpeechTests: XCTestCase {
         XCTAssertEqual(output.events, [.stop, .speak("want"), .stop, .speak("I want more")])
     }
 
+    // A tapped "I" must not be spoken as "capital I"
+
+    func testStandaloneCapitalIIsSpokenAsTheWordNotTheLetterName() {
+        let output = FakeOutput()
+        let service = SpeechService(output: output, installedVoices: { [] })
+        service.speak("I", kind: .word)
+        XCTAssertEqual(output.utterances.map(\.speechString), ["i"])
+        XCTAssertEqual(SpeechService.pronunciationText(for: "I"), "i")
+    }
+
+    func testStandaloneIWithSurroundingWhitespaceIsAlsoNormalised() {
+        let output = FakeOutput()
+        let service = SpeechService(output: output, installedVoices: { [] })
+        service.speak(" I \n", kind: .word)
+        XCTAssertEqual(output.utterances.map(\.speechString), ["i"])
+    }
+
+    func testSentencesStartingWithIAreUnchanged() {
+        let output = FakeOutput()
+        let service = SpeechService(output: output, installedVoices: { [] })
+        service.speak("I want more", kind: .message)
+        output.finish(output.utterances[0])
+        service.speak("I like", kind: .word)
+        service.speak("want I", kind: .message)
+        XCTAssertEqual(output.utterances.map(\.speechString), ["I want more", "I like", "want I"])
+        XCTAssertEqual(SpeechService.pronunciationText(for: "it"), "it")
+        XCTAssertEqual(SpeechService.pronunciationText(for: "In"), "In")
+    }
+
+    // US-05 & US-06: Preferred voice identifier, sorting, custom rate and pitch
+
+    func testVoiceSelectorHonoursExplicitPreferredIdentifier() {
+        let voices = [voice("karen", "Karen", "en-AU", quality: 2),
+                      voice("lee", "Lee", "en-AU", quality: 2),
+                      voice("dan", "Daniel", "en-GB", quality: 3)]
+        XCTAssertEqual(VoiceSelector.choose(from: voices, preferredIdentifier: "dan")?.identifier, "dan")
+        // Unknown identifier falls back cleanly to automatic en-AU preference.
+        XCTAssertEqual(VoiceSelector.choose(from: voices, preferredIdentifier: "missing")?.identifier, "karen")
+    }
+
+    func testSortedEnglishVoicesPlacesAustralianEnglishAndKarenLeeFirst() {
+        let voices = [voice("fr", "Amelie", "fr-FR", quality: 3),
+                      voice("us", "Samantha", "en-US", quality: 3),
+                      voice("au-cat", "Catherine", "en-AU", quality: 3),
+                      voice("au-lee", "Lee", "en-AU", quality: 2),
+                      voice("au-karen", "Karen", "en-AU", quality: 1)]
+        let sorted = VoiceSelector.sortedEnglishVoices(from: voices)
+        XCTAssertEqual(sorted.map(\.identifier), ["au-karen", "au-lee", "au-cat", "us"])
+    }
+
+    func testConfigureAndPreviewApplyCustomRateAndPitch() {
+        let output = FakeOutput()
+        let service = SpeechService(output: output, installedVoices: { [] })
+        service.configure(voiceIdentifier: nil, rate: 0.35, pitch: 1.25)
+        service.speak("hello")
+        XCTAssertEqual(output.utterances.last?.rate ?? 0, 0.35, accuracy: 0.001)
+        XCTAssertEqual(output.utterances.last?.pitchMultiplier ?? 0, 1.25, accuracy: 0.001)
+
+        service.speakPreview("testing", voiceIdentifier: nil, rate: 0.55, pitch: 0.9)
+        XCTAssertEqual(output.utterances.last?.rate ?? 0, 0.55, accuracy: 0.001)
+        XCTAssertEqual(output.utterances.last?.pitchMultiplier ?? 0, 0.9, accuracy: 0.001)
+    }
+
     func testStopClearsTheSpeakingFlag() {
         let output = FakeOutput()
         let service = SpeechService(output: output, installedVoices: { [] })

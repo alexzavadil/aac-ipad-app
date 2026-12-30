@@ -78,7 +78,28 @@ final class CustomPhotoStore: ObservableObject {
         overriddenIDs.remove(buttonID)
     }
 
-    private func reloadIndex() {
+    /// Returns raw stored JPEG data for every custom photo (used by US-17 Files backup).
+    func allPhotoData() -> [String: Data] {
+        var result: [String: Data] = [:]
+        for id in overriddenIDs {
+            if let url = fileURL(for: id), let data = try? Data(contentsOf: url) {
+                result[id] = data
+            }
+        }
+        return result
+    }
+
+    /// Replaces all stored custom photos with the supplied dictionary (used by US-17 Files restore).
+    func replaceAll(with photos: [String: Data]) throws {
+        for id in Array(overriddenIDs) where photos[id] == nil {
+            try removePhoto(for: id)
+        }
+        for (id, data) in photos {
+            try setPhoto(data, for: id)
+        }
+    }
+
+        private func reloadIndex() {
         guard let entries = try? fileManager.contentsOfDirectory(at: directory, includingPropertiesForKeys: nil) else {
             overriddenIDs = []
             return

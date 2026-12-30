@@ -13,6 +13,7 @@ Modified by combining 2–3 symbols from Mulberry Symbols 3.6.1 (© Steve Lee, h
 
 Original SC Talk symbols (Resources/Assets.xcassets/original/):
 Created for SC Talk by Southern Cross Community Church and released under CC BY-SA 4.0:
-- 22 original core-board pictograms: I, you, he, she, it, that, this, stop, not, like, here, different, finished, all, something else, my, we, they, have, and, to, with.
+- 27 original core-board pictograms: I, you, he, she, it, that, this, stop, not, like, here, different, finished, all, something else, my, we, they, have, and, to, with, do, me, need, see, maybe.
+  (Six abstract core words remain deliberately text-only because any picture would be misleading or conflict with clinical guidance: please, thank you [no praying hands], can [no tin can], because, for, is.)
 - 1 original Church folder pictogram: Christmas (Star of Bethlehem over stable and manger).
 - 11 original plain colour swatches for Describe: red, describe-orange, yellow, green, blue, purple, pink, brown, black, white, grey.

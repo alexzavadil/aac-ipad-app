@@ -287,6 +287,53 @@ SYMBOLS["with"] = ("with", svg_wrap(
     + f'<circle cx="150" cy="198" r="14" fill="{SKIN}" stroke="{INK}" stroke-width="7"/>'
 ))
 
+# 23. do — person actively building/stacking blocks (concrete action verb)
+SYMBOLS["do"] = ("do", svg_wrap(
+    person(96, 140, scale=0.92, shirt=SHIRT_GREEN, hair="short")
+    + f'<rect x="176" y="196" width="68" height="48" rx="8" fill="{SHIRT_BLUE}" stroke="{INK}" stroke-width="8"/>'
+    + f'<rect x="192" y="138" width="56" height="46" rx="8" fill="{YELLOW}" stroke="{INK}" stroke-width="8"/>'
+    + arrow(136, 176, 180, 162, color=INK, width=10, head=22)
+))
+
+# 24. me — person on right with horizontal inward arrow pointing directly to them (distinct from I)
+SYMBOLS["me"] = ("me", svg_wrap(
+    arrow(40, 164, 118, 164, color=INK, width=14, head=30)
+    + person(192, 134, scale=1.18, shirt=YELLOW, hair="short")
+))
+
+# 25. need — person reaching both hands toward an important highlighted star-box
+SYMBOLS["need"] = ("need", svg_wrap(
+    person(92, 154, scale=0.92, shirt=SHIRT_GREEN, hair="short")
+    + f'<line x1="128" y1="186" x2="174" y2="162" stroke="{INK}" stroke-width="10" stroke-linecap="round"/>'
+    + f'<line x1="132" y1="204" x2="176" y2="196" stroke="{INK}" stroke-width="10" stroke-linecap="round"/>'
+    + f'<rect x="184" y="116" width="84" height="84" rx="14" fill="{YELLOW}" stroke="{INK}" stroke-width="9"/>'
+    + f'<polygon points="226,132 233,150 252,150 237,161 243,180 226,169 209,180 215,161 200,150 219,150" '
+      f'fill="{RED}" stroke="{INK}" stroke-width="5" stroke-linejoin="round"/>'
+))
+
+# 26. see — clear open eye looking toward a yellow target square with gaze lines
+SYMBOLS["see"] = ("see", svg_wrap(
+    f'<path d="M 30,150 Q 98,84 166,150 Q 98,216 30,150 Z" fill="#FFFFFF" stroke="{INK}" stroke-width="9" stroke-linejoin="round"/>'
+    + f'<circle cx="102" cy="150" r="28" fill="{SHIRT_BLUE}" stroke="{INK}" stroke-width="7"/>'
+    + f'<circle cx="108" cy="150" r="13" fill="{INK}"/>'
+    + f'<circle cx="114" cy="142" r="5" fill="#FFFFFF"/>'
+    + f'<line x1="176" y1="132" x2="210" y2="122" stroke="{INK}" stroke-width="7" stroke-linecap="round"/>'
+    + f'<line x1="178" y1="150" x2="212" y2="150" stroke="{INK}" stroke-width="7" stroke-linecap="round"/>'
+    + f'<line x1="176" y1="168" x2="210" y2="178" stroke="{INK}" stroke-width="7" stroke-linecap="round"/>'
+    + f'<rect x="220" y="114" width="56" height="72" rx="10" fill="{YELLOW}" stroke="{INK}" stroke-width="8"/>'
+))
+
+# 27. maybe — simple choice between green check and red cross with a question mark above
+SYMBOLS["maybe"] = ("maybe", svg_wrap(
+    f'<circle cx="82" cy="198" r="46" fill="{GREEN}" stroke="{INK}" stroke-width="8"/>'
+    + f'<path d="M 62,198 L 77,213 L 105,181" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>'
+    + f'<circle cx="218" cy="198" r="46" fill="{RED}" stroke="{INK}" stroke-width="8"/>'
+    + f'<line x1="198" y1="178" x2="238" y2="218" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round"/>'
+    + f'<line x1="238" y1="178" x2="198" y2="218" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round"/>'
+    + f'<path d="M 130,86 C 130,58 172,58 172,82 C 172,98 150,100 150,118" fill="none" stroke="{INK}" stroke-width="12" stroke-linecap="round"/>'
+    + f'<circle cx="150" cy="138" r="8" fill="{INK}"/>'
+))
+
 # 23. Christmas (Church folder) — Star of Bethlehem shining over a stable and manger
 SYMBOLS["christmas"] = ("Christmas", svg_wrap(
     # Star of Bethlehem rays
