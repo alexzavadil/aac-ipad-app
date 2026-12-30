@@ -44,6 +44,9 @@ jobs:
       - name: Generate Xcode project
         run: xcodegen generate
 
+      - name: Check app icon and privacy manifest
+        run: python3 scripts/check_release.py
+
       - name: Pick an iPad simulator
         id: sim
         run: |
@@ -68,10 +71,14 @@ jobs:
             -scheme SCTalk \
             -destination "id=${{ steps.sim.outputs.udid }}" \
             -resultBundlePath TestResults.xcresult \
+            -derivedDataPath DerivedData \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
             | tee xcodebuild.log
+
+      - name: Check built app metadata and bundled privacy manifest
+        run: python3 scripts/check_release.py --app "DerivedData/Build/Products/*-iphonesimulator/SCTalk.app" --build 1
 
       - name: Upload logs and results
         if: always()

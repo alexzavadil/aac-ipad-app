@@ -1,0 +1,208 @@
+# Manual TestFlight upload. See docs/ci/README.md.
+# The GitHub environment "testflight" exists and allows deployments only from main.
+# It has no required reviewers. Only the repository maintainer starts this workflow.
+# Required environment secrets (never commit them):
+#   ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8_BASE64, TEAM_ID
+
+name: TestFlight
+
+on:
+  workflow_dispatch:   # manual only
+
+permissions: {}
+
+defaults:
+  run:
+    shell: bash
+
+concurrency:
+  group: testflight-upload
+  cancel-in-progress: false
+
+env:
+  # Offset so the first uploaded build is higher than the local default (1).
+  BUILD_OFFSET: "100"
+
+jobs:
+  upload:
+    name: Archive and upload
+    if: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' }}
+    runs-on: macos-latest
+    timeout-minutes: 45
+    environment:
+      name: testflight
+    permissions:
+      contents: read
+    steps:
+      - name: Check out main commit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Check run and toolchain
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = "refs/heads/main"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          if [ "$GITHUB_RUN_ATTEMPT" != "1" ]; then
+            echo "::error::Re-running this run would reuse its build number. Start a new manual run instead."
+            exit 1
+          fi
+          [[ "$GITHUB_RUN_NUMBER" =~ ^[1-9][0-9]*$ ]]
+          build=$((BUILD_OFFSET + GITHUB_RUN_NUMBER))
+          echo "BUILD_NUMBER=$build" >> "$GITHUB_ENV"
+          echo "Build number: $build"
+
+          xcodebuild -version
+          xcode=$(xcodebuild -version | awk 'NR==1 {print $2}' | cut -d. -f1)
+          sdk=$(xcrun --sdk iphoneos --show-sdk-version)
+          echo "iOS SDK: $sdk"
+          sdk_major=$(echo "$sdk" | cut -d. -f1)
+          required=26
+          # Apple requires the iOS 27 SDK starting April 2027.
+          if [[ "$(date -u +%Y-%m-%d)" > "2027-03-31" ]]; then
+            required=27
+          fi
+          if [ "$xcode" -lt "$required" ] || [ "$sdk_major" -lt "$required" ]; then
+            echo "::error::The selected Xcode or iOS SDK is too old. Required major version: $required. See docs/ci/README.md."
+            exit 1
+          fi
+
+      - name: Check offline and release requirements
+        run: |
+          set -euo pipefail
+          if grep -rnE 'URLSession|NWConnection|NWPathMonitor|CFNetwork|WKWebView|import Network|URLRequest' App Models Services; then
+            echo "::error::Networking API found in app code"
+            exit 1
+          fi
+          python3 scripts/generate_vocabulary.py --check
+          python3 scripts/check_release.py
+
+      - name: Install XcodeGen and generate project
+        run: |
+          brew install xcodegen
+          xcodegen generate
+
+      - name: Write App Store Connect API key
+        env:
+          ASC_KEY_P8_BASE64: ${{ secrets.ASC_KEY_P8_BASE64 }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          TEAM_ID: ${{ secrets.TEAM_ID }}
+        run: |
+          set -euo pipefail
+          umask 077
+          python3 - <<'PY'
+          import base64, os, sys
+          from pathlib import Path
+
+          for name in ("ASC_KEY_P8_BASE64", "ASC_KEY_ID", "ASC_ISSUER_ID", "TEAM_ID"):
+              if not os.environ.get(name):
+                  sys.exit(f"Missing environment secret: {name}")
+          if os.environ["TEAM_ID"] != "YAVVG58S3R":
+              sys.exit("TEAM_ID does not match the Southern Cross Community Church team.")
+          try:
+              data = base64.b64decode("".join(os.environ["ASC_KEY_P8_BASE64"].split()), validate=True)
+              text = data.decode("ascii")
+          except Exception:
+              sys.exit("ASC_KEY_P8_BASE64 is not valid base64-encoded key data.")
+          if not (text.strip().startswith("-----BEGIN PRIVATE KEY-----") and
+                  text.strip().endswith("-----END PRIVATE KEY-----")):
+              sys.exit("ASC_KEY_P8_BASE64 does not contain a .p8 private key.")
+
+          for line in text.splitlines():
+              if line and not line.startswith("-----"):
+                  print("::add-mask::" + line)
+
+          directory = Path(os.environ["RUNNER_TEMP"]) / "sctalk-signing"
+          directory.mkdir(mode=0o700, exist_ok=True)
+          os.chmod(directory, 0o700)
+          path = directory / "AuthKey.p8"
+          fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+          with os.fdopen(fd, "wb") as f:
+              os.fchmod(f.fileno(), 0o600)
+              f.write(data)
+          PY
+
+      # SC Talk has no custom entitlements, app extensions, or App Groups.
+      # With no registered devices, automatic signing cannot create the development
+      # profile normally used for an archive. Archive without signing, as unsigned CI
+      # already does, and let -exportArchive apply cloud-managed distribution signing.
+      # This also avoids creating a new development certificate on each ephemeral runner.
+      # The local signed export is checked before anything is uploaded. If custom
+      # entitlements are added later, revisit this approach: an unsigned archive does
+      # not retain entitlements for the export to carry over.
+      - name: Archive (unsigned)
+        run: |
+          set -euo pipefail
+          if git ls-files | grep -q '\.entitlements$'; then
+            echo "::error::Custom entitlements found. Review the archive signing approach before uploading."
+            exit 1
+          fi
+          xcodebuild archive \
+            -project SCTalk.xcodeproj -scheme SCTalk \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -archivePath build/SCTalk.xcarchive \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            CURRENT_PROJECT_VERSION="$BUILD_NUMBER"
+          python3 scripts/check_release.py \
+            --app build/SCTalk.xcarchive/Products/Applications/SCTalk.app \
+            --build "$BUILD_NUMBER"
+
+      - name: Export and upload to TestFlight
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          TEAM_ID: ${{ secrets.TEAM_ID }}
+        run: |
+          set -euo pipefail
+          umask 077
+          options="$RUNNER_TEMP/sctalk-signing/ExportOptions.plist"
+          python3 - "$options" <<'PY'
+          import os, plistlib, sys
+          with open(sys.argv[1], "wb") as f:
+              plistlib.dump({
+                  "method": "app-store-connect",
+                  "destination": "export",
+                  "signingStyle": "automatic",
+                  "teamID": os.environ["TEAM_ID"],
+                  "manageAppVersionAndBuildNumber": False,
+                  "testFlightInternalTestingOnly": True,
+              }, f)
+          PY
+          export_archive() {
+            xcodebuild -exportArchive \
+              -archivePath build/SCTalk.xcarchive \
+              -exportOptionsPlist "$options" \
+              -exportPath "$1" \
+              -allowProvisioningUpdates \
+              -authenticationKeyPath "$RUNNER_TEMP/sctalk-signing/AuthKey.p8" \
+              -authenticationKeyID "$ASC_KEY_ID" \
+              -authenticationKeyIssuerID "$ASC_ISSUER_ID"
+          }
+
+          # Export locally first and verify the distribution signature and entitlements.
+          export_archive build/export
+          python3 scripts/check_signed_ipa.py 'build/export/*.ipa' "$BUILD_NUMBER"
+
+          # Upload through Xcode with the same options only after verification succeeds.
+          python3 - "$options" <<'PY'
+          import plistlib, sys
+          with open(sys.argv[1], "rb") as f:
+              data = plistlib.load(f)
+          data["destination"] = "upload"
+          with open(sys.argv[1], "wb") as f:
+              plistlib.dump(data, f)
+          PY
+          export_archive build/upload
+
+      - name: Remove App Store Connect API key
+        if: always()
+        run: |
+          set -euo pipefail
+          rm -rf -- "$RUNNER_TEMP/sctalk-signing"
+          test ! -e "$RUNNER_TEMP/sctalk-signing"
