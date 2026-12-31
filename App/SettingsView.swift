@@ -31,7 +31,7 @@ struct SettingsView: View {
                 if editLock.isUnlocked {
                     // US-08 Grid preset
                     Section {
-                        Picker("settings.grid", selection: $settings.gridPreset) {
+                        Picker(AppText.settingsGrid.string, selection: $settings.gridPreset) {
                             ForEach(GridPreset.allCases, id: \.self) { preset in
                                 Text(preset.pickerTitle).tag(preset)
                             }
@@ -40,9 +40,9 @@ struct SettingsView: View {
                         .frame(minHeight: BoardMetrics.minTargetSize)
                         .accessibilityIdentifier("grid-size-picker")
                     } header: {
-                        Text("settings.grid")
+                        AppText.settingsGrid.text
                     } footer: {
-                        Text("settings.grid.footer")
+                        AppText.settingsGridFooter.text
                     }
 
                     // US-05 & US-06 Voice, rate and pitch + Speak on select
@@ -55,7 +55,7 @@ struct SettingsView: View {
                         .frame(minHeight: BoardMetrics.minTargetSize)
                         .accessibilityIdentifier("voice-settings-link")
 
-                        Toggle("settings.speakOnSelect", isOn: $settings.speakOnSelect)
+                        Toggle(AppText.settingsSpeakOnSelect.string, isOn: $settings.speakOnSelect)
                             .frame(minHeight: BoardMetrics.minTargetSize)
                             .accessibilityIdentifier("speak-on-select-toggle")
 
@@ -135,7 +135,7 @@ struct SettingsView: View {
                             }
 
                             if let photos {
-                                NavigationLink("settings.customPhotos") {
+                                NavigationLink(AppText.settingsCustomPhotos.string) {
                                     CustomPhotosView(vocabulary: vocabulary,
                                                      photos: photos,
                                                      personalVocabulary: personalVocabulary)
@@ -189,26 +189,26 @@ struct SettingsView: View {
                     // US-14 Edit lock PIN
                     Section {
                         HStack {
-                            SecureField("settings.pin.newPlaceholder", text: $newPIN)
+                            SecureField(AppText.settingsPinNewPlaceholder.string, text: $newPIN)
                                 .keyboardType(.numberPad)
                                 .frame(minHeight: BoardMetrics.minTargetSize)
                                 .accessibilityIdentifier("new-pin-field")
-                            Button("settings.pin.save") {
+                            Button(AppText.settingsPinSave.string) {
                                 do {
                                     try editLock.setPIN(newPIN)
                                     newPIN = ""
-                                    pinStatusMessage = String(localized: "settings.pin.saved")
+                                    pinStatusMessage = AppText.settingsPinSaved.string
                                 } catch {
-                                    pinStatusMessage = String(localized: "settings.pin.invalid")
+                                    pinStatusMessage = AppText.settingsPinInvalid.string
                                 }
                             }
                             .buttonStyle(.bordered)
                             .frame(minHeight: BoardMetrics.minTargetSize)
                         }
                         if editLock.hasPIN {
-                            Button("settings.pin.remove", role: .destructive) {
+                            Button(AppText.settingsPinRemove.string, role: .destructive) {
                                 try? editLock.removePIN()
-                                pinStatusMessage = String(localized: "settings.pin.removed")
+                                pinStatusMessage = AppText.settingsPinRemoved.string
                             }
                             .frame(minHeight: BoardMetrics.minTargetSize)
                         }
@@ -217,27 +217,27 @@ struct SettingsView: View {
                                 .font(.caption)
                                 .foregroundStyle(.secondary)
                         }
-                        Button("settings.lockNow") {
+                        Button(AppText.settingsLockNow.string) {
                             editLock.lock()
                         }
                         .frame(minHeight: BoardMetrics.minTargetSize)
                         .accessibilityIdentifier("lock-editing-button")
                     } header: {
-                        Text("settings.pin.heading")
+                        AppText.settingsPinHeading.text
                     } footer: {
-                        Text("settings.pin.footer")
+                        AppText.settingsPinFooter.text
                     }
                 } else {
                     Section {
-                        Label("settings.locked", systemImage: "lock.fill")
+                        Label(AppText.settingsLocked.string, systemImage: "lock.fill")
                             .frame(minHeight: BoardMetrics.minTargetSize)
 
                         if editLock.hasPIN {
-                            SecureField("settings.pin.enterPlaceholder", text: $pinEntry)
+                            SecureField(AppText.settingsPinEnterPlaceholder.string, text: $pinEntry)
                                 .keyboardType(.numberPad)
                                 .frame(minHeight: BoardMetrics.minTargetSize)
                                 .accessibilityIdentifier("unlock-pin-field")
-                            Button("settings.pin.unlock") {
+                            Button(AppText.settingsPinUnlock.string) {
                                 if editLock.unlock(pin: pinEntry) {
                                     pinEntry = ""
                                     pinError = false
@@ -249,12 +249,12 @@ struct SettingsView: View {
                             .frame(minHeight: BoardMetrics.minTargetSize)
                             .accessibilityIdentifier("unlock-pin-button")
                             if pinError {
-                                Text("settings.pin.wrong")
+                                AppText.settingsPinWrong.text
                                     .font(.caption)
                                     .foregroundStyle(.red)
                             }
                         } else {
-                            Text("settings.unlock.holdPrompt")
+                            AppText.settingsUnlockHoldPrompt.text
                                 .font(.headline)
                                 .frame(maxWidth: .infinity, minHeight: BoardMetrics.minTargetSize)
                                 .padding(.horizontal, 12)
@@ -265,29 +265,29 @@ struct SettingsView: View {
                                     editLock.unlockByHold()
                                 }
                                 .accessibilityAddTraits(.isButton)
-                                .accessibilityLabel(Text("settings.unlock.holdPrompt"))
+                                .accessibilityLabel(AppText.settingsUnlockHoldPrompt.text)
                                 .accessibilityIdentifier("unlock-hold-button")
                         }
                     } footer: {
-                        Text(editLock.hasPIN ? "settings.unlock.pinFooter" : "settings.unlock.holdFooter")
+                        (editLock.hasPIN ? AppText.settingsUnlockPinFooter.text : AppText.settingsUnlockHoldFooter.text)
                     }
                 }
 
                 Section {
-                    NavigationLink("settings.about") { AboutView() }
+                    NavigationLink(AppText.settingsAbout.string) { AboutView() }
                         .frame(minHeight: BoardMetrics.minTargetSize)
                     if let url = AppConfig.privacyPolicyURL {
                         // Opens Safari only when tapped. The app itself makes no network calls.
-                        Link("settings.privacy", destination: url)
+                        Link(AppText.settingsPrivacy.string, destination: url)
                             .frame(minHeight: BoardMetrics.minTargetSize)
                     }
                 }
             }
-            .navigationTitle(Text("settings.title"))
+            .navigationTitle(AppText.settingsTitle.text)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("settings.done") {
+                    Button(AppText.settingsDone.string) {
                         editLock.lock()
                         dismiss()
                     }

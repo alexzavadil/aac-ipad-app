@@ -240,14 +240,14 @@ private struct SearchEditUnlockSheet: View {
         NavigationStack {
             Form {
                 Section {
-                    Label("settings.locked", systemImage: "lock.fill")
+                    Label(AppText.settingsLocked.string, systemImage: "lock.fill")
                         .frame(minHeight: BoardMetrics.minTargetSize)
 
                     if editLock.hasPIN {
-                        SecureField("settings.pin.enterPlaceholder", text: $pinEntry)
+                        SecureField(AppText.settingsPinEnterPlaceholder.string, text: $pinEntry)
                             .keyboardType(.numberPad)
                             .frame(minHeight: BoardMetrics.minTargetSize)
-                        Button("settings.pin.unlock") {
+                        Button(AppText.settingsPinUnlock.string) {
                             if editLock.unlock(pin: pinEntry) {
                                 pinEntry = ""
                                 pinError = false
@@ -259,12 +259,12 @@ private struct SearchEditUnlockSheet: View {
                         .buttonStyle(.borderedProminent)
                         .frame(minHeight: BoardMetrics.minTargetSize)
                         if pinError {
-                            Text("settings.pin.wrong")
+                            AppText.settingsPinWrong.text
                                 .font(.caption)
                                 .foregroundStyle(.red)
                         }
                     } else {
-                        Text("settings.unlock.holdPrompt")
+                        AppText.settingsUnlockHoldPrompt.text
                             .font(.headline)
                             .frame(maxWidth: .infinity, minHeight: BoardMetrics.minTargetSize)
                             .padding(.horizontal, 12)
@@ -277,7 +277,7 @@ private struct SearchEditUnlockSheet: View {
                                 }
                             }
                             .accessibilityAddTraits(.isButton)
-                            .accessibilityLabel(Text("settings.unlock.holdPrompt"))
+                            .accessibilityLabel(AppText.settingsUnlockHoldPrompt.text)
                             .accessibilityAction {
                                 if editLock.unlockByHold() {
                                     onUnlocked()

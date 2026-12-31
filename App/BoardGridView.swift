@@ -619,7 +619,7 @@ struct WordButton: View {
             }
             .buttonStyle(.plain)
             .accessibilityLabel(label)
-            .accessibilityHint(Text("board.button.hint"))
+            .accessibilityHint(AppText.boardButtonHint.text)
             .accessibilityIdentifier("cell-\(id)")
         } else {
             tileContent

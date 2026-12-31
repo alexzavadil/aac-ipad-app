@@ -55,7 +55,7 @@ struct CustomPhotosView: View {
             }
         }
         .searchable(text: $searchText, prompt: "Filter buttons")
-        .navigationTitle(Text("settings.customPhotos"))
+        .navigationTitle(AppText.settingsCustomPhotos.text)
         .navigationBarTitleDisplayMode(.inline)
     }
 

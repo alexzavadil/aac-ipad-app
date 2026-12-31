@@ -12,9 +12,9 @@ struct ContentView: View {
         Group {
             if model.loadFailed {
                 ContentUnavailableView(
-                    String(localized: "error.vocabulary.title"),
+                    AppText.boardLoadError.string,
                     systemImage: "exclamationmark.triangle",
-                    description: Text("error.vocabulary.body")
+                    description: Text(verbatim: "SC Talk could not open its built-in words. Close the app and open it again.")
                 )
             } else if !model.settings.hasCompletedSetup {
                 SetupView(settings: model.settings,
@@ -54,7 +54,7 @@ struct ContentView: View {
         if let folder = model.activeFolder, let subfolder = model.activeSubfolder {
             return "\(folder.label) › \(subfolder.label)"
         }
-        return model.activeFolder?.label ?? String(localized: "app.title")
+        return model.activeFolder?.label ?? AppText.appTitle.string
     }
 
     private var boardScreen: some View {
@@ -81,7 +81,7 @@ struct ContentView: View {
                         Image(systemName: "gearshape")
                             .frame(minWidth: BoardMetrics.minTargetSize, minHeight: BoardMetrics.minTargetSize)
                     }
-                    .accessibilityLabel(Text("settings.open"))
+                    .accessibilityLabel(AppText.settingsButton.text)
                     .accessibilityIdentifier("settings-button")
                 }
             }
@@ -136,9 +136,11 @@ struct FolderNavigationBar: View {
                 .foregroundStyle(model.isOnHomeBoard ? Color.white : Color.primary)
                 .frame(minWidth: BoardMetrics.minTargetSize, minHeight: BoardMetrics.minTargetSize)
                 .padding(.horizontal, 6)
-                .background(model.isOnHomeBoard ? Color.accentColor : Color(.secondarySystemBackground))
+                .background(model.isOnHomeBoard
+                        ? ((highContrast || colorScheme == .dark) ? Color(red: 0, green: 0.20, blue: 0.50) : Color.accentColor)
+                        : Color(.secondarySystemBackground))
                 .overlay(RoundedRectangle(cornerRadius: 10)
-                    .stroke(model.isOnHomeBoard ? Color.accentColor : (highContrast ? Color.primary : Color.secondary.opacity(0.6)),
+                    .stroke(model.isOnHomeBoard ? ((highContrast || colorScheme == .dark) ? (colorScheme == .dark ? Color.white : Color.black) : Color.accentColor) : (highContrast ? Color.primary : Color.secondary.opacity(0.6)),
                             lineWidth: model.isOnHomeBoard || highContrast ? 3 : 2))
                 .clipShape(RoundedRectangle(cornerRadius: 10))
                 .contentShape(Rectangle())
@@ -251,6 +253,7 @@ struct FolderNavigationBar: View {
 
 struct MessageBarView: View {
     @ObservedObject var model: BoardViewModel
+    @Environment(\.colorScheme) private var colorScheme
 
     private var highContrast: Bool { model.settings.highContrastEnabled }
 
@@ -259,32 +262,36 @@ struct MessageBarView: View {
             ScrollView(.horizontal, showsIndicators: false) {
                 Group {
                     if model.message.isEmpty {
-                        Text("messageBar.placeholder")
-                            .foregroundStyle(.secondary)
+                        AppText.messageBarPlaceholder.text
                     } else {
                         Text(verbatim: model.messageText)
-                            .foregroundStyle(.primary)
                     }
                 }
+                .foregroundStyle(colorScheme == .dark ? Color.white : Color.black)
                 .font(.title2.weight(highContrast ? .bold : .semibold))
                 .padding(.horizontal, 12)
                 .frame(minHeight: BoardMetrics.minTargetSize)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(Color(.secondarySystemBackground))
+            .background(colorScheme == .dark
+                        ? (highContrast ? Color.black : Color(.secondarySystemBackground))
+                        : Color(.secondarySystemBackground))
             .overlay(RoundedRectangle(cornerRadius: 12)
-                .stroke(highContrast ? Color.primary : Color.secondary.opacity(0.35),
+                .stroke(highContrast
+                        ? (colorScheme == .dark ? Color.white : Color.black)
+                        : (colorScheme == .dark ? Color.white.opacity(0.7) : Color.black.opacity(0.5)),
                         lineWidth: highContrast ? 3 : 1))
             .clipShape(RoundedRectangle(cornerRadius: 12))
             .accessibilityElement(children: .ignore)
-            .accessibilityLabel(Text("messageBar.label"))
+            .accessibilityLabel(AppText.messageBarLabel.text)
             .accessibilityValue(model.message.isEmpty
-                ? Text("messageBar.empty")
+                ? AppText.messageBarEmpty.text
                 : Text(verbatim: model.messageText))
             .accessibilityIdentifier("message-bar")
 
             barButton(
-                title: "messageBar.speak",
+                title: .messageBarSpeak,
+                accessibilityLabel: .speakButton,
                 systemImage: "speaker.wave.2.fill",
                 role: nil,
                 prominent: true,
@@ -292,8 +299,11 @@ struct MessageBarView: View {
                 id: "speak-button",
                 action: model.speakMessage
             )
+            .accessibilityHint(AppText.speakHint.text)
+
             barButton(
-                title: "messageBar.delete",
+                title: .messageBarDelete,
+                accessibilityLabel: .deleteButton,
                 systemImage: "delete.left.fill",
                 role: nil,
                 prominent: false,
@@ -302,7 +312,8 @@ struct MessageBarView: View {
                 action: model.deleteLastWord
             )
             barButton(
-                title: "messageBar.clear",
+                title: .messageBarClear,
+                accessibilityLabel: .clearButton,
                 systemImage: "trash.fill",
                 role: .destructive,
                 prominent: false,
@@ -313,9 +324,9 @@ struct MessageBarView: View {
         }
     }
 
-    @ViewBuilder
     private func barButton(
-        title: LocalizedStringKey,
+        title: AppText,
+        accessibilityLabel: AppText,
         systemImage: String,
         role: ButtonRole?,
         prominent: Bool,
@@ -323,24 +334,75 @@ struct MessageBarView: View {
         id: String,
         action: @escaping () -> Void
     ) -> some View {
-        let button = Button(role: role, action: action) {
+        Button(role: role, action: action) {
             VStack(spacing: 2) {
                 Image(systemName: systemImage)
                     .font(.title3)
-                Text(title)
-                    .font(.caption.weight(.semibold))
+                title.text
+                    .font(highContrast ? .caption.weight(.bold) : .caption.weight(.semibold))
+                    .lineLimit(1)
             }
+            .padding(.horizontal, 10)
             .frame(minWidth: BoardMetrics.minTargetSize, minHeight: BoardMetrics.minTargetSize)
-            .padding(.horizontal, 6)
-            .contentShape(Rectangle())
+            .contentShape(Capsule())
         }
+        .buttonStyle(MessageBarButtonStyle(enabled: enabled,
+                                           prominent: prominent,
+                                           destructive: role == .destructive,
+                                           highContrast: highContrast,
+                                           colorScheme: colorScheme))
         .disabled(!enabled)
+        .accessibilityLabel(accessibilityLabel.text)
         .accessibilityIdentifier(id)
+    }
+}
 
-        if prominent {
-            button.buttonStyle(.borderedProminent)
-        } else {
-            button.buttonStyle(.bordered)
+/// Custom styling prevents the system from fading disabled controls into an unreadable grey.
+/// Disabled controls remain fully readable and are distinguished by a dashed outline.
+struct MessageBarButtonStyle: ButtonStyle {
+    let enabled: Bool
+    let prominent: Bool
+    let destructive: Bool
+    let highContrast: Bool
+    let colorScheme: ColorScheme
+
+    private var dark: Bool { colorScheme == .dark }
+
+    private var foreground: Color {
+        if enabled && (prominent || destructive) { return .white }
+        return dark ? .white : .black
+    }
+
+    private var background: Color {
+        if enabled && prominent { return Color(red: 0, green: 0.20, blue: 0.50) }
+        if enabled && destructive { return Color(red: 0.45, green: 0, blue: 0.04) }
+        if dark { return highContrast ? .black : Color(red: 0.13, green: 0.13, blue: 0.15) }
+        return .white
+    }
+
+    private var border: Color {
+        if highContrast || !enabled {
+            return dark ? .white : .black
         }
+        if prominent || destructive { return dark ? .white : background }
+        return dark ? Color.white.opacity(0.8) : Color.black.opacity(0.7)
+    }
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .foregroundStyle(foreground)
+            .background(background)
+            .clipShape(Capsule())
+            .overlay(
+                Capsule()
+                    .strokeBorder(border,
+                                  style: StrokeStyle(lineWidth: highContrast ? 3 : 2,
+                                                     dash: enabled ? [] : [5, 3]))
+            )
+            .overlay(
+                Capsule()
+                    .strokeBorder(foreground, lineWidth: configuration.isPressed ? 4 : 0)
+            )
+            .contentShape(Capsule())
     }
 }
