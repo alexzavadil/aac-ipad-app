@@ -136,7 +136,9 @@ struct FolderNavigationBar: View {
                 .foregroundStyle(model.isOnHomeBoard ? Color.white : Color.primary)
                 .frame(minWidth: BoardMetrics.minTargetSize, minHeight: BoardMetrics.minTargetSize)
                 .padding(.horizontal, 6)
-                .background(model.isOnHomeBoard ? Color.accentColor : Color(.secondarySystemBackground))
+                .background(model.isOnHomeBoard
+                        ? ((highContrast || colorScheme == .dark) ? Color(red: 0, green: 0.20, blue: 0.50) : Color.accentColor)
+                        : Color(.secondarySystemBackground))
                 .overlay(RoundedRectangle(cornerRadius: 10)
                     .stroke(model.isOnHomeBoard ? ((highContrast || colorScheme == .dark) ? (colorScheme == .dark ? Color.white : Color.black) : Color.accentColor) : (highContrast ? Color.primary : Color.secondary.opacity(0.6)),
                             lineWidth: model.isOnHomeBoard || highContrast ? 3 : 2))
