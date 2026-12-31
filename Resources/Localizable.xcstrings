@@ -10,6 +10,12 @@
             "state": "translated",
             "value": "SC Talk"
           }
+        },
+        "en-AU": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SC Talk"
+          }
         }
       }
     },
@@ -17,6 +23,12 @@
       "comment": "Shown if the bundled vocabulary cannot be read",
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The vocabulary could not be loaded."
+          }
+        },
+        "en-AU": {
           "stringUnit": {
             "state": "translated",
             "value": "The vocabulary could not be loaded."
@@ -32,6 +44,12 @@
             "state": "translated",
             "value": "Double-tap to add this word to the message"
           }
+        },
+        "en-AU": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Double-tap to add this word to the message"
+          }
         }
       }
     },
@@ -39,6 +57,12 @@
       "comment": "Shown in the message bar when it is empty",
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap words to build a message"
+          }
+        },
+        "en-AU": {
           "stringUnit": {
             "state": "translated",
             "value": "Tap words to build a message"
@@ -54,6 +78,12 @@
             "state": "translated",
             "value": "Message. Empty."
           }
+        },
+        "en-AU": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Message. Empty."
+          }
         }
       }
     },
@@ -61,6 +91,12 @@
       "comment": "VoiceOver label for the message bar; %@ is the message text",
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Message: %@"
+          }
+        },
+        "en-AU": {
           "stringUnit": {
             "state": "translated",
             "value": "Message: %@"
@@ -76,6 +112,12 @@
             "state": "translated",
             "value": "Speak"
           }
+        },
+        "en-AU": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speak"
+          }
         }
       }
     },
@@ -83,6 +125,12 @@
       "comment": "VoiceOver hint for the Speak button",
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speaks the whole message aloud"
+          }
+        },
+        "en-AU": {
           "stringUnit": {
             "state": "translated",
             "value": "Speaks the whole message aloud"
@@ -98,6 +146,12 @@
             "state": "translated",
             "value": "Settings"
           }
+        },
+        "en-AU": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Settings"
+          }
         }
       }
     },
@@ -105,6 +159,12 @@
       "comment": "Settings screen title",
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Settings"
+          }
+        },
+        "en-AU": {
           "stringUnit": {
             "state": "translated",
             "value": "Settings"
@@ -120,6 +180,12 @@
             "state": "translated",
             "value": "Done"
           }
+        },
+        "en-AU": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done"
+          }
         }
       }
     },
@@ -127,6 +193,12 @@
       "comment": "Toggle label",
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speak each word when tapped"
+          }
+        },
+        "en-AU": {
           "stringUnit": {
             "state": "translated",
             "value": "Speak each word when tapped"
@@ -142,6 +214,12 @@
             "state": "translated",
             "value": "On by default. When this is off, tapping a word only adds it to the message. Tap Speak to hear the message. A word tapped while the whole message is being spoken is ignored, so the message is never cut off."
           }
+        },
+        "en-AU": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On by default. When this is off, tapping a word only adds it to the message. Tap Speak to hear the message. A word tapped while the whole message is being spoken is ignored, so the message is never cut off."
+          }
         }
       }
     },
@@ -149,6 +227,12 @@
       "comment": "Link to the privacy policy web page (opens Safari when tapped)",
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacy policy"
+          }
+        },
+        "en-AU": {
           "stringUnit": {
             "state": "translated",
             "value": "Privacy policy"
@@ -164,6 +248,12 @@
             "state": "translated",
             "value": "About SC Talk"
           }
+        },
+        "en-AU": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "About SC Talk"
+          }
         }
       }
     },
@@ -171,6 +261,12 @@
       "comment": "About screen title",
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "About"
+          }
+        },
+        "en-AU": {
           "stringUnit": {
             "state": "translated",
             "value": "About"
@@ -186,6 +282,12 @@
             "state": "translated",
             "value": "Publisher"
           }
+        },
+        "en-AU": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Publisher"
+          }
         }
       }
     },
@@ -193,6 +295,12 @@
       "comment": "About: publisher and privacy summary",
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SC Talk is a free communication app published by Southern Cross Community Church. It has no accounts, no ads, no in-app purchases and collects no data. Everything stays on this iPad."
+          }
+        },
+        "en-AU": {
           "stringUnit": {
             "state": "translated",
             "value": "SC Talk is a free communication app published by Southern Cross Community Church. It has no accounts, no ads, no in-app purchases and collects no data. Everything stays on this iPad."
@@ -208,6 +316,12 @@
             "state": "translated",
             "value": "Mulberry Symbols"
           }
+        },
+        "en-AU": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mulberry Symbols"
+          }
         }
       }
     },
@@ -215,6 +329,12 @@
       "comment": "About: Mulberry attribution (text supplied by mulberrysymbols.org)",
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mulberry Symbols by Steve Lee are licenced under the Creative Commons Attribution-ShareAlike 4.0 License. See https://mulberrysymbols.org for details."
+          }
+        },
+        "en-AU": {
           "stringUnit": {
             "state": "translated",
             "value": "Mulberry Symbols by Steve Lee are licenced under the Creative Commons Attribution-ShareAlike 4.0 License. See https://mulberrysymbols.org for details."
@@ -230,6 +350,12 @@
             "state": "translated",
             "value": "Core words"
           }
+        },
+        "en-AU": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Core words"
+          }
         }
       }
     },
@@ -237,6 +363,12 @@
       "comment": "About: Project Core attribution (credit line from project-core.com)",
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The 36 core words on the home board are the Universal Core vocabulary from Project Core. © 2026 by the Center for Literacy and Disability Studies, Department of Health Sciences, School of Medicine, UNC-Chapel Hill is licensed under CC BY-SA 4.0. See https://project-core.com/communication-systems/ for details. The board layout in this app is original."
+          }
+        },
+        "en-AU": {
           "stringUnit": {
             "state": "translated",
             "value": "The 36 core words on the home board are the Universal Core vocabulary from Project Core. © 2026 by the Center for Literacy and Disability Studies, Department of Health Sciences, School of Medicine, UNC-Chapel Hill is licensed under CC BY-SA 4.0. See https://project-core.com/communication-systems/ for details. The board layout in this app is original."
@@ -252,6 +384,12 @@
             "state": "translated",
             "value": "Version %@"
           }
+        },
+        "en-AU": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version %@"
+          }
         }
       }
     },
@@ -259,6 +397,12 @@
       "comment": "VoiceOver hint on the message bar (tapping it speaks the message)",
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Double-tap to speak the message"
+          }
+        },
+        "en-AU": {
           "stringUnit": {
             "state": "translated",
             "value": "Double-tap to speak the message"
@@ -274,6 +418,12 @@
             "state": "translated",
             "value": "Delete last word"
           }
+        },
+        "en-AU": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete last word"
+          }
         }
       }
     },
@@ -281,6 +431,12 @@
       "comment": "Button label: empties the message",
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear message"
+          }
+        },
+        "en-AU": {
           "stringUnit": {
             "state": "translated",
             "value": "Clear message"
@@ -296,6 +452,12 @@
             "state": "translated",
             "value": "OpenMoji"
           }
+        },
+        "en-AU": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenMoji"
+          }
         }
       }
     },
@@ -303,6 +465,12 @@
       "comment": "OpenMoji attribution in About",
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All emojis designed by OpenMoji – the open-source emoji and icon project. License: CC BY-SA 4.0 (https://openmoji.org, https://creativecommons.org/licenses/by-sa/4.0/). Selected OpenMoji graphics are also modified by combining them into group images, released under CC BY-SA 4.0."
+          }
+        },
+        "en-AU": {
           "stringUnit": {
             "state": "translated",
             "value": "All emojis designed by OpenMoji – the open-source emoji and icon project. License: CC BY-SA 4.0 (https://openmoji.org, https://creativecommons.org/licenses/by-sa/4.0/). Selected OpenMoji graphics are also modified by combining them into group images, released under CC BY-SA 4.0."
@@ -318,6 +486,12 @@
             "state": "translated",
             "value": "Choose a grid size"
           }
+        },
+        "en-AU": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose a grid size"
+          }
         }
       }
     },
@@ -325,6 +499,12 @@
       "comment": "First-run setup explanation",
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start small. You can change this later in Settings. A smaller grid hides some words; it never moves any word."
+          }
+        },
+        "en-AU": {
           "stringUnit": {
             "state": "translated",
             "value": "Start small. You can change this later in Settings. A smaller grid hides some words; it never moves any word."
@@ -340,6 +520,12 @@
             "state": "translated",
             "value": "4 × 4: 16 words (start here)"
           }
+        },
+        "en-AU": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "4 × 4: 16 words (start here)"
+          }
         }
       }
     },
@@ -347,6 +533,12 @@
       "comment": "Setup option",
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "6 × 6: 36 words"
+          }
+        },
+        "en-AU": {
           "stringUnit": {
             "state": "translated",
             "value": "6 × 6: 36 words"
@@ -362,6 +554,12 @@
             "state": "translated",
             "value": "8 × 8: 64 words"
           }
+        },
+        "en-AU": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "8 × 8: 64 words"
+          }
         }
       }
     },
@@ -369,6 +567,12 @@
       "comment": "Setup option detail",
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Big buttons. Best for beginning communicators."
+          }
+        },
+        "en-AU": {
           "stringUnit": {
             "state": "translated",
             "value": "Big buttons. Best for beginning communicators."
@@ -384,6 +588,12 @@
             "state": "translated",
             "value": "The core words used every day."
           }
+        },
+        "en-AU": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The core words used every day."
+          }
         }
       }
     },
@@ -391,6 +601,12 @@
       "comment": "Setup option detail",
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The full core board, with yes, no, please and more."
+          }
+        },
+        "en-AU": {
           "stringUnit": {
             "state": "translated",
             "value": "The full core board, with yes, no, please and more."
@@ -406,6 +622,12 @@
             "state": "translated",
             "value": "Start"
           }
+        },
+        "en-AU": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start"
+          }
         }
       }
     },
@@ -413,6 +635,12 @@
       "comment": "Settings section title and picker label",
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grid size"
+          }
+        },
+        "en-AU": {
           "stringUnit": {
             "state": "translated",
             "value": "Grid size"
@@ -428,6 +656,12 @@
             "state": "translated",
             "value": "4 × 4"
           }
+        },
+        "en-AU": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "4 × 4"
+          }
         }
       }
     },
@@ -435,6 +669,12 @@
       "comment": "Segmented picker label",
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "6 × 6"
+          }
+        },
+        "en-AU": {
           "stringUnit": {
             "state": "translated",
             "value": "6 × 6"
@@ -450,6 +690,12 @@
             "state": "translated",
             "value": "8 × 8"
           }
+        },
+        "en-AU": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "8 × 8"
+          }
         }
       }
     },
@@ -457,6 +703,12 @@
       "comment": "Explains grid size",
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A smaller grid hides words but never moves them, so a word is always in the same place."
+          }
+        },
+        "en-AU": {
           "stringUnit": {
             "state": "translated",
             "value": "A smaller grid hides words but never moves them, so a word is always in the same place."
@@ -472,6 +724,12 @@
             "state": "translated",
             "value": "These settings are locked."
           }
+        },
+        "en-AU": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "These settings are locked."
+          }
         }
       }
     },
@@ -479,6 +737,12 @@
       "comment": "Combined and original symbols section heading in About",
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Combined images and colour swatches"
+          }
+        },
+        "en-AU": {
           "stringUnit": {
             "state": "translated",
             "value": "Combined images and colour swatches"
@@ -494,6 +758,12 @@
             "state": "translated",
             "value": "Group button images combine Mulberry Symbols 3.6.1 (© Steve Lee) and/or OpenMoji 17.0.0 symbols (modified by combining). Original SC Talk symbols (22 core pictograms, the Church Christmas star-and-stable, and 11 Describe colour swatches) were created by Southern Cross Community Church. Both are released under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)."
           }
+        },
+        "en-AU": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Group button images combine Mulberry Symbols 3.6.1 (© Steve Lee) and/or OpenMoji 17.0.0 symbols (modified by combining). Original SC Talk symbols (22 core pictograms, the Church Christmas star-and-stable, and 11 Describe colour swatches) were created by Southern Cross Community Church. Both are released under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)."
+          }
         }
       }
     },
@@ -501,6 +771,12 @@
       "comment": "Fixed Home button label on fringe pages",
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home"
+          }
+        },
+        "en-AU": {
           "stringUnit": {
             "state": "translated",
             "value": "Home"
@@ -516,6 +792,12 @@
             "state": "translated",
             "value": "Returns to the core home board"
           }
+        },
+        "en-AU": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Returns to the core home board"
+          }
         }
       }
     },
@@ -523,6 +805,12 @@
       "comment": "Navigation link to replace button pictures with local photos",
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Button photos"
+          }
+        },
+        "en-AU": {
           "stringUnit": {
             "state": "translated",
             "value": "Button photos"
@@ -538,6 +826,12 @@
             "state": "translated",
             "value": "Replace the picture on any existing button with a photo from this iPad. Photos stay on this device."
           }
+        },
+        "en-AU": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Replace the picture on any existing button with a photo from this iPad. Photos stay on this device."
+          }
         }
       }
     },
@@ -545,6 +839,12 @@
       "comment": "Title of CustomPhotosView",
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Button photos"
+          }
+        },
+        "en-AU": {
           "stringUnit": {
             "state": "translated",
             "value": "Button photos"
@@ -560,6 +860,12 @@
             "state": "translated",
             "value": "Choose photo"
           }
+        },
+        "en-AU": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose photo"
+          }
         }
       }
     },
@@ -567,6 +873,12 @@
       "comment": "Button to remove a custom photo and restore the bundled symbol",
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reset"
+          }
+        },
+        "en-AU": {
           "stringUnit": {
             "state": "translated",
             "value": "Reset"
@@ -582,6 +894,12 @@
             "state": "translated",
             "value": "Custom photo on this device"
           }
+        },
+        "en-AU": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Custom photo on this device"
+          }
         }
       }
     },
@@ -589,6 +907,12 @@
       "comment": "Section header for core board buttons in CustomPhotosView",
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home board"
+          }
+        },
+        "en-AU": {
           "stringUnit": {
             "state": "translated",
             "value": "Home board"
@@ -604,6 +928,12 @@
             "state": "translated",
             "value": "Press and hold for 2 seconds to unlock editing"
           }
+        },
+        "en-AU": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Press and hold for 2 seconds to unlock editing"
+          }
         }
       }
     },
@@ -611,6 +941,12 @@
       "comment": "Footer for press-and-hold edit lock",
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adult controls (grid size, speech setting and button photos) stay locked so the communicator cannot change them by mistake."
+          }
+        },
+        "en-AU": {
           "stringUnit": {
             "state": "translated",
             "value": "Adult controls (grid size, speech setting and button photos) stay locked so the communicator cannot change them by mistake."
@@ -626,6 +962,12 @@
             "state": "translated",
             "value": "Enter your 4-digit edit PIN to unlock adult controls."
           }
+        },
+        "en-AU": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter your 4-digit edit PIN to unlock adult controls."
+          }
         }
       }
     },
@@ -633,6 +975,12 @@
       "comment": "Section heading for optional Keychain PIN",
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit lock PIN (optional)"
+          }
+        },
+        "en-AU": {
           "stringUnit": {
             "state": "translated",
             "value": "Edit lock PIN (optional)"
@@ -648,6 +996,12 @@
             "state": "translated",
             "value": "Set an optional 4-digit PIN stored in this iPad's Keychain, or remove it to use press-and-hold."
           }
+        },
+        "en-AU": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set an optional 4-digit PIN stored in this iPad's Keychain, or remove it to use press-and-hold."
+          }
         }
       }
     },
@@ -655,6 +1009,12 @@
       "comment": "Placeholder for new PIN field",
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New 4-digit PIN"
+          }
+        },
+        "en-AU": {
           "stringUnit": {
             "state": "translated",
             "value": "New 4-digit PIN"
@@ -670,6 +1030,12 @@
             "state": "translated",
             "value": "4-digit PIN"
           }
+        },
+        "en-AU": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "4-digit PIN"
+          }
         }
       }
     },
@@ -677,6 +1043,12 @@
       "comment": "Button to save optional PIN",
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save PIN"
+          }
+        },
+        "en-AU": {
           "stringUnit": {
             "state": "translated",
             "value": "Save PIN"
@@ -692,6 +1064,12 @@
             "state": "translated",
             "value": "Remove PIN"
           }
+        },
+        "en-AU": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove PIN"
+          }
         }
       }
     },
@@ -699,6 +1077,12 @@
       "comment": "Button to unlock with PIN",
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unlock"
+          }
+        },
+        "en-AU": {
           "stringUnit": {
             "state": "translated",
             "value": "Unlock"
@@ -714,6 +1098,12 @@
             "state": "translated",
             "value": "PIN saved on this device."
           }
+        },
+        "en-AU": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PIN saved on this device."
+          }
         }
       }
     },
@@ -721,6 +1111,12 @@
       "comment": "Status after removing PIN",
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PIN removed. Press and hold to unlock."
+          }
+        },
+        "en-AU": {
           "stringUnit": {
             "state": "translated",
             "value": "PIN removed. Press and hold to unlock."
@@ -736,6 +1132,12 @@
             "state": "translated",
             "value": "Enter 4 digits (0–9)."
           }
+        },
+        "en-AU": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter 4 digits (0–9)."
+          }
         }
       }
     },
@@ -743,6 +1145,12 @@
       "comment": "Error when entered PIN does not match",
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Incorrect PIN."
+          }
+        },
+        "en-AU": {
           "stringUnit": {
             "state": "translated",
             "value": "Incorrect PIN."
@@ -757,6 +1165,114 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lock editing now"
+          }
+        },
+        "en-AU": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lock editing now"
+          }
+        }
+      }
+    },
+    "messageBar.placeholder": {
+      "comment": "Shown in the message bar when it is empty",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap words to build a message"
+          }
+        },
+        "en-AU": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap words to build a message"
+          }
+        }
+      }
+    },
+    "messageBar.speak": {
+      "comment": "Button that speaks the whole message",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speak"
+          }
+        },
+        "en-AU": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speak"
+          }
+        }
+      }
+    },
+    "messageBar.delete": {
+      "comment": "Button that deletes the last word",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete"
+          }
+        },
+        "en-AU": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete"
+          }
+        }
+      }
+    },
+    "messageBar.clear": {
+      "comment": "Button that clears the whole message",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear"
+          }
+        },
+        "en-AU": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear"
+          }
+        }
+      }
+    },
+    "messageBar.label": {
+      "comment": "VoiceOver label for the message bar",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Message"
+          }
+        },
+        "en-AU": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Message"
+          }
+        }
+      }
+    },
+    "messageBar.empty": {
+      "comment": "VoiceOver value for the empty message bar",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Message. Empty."
+          }
+        },
+        "en-AU": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Message. Empty."
           }
         }
       }

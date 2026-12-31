@@ -4,29 +4,29 @@ import SwiftUI
 struct AboutView: View {
     private var versionText: Text {
         let version = Bundle.app.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1"
-        return Text("about.version \(version)")
+        return Text(verbatim: AppText.aboutVersionFormat.string.replacingOccurrences(of: "%@", with: version))
     }
 
     var body: some View {
         List {
-            section(heading: "about.publisher.heading", body: "about.publisher.body")
-            section(heading: "about.symbols.heading", body: "about.symbols.body")
-            section(heading: "about.openmoji.heading", body: "about.openmoji.body")
-            section(heading: "about.combined.heading", body: "about.combined.body")
-            section(heading: "about.vocabulary.heading", body: "about.vocabulary.body")
+            section(heading: .aboutPublisherHeading, body: .aboutPublisherBody)
+            section(heading: .aboutSymbolsHeading, body: .aboutSymbolsBody)
+            section(heading: .aboutOpenmojiHeading, body: .aboutOpenmojiBody)
+            section(heading: .aboutCombinedHeading, body: .aboutCombinedBody)
+            section(heading: .aboutVocabularyHeading, body: .aboutVocabularyBody)
             Section {
                 versionText.foregroundStyle(.secondary)
             }
         }
-        .navigationTitle(Text("about.title"))
+        .navigationTitle(AppText.aboutTitle.text)
         .navigationBarTitleDisplayMode(.inline)
     }
 
-    private func section(heading: LocalizedStringKey, body: LocalizedStringKey) -> some View {
+    private func section(heading: AppText, body: AppText) -> some View {
         Section {
-            Text(body)
+            body.text
         } header: {
-            Text(heading)
+            heading.text
         }
     }
 }

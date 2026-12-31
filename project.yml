@@ -64,6 +64,7 @@ targets:
         ITSAppUsesNonExemptEncryption: false
         NSCameraUsageDescription: "SC Talk uses the camera only to take custom pictures for your communication buttons. Photos stay on this iPad and are never uploaded."
         NSPhotoLibraryUsageDescription: "SC Talk accesses your photo library only when you choose a custom picture for a communication button. Photos stay on this iPad and are never uploaded."
+        CFBundleDevelopmentRegion: en
         CFBundleLocalizations: [en, en-AU]
     settings:
       base:

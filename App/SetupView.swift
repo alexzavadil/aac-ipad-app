@@ -69,7 +69,7 @@ struct SetupView: View {
                         Button {
                             finishSetup()
                         } label: {
-                            Text("setup.start")
+                            AppText.setupStart.text
                                 .font(.title3.weight(.bold))
                                 .frame(minWidth: 180, minHeight: BoardMetrics.minTargetSize)
                         }
@@ -90,7 +90,7 @@ struct SetupView: View {
                 .padding()
                 .frame(maxWidth: 680)
             }
-            .navigationTitle(Text("setup.title"))
+            .navigationTitle(AppText.setupTitle.text)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -178,7 +178,7 @@ struct SetupView: View {
         VStack(alignment: .leading, spacing: 14) {
             Text("2. Choose starting grid size")
                 .font(.title2.weight(.bold))
-            Text("setup.explanation")
+            AppText.setupExplanation.text
                 .font(.body)
                 .foregroundStyle(.secondary)
 
@@ -190,8 +190,8 @@ struct SetupView: View {
                         Image(systemName: selectedGrid == preset ? "checkmark.circle.fill" : "circle")
                             .font(.title)
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(preset.setupTitle).font(.title3.weight(.semibold))
-                            Text(preset.setupDetail).font(.body).foregroundStyle(.secondary)
+                            Text(verbatim: preset.setupTitle).font(.title3.weight(.semibold))
+                            Text(verbatim: preset.setupDetail).font(.body).foregroundStyle(.secondary)
                         }
                         Spacer(minLength: 0)
                     }
@@ -322,28 +322,28 @@ struct SetupView: View {
 
 extension GridPreset {
     /// "4 × 4", localised as a plain string key per size.
-    var setupTitle: LocalizedStringKey {
+    var setupTitle: String {
         switch self {
-        case .grid4x4: return "setup.option.4x4"
-        case .grid6x6: return "setup.option.6x6"
-        case .grid8x8: return "setup.option.8x8"
+        case .grid4x4: return AppText.setupOption4x4.string
+        case .grid6x6: return AppText.setupOption6x6.string
+        case .grid8x8: return AppText.setupOption8x8.string
         }
     }
 
-    var setupDetail: LocalizedStringKey {
+    var setupDetail: String {
         switch self {
-        case .grid4x4: return "setup.detail.4x4"
-        case .grid6x6: return "setup.detail.6x6"
-        case .grid8x8: return "setup.detail.8x8"
+        case .grid4x4: return AppText.setupDetail4x4.string
+        case .grid6x6: return AppText.setupDetail6x6.string
+        case .grid8x8: return AppText.setupDetail8x8.string
         }
     }
 
     /// Short name for pickers.
-    var pickerTitle: LocalizedStringKey {
+    var pickerTitle: String {
         switch self {
-        case .grid4x4: return "settings.grid.4x4"
-        case .grid6x6: return "settings.grid.6x6"
-        case .grid8x8: return "settings.grid.8x8"
+        case .grid4x4: return AppText.settingsGrid4x4.string
+        case .grid6x6: return AppText.settingsGrid6x6.string
+        case .grid8x8: return AppText.settingsGrid8x8.string
         }
     }
 }
